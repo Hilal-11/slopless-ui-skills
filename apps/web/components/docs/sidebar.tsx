@@ -45,7 +45,7 @@ function contains(folder: PageTree.Folder, url: string): boolean {
   );
 }
 
-function useSections() {
+export function useSections() {
   const { full } = useTreeContext();
   const path = useTreePath();
   const sections = full.children.filter((node) => node.type === "folder");

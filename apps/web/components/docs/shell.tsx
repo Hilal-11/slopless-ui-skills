@@ -1,19 +1,23 @@
 "use client";
 
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { Fragment, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import type * as PageTree from "fumadocs-core/page-tree";
 import { useSidebar } from "fumadocs-ui/components/sidebar/base";
 import { useSearchContext } from "fumadocs-ui/contexts/search";
+import { getBreadcrumbItemsFromPath } from "fumadocs-core/breadcrumb";
+import { useTreeContext, useTreePath } from "fumadocs-ui/contexts/tree";
+import type { BreadcrumbProps } from "fumadocs-ui/layouts/docs/page";
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { SidebarProvider, SidebarTrigger } from "fumadocs-ui/layouts/docs/slots/sidebar";
 import { useFooterItems } from "fumadocs-ui/utils/use-footer-items";
 import { ArrowLeft, ArrowRight, Menu, Search } from "lucide-react";
 import { MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
-import { DocsSidebar } from "@/components/docs/sidebar";
+import { DocsSidebar, useSections } from "@/components/docs/sidebar";
 import { Logo } from "@/components/site/logo";
 import { ThemeToggle } from "@/components/site/theme-toggle";
+import { Pattern, type PatternVariant } from "@/components/ui/pattern";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -69,8 +73,27 @@ function DocsHeader() {
   );
 }
 
+/** Each section has its own pattern, so you can tell where you are. */
+const sectionPatterns: Record<string, PatternVariant> = {
+  Home: "pixels",
+  Guides: "boxes",
+  Skills: "blocks",
+  Reference: "dots",
+  Contribute: "crosses",
+};
+
+function DocsPattern() {
+  const { active } = useSections();
+  const variant = sectionPatterns[String(active?.name)] ?? "pixels";
+  return (
+    <div aria-hidden className="docs-pattern">
+      <Pattern key={variant} variant={variant} glow />
+    </div>
+  );
+}
+
 /** Grid that hosts the header, sidebar, article and table of contents. */
-function DocsContainer({ className, style, ...props }: ComponentProps<"div">) {
+function DocsContainer({ className, style, children, ...props }: ComponentProps<"div">) {
   const { collapsed } = useSidebar();
   return (
     <div
@@ -78,7 +101,7 @@ function DocsContainer({ className, style, ...props }: ComponentProps<"div">) {
       data-sidebar-collapsed={collapsed}
       {...props}
       className={cn(
-        "grid min-h-dvh overflow-x-clip transition-[--fd-sidebar-col] duration-200 ease-out",
+        "relative isolate grid min-h-dvh overflow-x-clip transition-[--fd-sidebar-col] duration-200 ease-out",
         "[--fd-docs-height:100dvh] [--fd-header-height:0px] [--fd-sidebar-col:0px] [--fd-toc-popover-height:0px] [--fd-toc-width:0px]",
         "md:[--fd-sidebar-col:261px] md:data-[sidebar-collapsed=true]:[--fd-sidebar-col:61px]",
         className,
@@ -92,7 +115,10 @@ function DocsContainer({ className, style, ...props }: ComponentProps<"div">) {
           ...style,
         } as CSSProperties
       }
-    />
+    >
+      <DocsPattern />
+      {children}
+    </div>
   );
 }
 
@@ -119,6 +145,34 @@ export function DocsShell({ tree, children }: { tree: PageTree.Root; children: R
   );
 }
 
+export function DocsBreadcrumb({ includeRoot, includeSeparator, includePage }: BreadcrumbProps) {
+  const path = useTreePath();
+  const { root } = useTreeContext();
+  const items = getBreadcrumbItemsFromPath(root, path, {
+    includeRoot,
+    includeSeparator,
+    includePage,
+  });
+
+  return (
+    <nav aria-label="Breadcrumb" className="docs-breadcrumb">
+      {items.map((item, i) => {
+        const last = i === items.length - 1;
+        return (
+          <Fragment key={i}>
+            {i > 0 ? <span aria-hidden>/</span> : null}
+            {item.url && !last ? (
+              <Link href={item.url}>{item.name}</Link>
+            ) : (
+              <span aria-current={last ? "page" : undefined}>{item.name}</span>
+            )}
+          </Fragment>
+        );
+      })}
+    </nav>
+  );
+}
+
 export function DocsPager() {
   const items = useFooterItems();
   const pathname = usePathname();
@@ -130,14 +184,14 @@ export function DocsPager() {
   ];
 
   return (
-    <nav aria-label="Pagination" className="mt-12 grid gap-4 sm:grid-cols-2">
+    <nav aria-label="Pagination" className="mt-12 grid gap-3 sm:grid-cols-2">
       {links.map(({ item, label, back }) =>
         item ? (
           <Link
             key={label}
             href={item.url}
             className={cn(
-              "group flex items-center gap-4 rounded-xl border border-line-subtle bg-surface-1 p-5 transition-colors duration-200 hover:border-line-strong hover:bg-surface-2 active:scale-[0.99]",
+              "group flex items-center gap-3 rounded-md border border-line-strong bg-surface-1 px-4 py-3 transition-colors duration-200 hover:border-line-strong hover:bg-surface-2 active:scale-[0.99]",
               !back && "flex-row-reverse text-right sm:col-start-2",
             )}
           >
@@ -145,18 +199,18 @@ export function DocsPager() {
               <ArrowLeft
                 aria-hidden
                 strokeWidth={1.5}
-                className="size-5 shrink-0 text-fg-muted transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
+                className="size-4 shrink-0 text-fg-muted transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
               />
             ) : (
               <ArrowRight
                 aria-hidden
                 strokeWidth={1.5}
-                className="size-5 shrink-0 text-fg-muted transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                className="size-4 shrink-0 text-fg-muted transition-transform duration-200 ease-out group-hover:translate-x-0.5"
               />
             )}
             <span className="min-w-0 flex-1">
-              <span className="block text-[13px] text-fg-muted">{label}</span>
-              <span className="mt-0.5 block font-medium text-fg">{item.name}</span>
+              <span className="block text-xs text-fg-muted">{label}</span>
+              <span className="mt-0.5 block text-sm font-medium text-fg">{item.name}</span>
             </span>
           </Link>
         ) : null,

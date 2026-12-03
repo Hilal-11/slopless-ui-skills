@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import Link from "next/link";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ArrowRight, ChevronRight, LoaderCircle } from "lucide-react";
+import { Pattern } from "@/components/ui/pattern";
 import { cn } from "@/lib/utils";
 
 const button = cva(
@@ -9,7 +10,7 @@ const button = cva(
   {
     variants: {
       variant: {
-        primary: "rounded-full bg-fg-strong text-canvas hover:bg-[var(--button-hover)]",
+        primary: "btn-primary rounded-full",
         secondary:
           "rounded-full border border-line bg-surface-3 text-fg shadow-highlight hover:border-line-strong hover:bg-surface-4",
         ghost: "rounded-full text-fg-muted hover:bg-surface-3 hover:text-fg",
@@ -25,6 +26,11 @@ const button = cva(
 );
 
 type Style = VariantProps<typeof button> & { arrow?: boolean };
+
+function Texture({ variant }: Pick<Style, "variant">) {
+  if (variant && variant !== "primary") return null;
+  return <Pattern strength={7} ripple className="btn-texture" />;
+}
 
 function Arrow() {
   return (
@@ -54,6 +60,7 @@ export function Button({
       className={cn(button({ variant, size }), className)}
       {...props}
     >
+      <Texture variant={variant} />
       {children}
       {loading ? (
         <LoaderCircle aria-hidden strokeWidth={1.5} className="size-4 animate-spin" />
@@ -74,6 +81,7 @@ export function ButtonLink({
 }: ComponentProps<typeof Link> & Style) {
   return (
     <Link className={cn(button({ variant, size }), className)} {...props}>
+      <Texture variant={variant} />
       {children}
       {arrow ? <Arrow /> : null}
     </Link>

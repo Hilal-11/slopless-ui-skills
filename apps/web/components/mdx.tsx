@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 function Cards({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("not-prose my-6 grid gap-4 sm:grid-cols-2", className)}>{children}</div>
+    <div className={cn("not-prose my-5 grid gap-3 sm:grid-cols-2", className)}>{children}</div>
   );
 }
 
@@ -32,10 +32,10 @@ function Card({
   return (
     <Link
       href={href}
-      className="group flex gap-4 rounded-lg border border-line-subtle bg-surface-1 p-5 transition-colors duration-150 hover:border-line-strong hover:bg-surface-2"
+      className="group flex gap-3 rounded-md border border-line-strong bg-surface-1 p-4 transition-colors duration-150 hover:bg-surface-2"
     >
       {Icon ? (
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-surface-3 text-fg-muted transition-colors duration-200 group-hover:bg-surface-4 group-hover:text-fg">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-surface-3 text-fg-muted transition-colors duration-200 group-hover:bg-surface-4 group-hover:text-fg">
           <Icon
             aria-hidden
             strokeWidth={1.5}
@@ -44,7 +44,7 @@ function Card({
         </span>
       ) : null}
       <span className="min-w-0 flex-1">
-        <span className="flex items-center justify-between gap-3 font-medium text-fg">
+        <span className="flex items-center justify-between gap-3 text-sm font-medium text-fg">
           {title}
           <ArrowUpRight
             aria-hidden
@@ -53,7 +53,7 @@ function Card({
           />
         </span>
         {children ? (
-          <span className="mt-1 block text-sm leading-6 text-fg-muted [&_p]:m-0">{children}</span>
+          <span className="mt-0.5 block text-[13px] leading-5 text-fg-muted [&_p]:m-0">{children}</span>
         ) : null}
       </span>
     </Link>

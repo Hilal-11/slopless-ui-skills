@@ -35,9 +35,9 @@ function CopyCode({ className }: { className?: string }) {
         className="inline-flex size-8 items-center justify-center rounded-sm text-fg-muted transition-colors duration-100 hover:bg-fg-strong/[0.08] hover:text-fg-strong"
       >
         {copied ? (
-          <Check aria-hidden strokeWidth={2} className="size-4 text-success" />
+          <Check aria-hidden strokeWidth={2} className="size-3.5 text-success" />
         ) : (
-          <Copy aria-hidden strokeWidth={2} className="size-4" />
+          <Copy aria-hidden strokeWidth={2} className="size-3.5" />
         )}
         <span className="sr-only" aria-live="polite">
           {copied ? "Copied" : ""}
