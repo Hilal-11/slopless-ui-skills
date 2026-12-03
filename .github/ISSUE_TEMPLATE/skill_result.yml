@@ -1,0 +1,38 @@
+name: Skill produced slop
+description: An agent used a skill and the result still looks generic or breaks a rule
+title: "[Slop]: "
+labels: ["skill-quality", "triage"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: devtool-noir
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: Claude Code, Cursor, Copilot…
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: The prompt you used
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What looked wrong
+      description: Screenshots help most. Which rule was broken, or what still looks generic?
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Your DESIGN.md (if any)
+      render: markdown

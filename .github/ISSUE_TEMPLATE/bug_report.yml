@@ -1,0 +1,48 @@
+name: Bug report
+description: Something on the website, in the docs or in the tooling is broken
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! For security problems, including prompt injection in a skill, follow [SECURITY.md](https://github.com/Hilal-11/slopless-ui-skills/blob/main/SECURITY.md) instead.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Website
+        - Docs
+        - Skill content
+        - Schema / compiler / CLI
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser, OS or agent
+      placeholder: Chrome 131 on macOS / Claude Code 2.x
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots

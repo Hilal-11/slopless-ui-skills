@@ -1,0 +1,6 @@
+# Every pull request asks the maintainer for review.
+* @Hilal-11
+
+# Skill content is read by agents on users' machines: review carefully.
+/.claude/skills/ @Hilal-11
+/packages/ @Hilal-11

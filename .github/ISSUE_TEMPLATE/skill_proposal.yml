@@ -1,0 +1,45 @@
+name: Skill or preset proposal
+description: Propose a new skill, preset or agent guide
+title: "[Skill]: "
+labels: ["new-skill", "enhancement"]
+body:
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Layer
+      options:
+        - L0 Foundations
+        - L1 Platforms
+        - L2 Frameworks
+        - L3 Patterns
+        - L4 Domains
+        - L5 Presets
+        - L6 Audit
+        - Agent guide
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: e.g. data-tables, fintech, swiftui
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do agents get wrong today?
+      description: Concrete examples or screenshots of the generic result.
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Rules the skill would teach
+      description: A few of the most important ones.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to write this skill myself

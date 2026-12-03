@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Hilal-11/slopless-ui-skills/security/advisories/new
+    about: Including prompt injection in skill content. Please report privately.
+  - name: Questions and ideas
+    url: https://github.com/Hilal-11/slopless-ui-skills/discussions
+    about: Ask questions and discuss ideas in GitHub Discussions.
+  - name: Read the docs
+    url: https://sloplessui.com/docs
+    about: Quickstart, concepts, agent guides and reference.
