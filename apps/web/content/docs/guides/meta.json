@@ -1,0 +1,21 @@
+{
+  "title": "Guides",
+  "icon": "Compass",
+  "pages": [
+    "---Set up---",
+    "index",
+    "choose-preset",
+    "customize-profile",
+    "existing-project",
+    "teams-and-ci",
+    "---Your tools---",
+    "agents",
+    "web",
+    "mobile",
+    "---Quality---",
+    "quality/review-ui",
+    "quality/states",
+    "quality/accessibility",
+    "quality/dark-mode"
+  ]
+}

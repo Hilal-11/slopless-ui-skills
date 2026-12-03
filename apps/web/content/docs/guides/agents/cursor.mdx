@@ -1,0 +1,30 @@
+---
+title: "Cursor"
+icon: MousePointer2
+description: "Add the skill as a project rule."
+---
+
+Copy the skill to `design/devtool-noir/`, as shown in [all agents](/docs/guides/agents). Then create this file.
+
+```md title=".cursor/rules/devtool-noir.mdc"
+---
+description: Devtool Noir design rules for UI work
+globs: **/*.tsx,**/*.css
+alwaysApply: false
+---
+
+Before writing UI, read design/devtool-noir/SKILL.md and DESIGN.md.
+Follow every MUST and NEVER rule.
+Values in DESIGN.md replace the skill's defaults.
+Run the self-check list before you finish.
+```
+
+Change `globs` to match your UI files, such as `**/*.dart` or `**/*.swift`.
+
+## Check that it loads
+
+Open a matching file and ask:
+
+```text title="Prompt"
+Which design rules apply to this file?
+```

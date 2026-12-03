@@ -1,0 +1,35 @@
+---
+title: "Accessibility"
+icon: Keyboard
+description: "Basic checks that make a UI usable for more people."
+---
+
+## Checklist
+
+- Body text has at least **4.5:1** contrast. Large text and icons have at least **3:1**.
+- Everything works with the keyboard, in a sensible order.
+- The focus ring is always visible.
+- Every input has a label. A placeholder is not a label.
+- Errors say what happened in words, not only in color.
+- Images have useful `alt` text. Decorative ones have an empty `alt`.
+- Headings go in order, with one `h1`.
+- Touch targets are at least 44pt on iOS and 48dp on Android.
+- Motion stops when the user asks for less motion.
+
+## Respect reduced motion
+
+```css title="globals.css"
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+```
+
+## Test with real tools
+
+Use a screen reader for a few minutes: VoiceOver on Apple devices, NVDA on Windows, TalkBack on Android. Automatic tools find only some problems.

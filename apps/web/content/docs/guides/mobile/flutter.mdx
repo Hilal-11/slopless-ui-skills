@@ -1,0 +1,37 @@
+---
+title: "Flutter"
+icon: Feather
+description: "Map Devtool Noir to ThemeData."
+---
+
+```dart title="lib/theme.dart"
+import 'package:flutter/material.dart';
+
+const canvas = Color(0xFF000000);
+const surface2 = Color(0xFF111113);
+const border = Color(0x1AFFFFFF);
+const text = Color(0xFFEDEDED);
+const textStrong = Color(0xFFFAFAFA);
+const accent = Color(0xFF22C55E);
+
+final devtoolNoir = ThemeData(
+  scaffoldBackgroundColor: canvas,
+  colorScheme: const ColorScheme.dark(
+    surface: surface2,
+    onSurface: text,
+    primary: textStrong,
+    onPrimary: canvas,
+    secondary: accent,
+    outline: border,
+  ),
+);
+```
+
+Put extra values, such as status colors, in a `ThemeExtension`. Read them from the theme, and do not write colors inside widgets.
+
+## Check
+
+- Cards use a border, with `elevation` at 0.
+- Text styles come from `TextTheme`.
+- The layout still works at a large text size.
+- Dialogs and switches follow each platform.

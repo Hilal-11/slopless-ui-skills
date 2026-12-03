@@ -1,0 +1,23 @@
+{
+  "title": "Home",
+  "icon": "House",
+  "pages": [
+    "---Get started---",
+    "index",
+    "quickstart",
+    "installation",
+    "project-structure",
+    "---Concepts---",
+    "concepts/how-it-works",
+    "concepts/what-is-a-skill",
+    "concepts/layers",
+    "concepts/design-profile",
+    "concepts/presets",
+    "concepts/targets",
+    "concepts/slop",
+    "---Help---",
+    "status",
+    "faq",
+    "glossary"
+  ]
+}

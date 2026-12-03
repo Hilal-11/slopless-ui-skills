@@ -1,0 +1,38 @@
+---
+title: "Claude Code"
+icon: Terminal
+description: "Claude Code reads skill folders directly."
+---
+
+## Install
+
+Copy the folder to `.claude/skills/` in your project.
+
+```bash title="Terminal"
+mkdir -p .claude/skills
+cp -r ../slopless-ui-skills/.claude/skills/devtool-noir .claude/skills/
+```
+
+To use it in all your projects, copy it to `~/.claude/skills/` instead.
+
+## Use
+
+Claude Code picks the skill when your request matches its description. You can also name it.
+
+```text title="Prompt"
+/devtool-noir build the pricing page
+```
+
+## How it loads
+
+| Content | When |
+| --- | --- |
+| Name and description | At the start of a session |
+| `SKILL.md` | When the request matches |
+| `references/*.md` | When the task needs them |
+
+## Not loading?
+
+- Check the path: `.claude/skills/devtool-noir/SKILL.md`.
+- Check that `SKILL.md` starts with `name` and `description`.
+- Start a new session.

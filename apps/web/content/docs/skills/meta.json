@@ -1,0 +1,17 @@
+{
+  "title": "Skills",
+  "icon": "Blocks",
+  "pages": [
+    "---Catalog---",
+    "index",
+    "devtool-noir",
+    "---Layers---",
+    "foundations",
+    "platforms",
+    "frameworks",
+    "patterns",
+    "domains",
+    "presets",
+    "audit"
+  ]
+}

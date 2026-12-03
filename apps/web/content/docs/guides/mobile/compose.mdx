@@ -1,0 +1,38 @@
+---
+title: "Jetpack Compose"
+icon: TabletSmartphone
+description: "Restyle Material 3 without losing Android behavior."
+---
+
+```kotlin title="Theme.kt"
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+
+val DevtoolNoirColors = darkColorScheme(
+    background = Color(0xFF000000),
+    surface = Color(0xFF111113),
+    surfaceVariant = Color(0xFF18181B),
+    onSurface = Color(0xFFEDEDED),
+    onSurfaceVariant = Color(0xFFA1A1A1),
+    primary = Color(0xFFFAFAFA),
+    onPrimary = Color(0xFF000000),
+    tertiary = Color(0xFF22C55E),
+    outline = Color(0x1AFFFFFF),
+)
+
+val DevtoolNoirShapes = Shapes(
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+)
+```
+
+## Check
+
+- Keep the ripple, edge-to-edge layout and predictive back.
+- Touch targets are at least 48dp.
+- Cards use a 1dp border, with tonal elevation at 0.
+- Icons come from Material Symbols Outlined.

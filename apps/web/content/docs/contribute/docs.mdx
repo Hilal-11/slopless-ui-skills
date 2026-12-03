@@ -1,0 +1,38 @@
+---
+title: "Improve the docs"
+icon: FilePen
+description: "Add or change a page on this site."
+---
+
+Pages are MDX files in `apps/web/content/docs`. The site uses [Fumadocs](https://fumadocs.dev).
+
+## Add a page
+
+```md title="content/docs/guides/my-guide.mdx"
+---
+title: "My guide"
+icon: Map
+description: "One sentence about this page."
+---
+
+## First heading
+
+Text.
+```
+
+Then add the file name to `pages` in that folder's `meta.json`.
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Page title and sidebar name |
+| `icon` | A [Lucide](https://lucide.dev/icons) icon name |
+| `description` | Text under the title and in search |
+| `status: planned` | Shows **Soon** and a note at the top |
+
+## Writing style
+
+- Start with what the reader wants to do.
+- Use short sentences and common words.
+- Show the command or the code.
+- Never describe planned work as finished.
+- Give no numbers you cannot prove.

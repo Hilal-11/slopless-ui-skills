@@ -1,0 +1,28 @@
+---
+title: "Mobile"
+icon: Smartphone
+description: "The same tokens, with each platform's own habits."
+---
+
+## Rules for every phone app
+
+- Touch targets are at least 44pt on iOS and 48dp on Android.
+- The main button is full width at the bottom of forms and sheets.
+- Screen titles are 28 to 34, body text 16 to 17.
+- Pressed states replace hover.
+- Follow the system theme if you support light.
+
+## By framework
+
+| Framework | Key point | Guide |
+| --- | --- | --- |
+| React Native | A `theme.ts` file and `Pressable` | [Open](/docs/guides/mobile/react-native) |
+| Flutter | `ThemeData` and `ThemeExtension` | [Open](/docs/guides/mobile/flutter) |
+| SwiftUI | Asset catalog colors and SF Symbols | [Open](/docs/guides/mobile/swiftui) |
+| Compose | Material 3 colors and shapes | [Open](/docs/guides/mobile/compose) |
+
+## Screens
+
+- **Onboarding:** one idea per screen, with the main button at the bottom.
+- **Home:** title, a row of numbers, then rows with status badges.
+- **Detail:** large title, ID with a copy button, values, then a timeline.

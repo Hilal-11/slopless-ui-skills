@@ -1,0 +1,30 @@
+---
+title: "All agents"
+icon: Bot
+description: "Choose the tool you use and put the skill in the right place."
+---
+
+<Cards>
+  <Card title="Claude Code" href="/docs/guides/agents/claude-code" icon="Terminal">Uses the skill folder as it is.</Card>
+  <Card title="Cursor" href="/docs/guides/agents/cursor" icon="MousePointer2">One rule file.</Card>
+  <Card title="GitHub Copilot" href="/docs/guides/agents/copilot" icon="GitBranch">One instructions file.</Card>
+  <Card title="Windsurf" href="/docs/guides/agents/windsurf" icon="Wind">One rule file.</Card>
+  <Card title="Codex" href="/docs/guides/agents/codex" icon="Braces">A section in AGENTS.md.</Card>
+  <Card title="Gemini CLI" href="/docs/guides/agents/gemini-cli" icon="Sparkle">An import in GEMINI.md.</Card>
+  <Card title="Cline" href="/docs/guides/agents/cline" icon="SquareChevronRight">One rule file.</Card>
+</Cards>
+
+## The same idea everywhere
+
+1. Keep the full skill in one folder in your project.
+2. Put a short rule file where your agent looks.
+3. In that file, point to the full skill.
+
+For agents other than Claude Code, these guides keep the skill in `design/devtool-noir/`. Any folder works.
+
+```bash title="Terminal"
+mkdir -p design
+cp -r ../slopless-ui-skills/.claude/skills/devtool-noir design/
+```
+
+Agent file formats change. If something does not load, check your agent's own documentation.
