@@ -32,7 +32,13 @@
 
   --brand: #ff7a4d;
   --brand-soft: color-mix(in oklab, var(--brand) 14%, transparent);
-  --button-hover: #e5e5e5;
+  --btn-from: #ececec;
+  --btn-to: #c8c8c8;
+  --btn-text: #0a0a0a;
+  --btn-edge: #ffffff;
+  --btn-rim: rgb(0 0 0 / 0.28);
+  --btn-glow: rgb(255 255 255 / 0.14);
+  --btn-texture: 1;
 
   --success: #4ade80;
   --success-soft: rgb(34 197 94 / 0.12);
@@ -93,7 +99,13 @@
   --fg-disabled: #a3a3a3;
 
   --brand: #b93a10;
-  --button-hover: #2e2e2e;
+  --btn-from: #444444;
+  --btn-to: #141414;
+  --btn-text: #fafafa;
+  --btn-edge: rgb(255 255 255 / 0.38);
+  --btn-rim: rgb(0 0 0 / 0.6);
+  --btn-glow: rgb(0 0 0 / 0.22);
+  --btn-texture: 0.32;
 
   --success: #15803d;
   --info: #1d4ed8;
@@ -161,6 +173,7 @@
 
   --shadow-highlight: var(--highlight);
   --shadow-overlay: var(--highlight), var(--overlay-shadow);
+  --shadow-float: var(--highlight), 0 8px 24px -12px rgb(0 0 0 / 0.25);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -243,10 +256,14 @@
   text-transform: uppercase;
 }
 
+:root {
+  --page-width: 1520px;
+}
+
 @utility container-page {
   margin-inline: auto;
   width: 100%;
-  max-width: 1280px;
+  max-width: var(--page-width);
   padding-inline: 20px;
   @media (width >= 48rem) {
     padding-inline: 32px;
@@ -331,4 +348,38 @@
 .compare-range::-moz-range-thumb {
   width: 1px;
   border: 0;
+}
+
+/* Primary button: pixel texture on a soft gradient, with a lit top edge and a low glow. */
+.btn-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--btn-text);
+  background: linear-gradient(to bottom, var(--btn-from), var(--btn-to));
+  box-shadow:
+    inset 0 1px 0 var(--btn-edge),
+    inset 0 -1px 0 var(--btn-rim),
+    0 0 0 1px var(--btn-rim),
+    0 6px 14px -4px var(--btn-glow);
+  transition:
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 120ms ease-out;
+}
+.btn-primary:hover {
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 var(--btn-edge),
+    inset 0 -1px 0 var(--btn-rim),
+    0 0 0 1px var(--btn-rim),
+    0 8px 22px -4px var(--btn-glow);
+}
+.btn-primary:active {
+  filter: brightness(0.96);
+}
+.btn-texture {
+  z-index: -1;
+  color: #ffffff;
+  opacity: var(--btn-texture);
 }
