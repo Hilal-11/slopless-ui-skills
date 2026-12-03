@@ -1,66 +1,96 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { Compare } from "@/components/landing/compare";
-import { agents } from "@/lib/site";
+import { AgentPill, type PillAgent } from "@/components/landing/agent-pill";
+import { HeroPattern } from "@/components/landing/hero-pattern";
+import { logos } from "@/components/landing/logos";
+import { Showcase } from "@/components/landing/showcase";
+import { SparkleField } from "@/components/landing/sparkle-field";
+
+const guides: Omit<PillAgent, "path">[] = [
+  { name: "Claude Code", note: "Reads skills directly", href: "claude-code", color: "#d97757" },
+  { name: "Codex", note: "Uses AGENTS.md", href: "codex" },
+  { name: "Cursor", note: "One project rule", href: "cursor" },
+  { name: "GitHub Copilot", note: "One instructions file", href: "copilot" },
+  { name: "Gemini CLI", note: "Uses GEMINI.md", href: "gemini-cli", color: "#4285f4" },
+  { name: "Windsurf", note: "One workspace rule", href: "windsurf" },
+  { name: "Cline", note: "One rule file", href: "cline" },
+];
+
+const pillAgents: PillAgent[] = guides.map((guide) => ({
+  ...guide,
+  href: `/docs/guides/agents/${guide.href}`,
+  path: logos.find((logo) => logo.name === guide.name)?.path ?? "",
+}));
 
 export function Hero() {
   return (
-    <section className="container-page pt-12 pb-20 md:pt-20 lg:pb-28">
-      <Link
-        href="/changelog"
-        className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-surface-2 p-1 pr-3 text-[13px] text-fg-muted transition-colors duration-[120ms] hover:border-line-strong hover:text-fg active:scale-[0.98]"
-      >
-        <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-surface-4 px-2.5 text-xs font-medium text-fg">
-          <span aria-hidden className="size-1.5 rounded-full bg-brand" />
-          Preview
-        </span>
-        The first preset is written
-        <ArrowRight
-          aria-hidden
-          strokeWidth={1.5}
-          className="size-3.5 transition-transform duration-[120ms] group-hover:translate-x-0.5"
-        />
-      </Link>
-
-      <h1 className="type-display mt-8 text-balance text-fg-strong">
-        <span className="text-fg-subtle">Your AI writes code.</span>{" "}
-        <br className="hidden md:block" />
-        We make it look designed.
-      </h1>
-
-      <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <p className="type-lead max-w-[52ch] text-fg-muted">
-          Design skills your coding agent loads while it builds. You describe the feature. It
-          handles the spacing, type, color and states, on web and mobile.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/docs" size="lg" arrow>
-            Get started
-          </ButtonLink>
-          <ButtonLink href="/skills" size="lg" variant="secondary">
-            Browse skills
-          </ButtonLink>
+    <section className="relative isolate">
+      <HeroPattern />
+      <div className="container-page pt-12 pb-14 md:pt-16 lg:pb-20">
+        <div className="grid gap-8 lg:grid-cols-[1fr_minmax(0,22rem)] lg:items-end lg:gap-12">
+          <div>
+            <AgentPill agents={pillAgents} />
+            <h1 className="type-hero mt-6 text-balance text-fg-strong">
+              <span className="text-fg-subtle">Your AI writes code.</span>{" "}
+              <br className="hidden md:block" />
+              We make it look designed.
+            </h1>
+          </div>
+          <div className="lg:pb-1">
+            <p className="max-w-[52ch] text-base leading-7 tracking-[-0.01em] text-pretty text-fg-muted">
+              Design skills your coding agent loads while it builds. You describe the feature. It
+              handles spacing, type, color and states.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href="/docs" size="lg" arrow>
+                Get started
+              </ButtonLink>
+              <ButtonLink href="/skills" size="lg" variant="secondary">
+                Browse skills
+              </ButtonLink>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div className="mt-14 lg:mt-16">
-        <Compare />
-      </div>
+      <Showcase />
     </section>
   );
 }
 
 export function Agents() {
   return (
-    <section aria-label="Planned agent support" className="border-y border-line-subtle">
-      <div className="container-page flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between">
-        <p className="text-sm text-fg-muted">Designed for the agent you already use</p>
-        <ul className="flex flex-wrap gap-x-8 gap-y-3 font-display text-lg font-semibold tracking-[-0.02em] text-fg-muted">
-          {agents.map((agent) => (
-            <li key={agent}>{agent}</li>
-          ))}
-        </ul>
+    <section aria-label="Supported tools" className="relative z-10 -mt-32 md:-mt-40">
+      {/* The hero runs behind this strip, under a layer of fog. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-linear-to-b from-transparent to-canvas to-45% mask-t-from-60% mask-t-to-100% backdrop-blur-md"
+      />
+      <div className="container-page relative pt-40 md:pt-52">
+        <div className="relative mx-auto max-w-[1280px]">
+          <SparkleField />
+          <div className="marquee relative overflow-hidden mask-x-from-65% mask-x-to-100% pt-20 pb-8 md:pt-24">
+            <div className="marquee-track flex w-max py-2">
+              {[0, 1, 2].map((copy) => (
+                <ul key={copy} aria-hidden={copy > 0 || undefined} className="flex shrink-0">
+                  {logos.map(({ name, path }) => (
+                    <li key={name} title={name} className="px-3 md:px-5">
+                      <span className="flex size-14 items-center justify-center rounded-[16px] border border-line bg-linear-to-b from-surface-4 to-surface-2 text-fg shadow-highlight transition-[color,border-color,translate] duration-200 ease-out hover:-translate-y-0.5 hover:border-line-strong hover:text-fg-strong md:size-[72px] md:rounded-[20px]">
+                        <svg
+                          role="img"
+                          aria-label={name}
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          className="size-7 md:size-9"
+                        >
+                          <path d={path} />
+                        </svg>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

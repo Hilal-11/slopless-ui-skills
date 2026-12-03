@@ -7,10 +7,12 @@ export const site = {
   github: "https://github.com/Hilal-11/slopless-ui-skills",
 } as const;
 
+/** An item without a link opens the products menu. */
 export const mainNav = [
   { href: "/skills", label: "Skills" },
-  { href: "/presets", label: "Presets" },
   { href: "/docs", label: "Docs" },
+  { href: "/showcase", label: "Showcase" },
+  { href: null, label: "Products" },
   { href: "/pricing", label: "Pricing" },
   { href: "/changelog", label: "Changelog" },
 ] as const;

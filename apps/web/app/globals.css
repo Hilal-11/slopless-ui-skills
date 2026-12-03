@@ -39,6 +39,11 @@
   --btn-rim: rgb(0 0 0 / 0.28);
   --btn-glow: rgb(255 255 255 / 0.14);
   --btn-texture: 1;
+  --hero-from: #101011;
+  --hero-to: #010101;
+  --hero-band: #1d1d1f;
+  --grain: #ffffff;
+  --grain-opacity: 0.055;
 
   --success: #4ade80;
   --success-soft: rgb(34 197 94 / 0.12);
@@ -106,6 +111,11 @@
   --btn-rim: rgb(0 0 0 / 0.6);
   --btn-glow: rgb(0 0 0 / 0.22);
   --btn-texture: 0.32;
+  --hero-from: #ffffff;
+  --hero-to: #f8f8f9;
+  --hero-band: #bcbcc1;
+  --grain: #000000;
+  --grain-opacity: 0.075;
 
   --success: #15803d;
   --info: #1d4ed8;
@@ -213,6 +223,13 @@
   font-weight: 600;
   letter-spacing: -0.04em;
 }
+@utility type-hero {
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 3.2vw + 0.75rem, 4rem);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
 @utility type-h1 {
   font-family: var(--font-display);
   font-size: clamp(2.25rem, 3vw + 1rem, 3.5rem);
@@ -258,6 +275,191 @@
 
 :root {
   --page-width: 1520px;
+}
+
+/* Landing hero background. Covers the header and ends with the hero. */
+.hero-pattern {
+  position: absolute;
+  z-index: -1;
+  inset: -72px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(90% 75% at 88% 0%, var(--hero-from), var(--hero-to));
+}
+.hero-pattern::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: var(--grain);
+  opacity: var(--grain-opacity);
+  mask: url("../assets/grain.png") 0 0 / 256px 256px;
+}
+.hero-bands {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+}
+.hero-bands span {
+  flex: 1;
+  transform-origin: bottom;
+  background: linear-gradient(
+    to right,
+    var(--hero-band),
+    color-mix(in srgb, var(--hero-band) 40%, transparent)
+  );
+  mask: linear-gradient(to top, rgb(0 0 0 / 0.2), #000 30%, transparent);
+}
+.hero-bands span:nth-child(n + 13) {
+  background: linear-gradient(
+    to left,
+    var(--hero-band),
+    color-mix(in srgb, var(--hero-band) 40%, transparent)
+  );
+}
+@media (width < 40rem) {
+  .hero-bands {
+    opacity: 0.6;
+  }
+  .hero-bands span:nth-child(n + 5):nth-child(-n + 20) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bands span {
+    animation: hero-band calc(7s + var(--i) * 0.6s) ease-in-out calc(var(--i) * -1.7s) infinite
+      alternate;
+  }
+}
+@keyframes hero-band {
+  from {
+    transform: scaleY(0.9);
+  }
+  to {
+    transform: scaleY(1.1);
+  }
+}
+
+/* A ray of light under the active tab. It crosses the tab while time runs out. */
+.tab-ray {
+  position: absolute;
+  inset: auto 0 0;
+  height: 40px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tab-ray span {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, transparent, var(--fg-strong), transparent) bottom / 100% 1px
+      no-repeat,
+    radial-gradient(
+      50% 26px at 50% 100%,
+      color-mix(in srgb, var(--fg-strong) 12%, transparent),
+      transparent
+    );
+}
+@keyframes tab-ray {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The head of the ray sits 60px before the end, so it glows on both sides. */
+  .tab-ray[data-playing] span {
+    right: -60px;
+    background:
+      linear-gradient(to right, transparent, var(--fg-strong) calc(100% - 60px), transparent)
+        bottom / 100% 1px no-repeat,
+      radial-gradient(
+        60px 26px at calc(100% - 60px) 100%,
+        color-mix(in srgb, var(--fg-strong) 24%, transparent),
+        transparent
+      );
+    animation: tab-ray 7s linear both;
+  }
+}
+
+/* Sparkles are drawn in white. Light theme turns them black. */
+:root[data-theme="light"] .sparkle-field {
+  filter: invert(1);
+}
+
+/* Announcement: a ray of light travels around the border. */
+@property --beam {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.announce::before {
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--beam),
+    transparent 62%,
+    color-mix(in srgb, var(--fg-strong) 75%, transparent) 88%,
+    transparent 92%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+@keyframes beam {
+  to {
+    --beam: 360deg;
+  }
+}
+@keyframes agent-slot {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--i) * -24px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .announce::before {
+    animation: beam 5s linear infinite;
+  }
+  /* The agents slide out of the first one. */
+  .agent-slot {
+    animation: agent-slot 700ms var(--ease-out) backwards;
+    animation-delay: 150ms;
+  }
+}
+
+/* Logo row. Three copies move by one copy, so the loop has no seam. */
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-100% / 3));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 60s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    margin-inline: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+  .marquee-track [aria-hidden] {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-toggle {
+    display: none;
+  }
 }
 
 @utility container-page {
