@@ -14,11 +14,11 @@ Design skills for AI coding agents. Your agent reads them while it writes UI cod
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-black.svg)](CONTRIBUTING.md)
 [![GitHub stars](https://img.shields.io/github/stars/Hilal-11/slopless-ui-skills?style=social)](https://github.com/Hilal-11/slopless-ui-skills/stargazers)
 
-[Website](https://sloplessui.com) · [Docs](https://sloplessui.com/docs) · [Quickstart](#quickstart) · [Contributing](#contributing) · [Status](#project-status)
+[Website](https://sloplessui.com) · [Docs](https://sloplessui.com/docs) · [Quickstart](#quickstart) · [Agents](#works-with-your-agent) · [Status](#project-status) · [Contributing](#contributing)
 
 <br />
 
-<img src="docs/screenshots/docs-light.png" alt="SloplessUI documentation, light theme" width="100%" />
+<img src="docs/screenshots/landing-light.png" alt="SloplessUI home page with a slider that compares generic and designed screens" width="100%" />
 
 </div>
 
@@ -26,7 +26,7 @@ Design skills for AI coding agents. Your agent reads them while it writes UI cod
 
 ## The problem
 
-AI coding agents write interfaces that work. They also tend to look the same: purple gradients, rounded cards with shadows, everything centred, a different spacing scale on every screen. Explaining good design in every prompt doesn't scale.
+AI coding agents write interfaces that work. They also tend to look the same: purple gradients, rounded cards with shadows, everything centered, a different spacing scale on every screen. Explaining good design in every prompt doesn't scale.
 
 ## The idea
 
@@ -43,6 +43,20 @@ A **skill** is a small folder of design rules, examples and checks. Your agent l
 
 Your project keeps control: a `DESIGN.md` (and later `slopless.config.json`) sets your accent, fonts and radius, and those values override the skill's defaults. The rules stay; the values become yours.
 
+### What a session looks like
+
+The agent reads the skill, finds what breaks the rules, fixes it and checks the result. This example is illustrative. The file names and rule numbers come from the real skill.
+
+<img src="docs/screenshots/agent-session-light.png" alt="Example session: the agent reads the Devtool Noir skill, lists six problems in a plan card, shows the code change and the finished card" width="100%" />
+
+| Before | Rule | After |
+|---|---|---|
+| Purple to pink gradient | Rule 5 | Neutral button |
+| Drop shadow on a dark card | Rule 12 | Thin border |
+| Emoji used as an icon | Rule 20 | No emoji |
+| No loading state | Rule 21 | Loading state added |
+| "Upgrade!" | Rule 22 | "Change plan" |
+
 ---
 
 ## Quickstart
@@ -57,8 +71,17 @@ git clone https://github.com/Hilal-11/slopless-ui-skills.git
 
 **2. Copy it into your project** (run from your project folder)
 
+macOS and Linux:
+
 ```bash
 mkdir -p .claude/skills && cp -r ../slopless-ui-skills/.claude/skills/devtool-noir .claude/skills/
+```
+
+Windows (PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force .claude/skills
+Copy-Item -Recurse ../slopless-ui-skills/.claude/skills/devtool-noir .claude/skills/
 ```
 
 **3. Say what is yours.** Create `DESIGN.md` in your project root:
@@ -86,7 +109,21 @@ Build the incident history page. Use the devtool-noir skill and DESIGN.md.
 Run the devtool-noir self-check on this page and fix anything that fails.
 ```
 
-Using Cursor, Copilot, Windsurf, Codex, Gemini CLI or Cline? See the [agent guides](https://sloplessui.com/docs/guides/agents).
+---
+
+## Works with your agent
+
+Claude Code reads the skill folder as it is. For the other agents, copy the same folder to `design/devtool-noir/` and add one short file that points to it.
+
+| Agent | What you add | Guide |
+|---|---|---|
+| **Claude Code** | `.claude/skills/devtool-noir/` | [Claude Code](https://sloplessui.com/docs/guides/agents/claude-code) |
+| **Cursor** | `.cursor/rules/devtool-noir.mdc` | [Cursor](https://sloplessui.com/docs/guides/agents/cursor) |
+| **GitHub Copilot** | `.github/instructions/devtool-noir.instructions.md` | [Copilot](https://sloplessui.com/docs/guides/agents/copilot) |
+| **Windsurf** | `.windsurf/rules/devtool-noir.md` | [Windsurf](https://sloplessui.com/docs/guides/agents/windsurf) |
+| **Codex** | A section in `AGENTS.md` | [Codex](https://sloplessui.com/docs/guides/agents/codex) |
+| **Gemini CLI** | A section in `GEMINI.md` | [Gemini CLI](https://sloplessui.com/docs/guides/agents/gemini-cli) |
+| **Cline** | `.clinerules/devtool-noir.md` | [Cline](https://sloplessui.com/docs/guides/agents/cline) |
 
 ---
 
@@ -94,13 +131,13 @@ Using Cursor, Copilot, Windsurf, Codex, Gemini CLI or Cline? See the [agent guid
 
 <table>
   <tr>
-    <td width="50%">
-      <img src="docs/screenshots/docs-light.png" alt="Introduction page, light theme" />
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/docs-light.png" alt="Introduction page of the docs, light theme" />
       <p align="center"><b>Docs</b>, light theme</p>
     </td>
-    <td width="50%">
-      <img src="docs/screenshots/reference-dark.png" alt="Reference overview, dark theme" />
-      <p align="center"><b>Reference</b>, dark theme</p>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/project-structure-dark.png" alt="Project structure page of the docs, dark theme" />
+      <p align="center"><b>Project structure</b>, dark theme</p>
     </td>
   </tr>
 </table>
@@ -111,7 +148,7 @@ The website is built with the Devtool Noir skill itself. It's the product's proo
 
 ## Skill layers
 
-Skills are organised in layers, so a project loads only what applies:
+Skills are organized in layers, so a project loads only what applies:
 
 | Layer | Answers | Example |
 |---|---|---|
@@ -133,8 +170,8 @@ Read more in [what is a skill](https://sloplessui.com/docs/concepts/what-is-a-sk
 |---|---|
 | Devtool Noir preset | Skill validator and compiler for Claude Code, Cursor and `AGENTS.md` |
 | Skill format (`skill.yaml`, `SKILL.md`) | `slopless` CLI: `init`, `add`, `list`, `update` |
-| Website and docs at [sloplessui.com](https://sloplessui.com) | `slopless audit`, MCP server, more presets and agents |
-| | Visual audits, GitHub Action, community skills |
+| Guides for seven agents | `slopless audit`, MCP server, more presets and agents |
+| Website and docs at [sloplessui.com](https://sloplessui.com) | Visual audits, GitHub Action, community skills |
 
 The full plan is on the [status page](https://sloplessui.com/docs/status). Finished work goes in the [changelog](https://sloplessui.com/changelog).
 
@@ -148,8 +185,9 @@ apps/
   web/                sloplessui.com: landing, docs (Fumadocs + MDX), skill pages
     content/docs/     all documentation as MDX
 packages/
-  schema/             Zod schemas for skill.yaml and slopless.config.json
-  cli/                the `slopless` CLI (in progress)
+  schema/             planned: Zod schemas for skill.yaml and slopless.config.json
+  cli/                planned: the `slopless` CLI
+docs/screenshots/     images used in this README
 DESIGN.md             design rules for this repository's own UI
 ```
 
