@@ -1,0 +1,35 @@
+---
+title: "SwiftUI"
+icon: Apple
+description: "Use the look while following Apple's conventions."
+---
+
+```swift title="Card.swift"
+import SwiftUI
+
+extension Color {
+    static let surface2 = Color("Surface2")
+    static let hairline = Color("Hairline")
+}
+
+struct Card<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+        content
+            .padding(20)
+            .background(Color.surface2, in: shape)
+            .overlay(shape.stroke(Color.hairline, lineWidth: 1))
+    }
+}
+```
+
+Add `Surface2` and `Hairline` to your asset catalog, with light and dark versions.
+
+## Check
+
+- Standard tab bars, navigation and sheets.
+- SF Symbols instead of a web icon set.
+- Custom fonts use `relativeTo:`, so Dynamic Type works.
+- Sheets use detents where they help.

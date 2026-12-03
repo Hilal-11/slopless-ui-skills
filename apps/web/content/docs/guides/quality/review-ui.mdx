@@ -1,0 +1,31 @@
+---
+title: "Review your UI"
+icon: ScanEye
+description: "Find what looks generic and fix it in a useful order."
+---
+
+## 1. Look at it yourself
+
+Open the screen at 375px and 1440px wide, in both themes. Press <kbd>Tab</kbd> through it.
+
+## 2. Ask for a review
+
+```text title="Prompt"
+Review this screen against the devtool-noir self-check.
+List each problem with the file, the line and the rule it breaks.
+Do not change anything yet.
+```
+
+## 3. Fix in this order
+
+1. **Broken:** text cut off, sideways scrolling, buttons that do nothing.
+2. **Hard to use:** low contrast, no focus ring, small touch targets.
+3. **Missing:** loading, empty and error states.
+4. **Inconsistent:** values that are not tokens.
+5. **Generic:** layout and copy that could belong to any product.
+
+## 4. Check again
+
+Run the same review after the fixes. Then look at the screen once more, because a checklist cannot see everything.
+
+An automatic version is planned as [`slopless audit`](/docs/reference/cli/audit).

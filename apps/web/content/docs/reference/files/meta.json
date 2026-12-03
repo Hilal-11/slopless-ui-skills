@@ -1,0 +1,1 @@
+{ "title": "Files", "icon": "Files", "defaultOpen": true, "pages": ["design-md", "config", "lockfile", "skill-md", "skill-yaml", "eval-prompts"] }

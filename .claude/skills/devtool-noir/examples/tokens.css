@@ -1,0 +1,167 @@
+/*
+ * Devtool Noir — Tailwind CSS v4 theme.
+ * Import after `@import "tailwindcss";`. Dark is the default theme;
+ * add `data-theme="light"` on <html> for the light theme.
+ * Replace --accent and the font variables with the project's own.
+ */
+
+:root {
+  --canvas: #000000;
+  --surface-1: #0a0a0a;
+  --surface-2: #111113;
+  --surface-3: #18181b;
+  --surface-4: #222225;
+  --border-subtle: rgb(255 255 255 / 0.06);
+  --border: rgb(255 255 255 / 0.1);
+  --border-strong: rgb(255 255 255 / 0.16);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --text-strong: #fafafa;
+  --text: #ededed;
+  --text-muted: #a1a1a1;
+  --text-subtle: #737373;
+  --text-disabled: #525252;
+
+  --accent: #3b82f6;
+  --accent-soft: color-mix(in oklab, var(--accent) 14%, transparent);
+
+  --success: #4ade80;
+  --success-soft: rgb(34 197 94 / 0.12);
+  --info: #60a5fa;
+  --info-soft: rgb(59 130 246 / 0.12);
+  --warning: #facc15;
+  --warning-soft: rgb(234 179 8 / 0.12);
+  --danger: #f87171;
+  --danger-soft: rgb(239 68 68 / 0.12);
+  --violet: #c4b5fd;
+  --violet-soft: rgb(139 92 246 / 0.12);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --canvas: #ffffff;
+  --surface-1: #fafafa;
+  --surface-2: #f4f4f5;
+  --surface-3: #ececee;
+  --surface-4: #e4e4e7;
+  --border-subtle: rgb(0 0 0 / 0.06);
+  --border: rgb(0 0 0 / 0.1);
+  --border-strong: rgb(0 0 0 / 0.16);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.8);
+  --text-strong: #0a0a0a;
+  --text: #171717;
+  --text-muted: #525252;
+  --text-subtle: #737373;
+  --text-disabled: #a3a3a3;
+  --success: #15803d;
+  --info: #1d4ed8;
+  --warning: #a16207;
+  --danger: #b91c1c;
+  --violet: #6d28d9;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-border-subtle: var(--border-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text-strong: var(--text-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-text-disabled: var(--text-disabled);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+
+  /* Set these from next/font (or @font-face) in the app. */
+  --font-display: var(--font-display-family, ui-serif, Georgia, serif);
+  --font-sans: var(--font-sans-family, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-mono-family, ui-monospace, SFMono-Regular, monospace);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+
+  --shadow-highlight: var(--highlight);
+  --shadow-overlay: var(--highlight), 0 16px 48px rgb(0 0 0 / 0.6);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--text-strong);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility text-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw + 1rem, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@utility text-gradient {
+  background: linear-gradient(180deg, var(--text-strong) 30%, var(--text-subtle));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+@utility fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

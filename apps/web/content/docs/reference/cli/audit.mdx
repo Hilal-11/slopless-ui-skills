@@ -1,0 +1,26 @@
+---
+title: "audit"
+description: "Check UI code against the rules."
+status: planned
+---
+
+```bash title="Terminal"
+slopless audit src
+```
+
+## Check the real screen
+
+```bash title="Terminal"
+slopless audit src --visual --url http://localhost:3000
+```
+
+This will take screenshots and score them with a vision model. It comes after the code audit.
+
+## Options
+
+| Option | Meaning |
+| --- | --- |
+| `--visual` | Also check screenshots. |
+| `--url <url>` | The running app to check. |
+
+Until then, follow the [review guide](/docs/guides/quality/review-ui).

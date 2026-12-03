@@ -1,0 +1,154 @@
+/* Docs pages: Fumadocs parts restyled with the site tokens. */
+
+@keyframes docs-enter {
+  from {
+    opacity: 0;
+  }
+}
+.docs-enter {
+  animation: docs-enter 160ms ease-out;
+}
+
+/* Thin scrollbar without arrows, visible while the pointer is in the sidebar. */
+.docs-scroll {
+  scrollbar-gutter: stable;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+}
+.docs-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.docs-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: transparent;
+}
+.docs-scroll:hover::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+}
+@supports not selector(::-webkit-scrollbar) {
+  .docs-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+.docs-prose {
+  color: var(--fg-muted);
+  line-height: 1.75;
+}
+.docs-prose :is(h2, h3, h4) {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--fg-strong);
+}
+.docs-prose h2 {
+  margin-top: 3rem;
+  font-size: 1.5rem;
+}
+.docs-prose h3 {
+  margin-top: 2rem;
+  font-size: 1.1875rem;
+}
+.docs-prose :is(strong, th) {
+  color: var(--fg);
+  font-weight: 600;
+}
+.docs-prose :not(.not-prose, .not-prose *):is(p a, li a, td a) {
+  color: var(--fg);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color 200ms,
+    text-decoration-thickness 200ms;
+}
+.docs-prose :not(.not-prose, .not-prose *):is(p a, li a, td a):hover {
+  color: var(--brand);
+  text-decoration-thickness: 2px;
+}
+
+/* Code blocks: black title bar, slightly raised code, thin frame. */
+.docs-prose figure.shiki {
+  border-radius: 8px;
+  border-color: var(--line-strong);
+  background: var(--surface-1);
+  box-shadow: none;
+}
+.docs-prose figure.shiki > div:has(> figcaption) {
+  height: 2.5rem;
+  border-color: var(--line-strong);
+  background: var(--canvas);
+  font-size: 0.8125rem;
+}
+.docs-prose figure.shiki pre {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+.docs-prose figure.shiki > div:has(> pre) {
+  padding-block: 1rem;
+}
+
+/* In tabs, the strip above is the top of the frame. */
+.docs-prose [role="tabpanel"] figure.shiki {
+  border-radius: 0 0 8px 8px;
+}
+.docs-prose div:has(> [role="tablist"]):has(> [role="tabpanel"] figure.shiki) {
+  border-radius: 8px;
+  border-color: var(--line-strong);
+  background: var(--canvas);
+}
+
+.docs-prose :not(pre) > code {
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface-3);
+  padding: 0.125rem 0.375rem;
+  font-size: 0.8125em;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+/* Callouts and tables share the code block radius */
+.docs-callout {
+  display: flex;
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+  padding: 1rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.docs-prose > :first-child {
+  margin-top: 1.5rem;
+}
+
+/* Copy and view buttons */
+.docs-actions button {
+  height: 2.25rem;
+  border-radius: 9999px;
+  padding-inline: 0.875rem;
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    transform 120ms;
+}
+.docs-actions button:active {
+  transform: scale(0.98);
+}
+
+#nd-toc {
+  padding-inline-end: 1.5rem;
+}
+.docs-prose .\@container.bg-fd-card {
+  border-radius: 14px;
+  box-shadow: none;
+}
+.docs-prose .\@container.bg-fd-card > * {
+  border-radius: 10px;
+  box-shadow: none;
+}

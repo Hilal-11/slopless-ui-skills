@@ -1,0 +1,44 @@
+---
+title: "How it works"
+icon: Workflow
+description: "How design rules travel from a skill file to the code your agent writes."
+---
+
+## The short version
+
+1. A skill describes good design as clear rules.
+2. Your design profile says what is special about your product.
+3. Your agent reads both while it writes code.
+4. A checklist at the end catches what it missed.
+
+## What your agent reads
+
+| Step | What happens |
+| --- | --- |
+| **You ask** | You describe what the screen is for. |
+| **Match** | The agent compares your request with the skill's description. |
+| **Load rules** | It reads `SKILL.md`, which stays under 300 lines. |
+| **Load detail** | It opens only the reference it needs, such as `motion.md`. |
+| **Apply your profile** | Your tokens replace the skill's default values. |
+| **Write** | It writes code in your framework. |
+| **Self-check** | It goes through the checklist and repairs what fails. |
+
+Loading detail only when needed leaves more of the agent's memory for your code.
+
+## Rules and values stay separate
+
+A skill holds **rules**. Your profile holds **values**.
+
+```md title="SKILL.md"
+Use exactly one brand accent.
+```
+
+```md title="DESIGN.md"
+Accent: #22c55e
+```
+
+This split is why two projects can use the same skill and still look different.
+
+## One source, many agents
+
+Each agent expects its own file format. Skills are written once, and the planned compiler will turn them into every format. See [agents and targets](/docs/concepts/targets).

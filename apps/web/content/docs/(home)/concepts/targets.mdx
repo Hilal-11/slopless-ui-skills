@@ -1,0 +1,28 @@
+---
+title: "Agents and targets"
+icon: Bot
+description: "Each AI agent reads a different file. A target is one of those formats."
+---
+
+| Agent | Target file | When it loads |
+| --- | --- | --- |
+| [Claude Code](/docs/guides/agents/claude-code) | `.claude/skills/<name>/SKILL.md` | When the request matches |
+| [Cursor](/docs/guides/agents/cursor) | `.cursor/rules/*.mdc` | By file pattern or description |
+| [GitHub Copilot](/docs/guides/agents/copilot) | `.github/instructions/*.instructions.md` | By file pattern |
+| [Windsurf](/docs/guides/agents/windsurf) | `.windsurf/rules/*.md` | Depends on the rule setting |
+| [Codex](/docs/guides/agents/codex) | `AGENTS.md` | Always |
+| [Gemini CLI](/docs/guides/agents/gemini-cli) | `GEMINI.md` | Always |
+| [Cline](/docs/guides/agents/cline) | `.clinerules/` | Always, unless limited to paths |
+
+## Full and short versions
+
+Some agents load their rule file with every request. A long file there wastes space your code needs.
+
+The planned compiler will make two versions:
+
+- **Full** for agents that load skills when needed.
+- **Short** for agents that always load. It keeps the hard rules and links to the rest.
+
+## Formats stay out of skills
+
+Skill sources never mention one agent's format. When an agent changes its format, only the compiler changes.

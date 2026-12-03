@@ -1,0 +1,57 @@
+---
+title: "Use an existing project"
+icon: FolderGit2
+description: "Improve a live product in small steps, without a full redesign."
+---
+
+<Callout type="warn" title="Commit first">
+Start from a clean Git state, so you can see and undo every change.
+</Callout>
+
+<Steps>
+<Step>
+
+### Record what you have
+
+```text title="Prompt"
+Read our theme files and components. Write DESIGN.md with the colors,
+fonts, spacing and radius we really use. Do not change any code.
+```
+
+</Step>
+<Step>
+
+### Remove the conflicts
+
+You may find nine grays and six radius values. Decide which ones stay, and edit `DESIGN.md`.
+
+</Step>
+<Step>
+
+### Move values into tokens
+
+```text title="Prompt"
+Replace hard-coded colors, spacing and radius with the tokens in DESIGN.md.
+Keep the look the same. Work on one folder at a time.
+```
+
+</Step>
+<Step>
+
+### Fix one screen
+
+Choose the screen people use most. Review it, fix it, then look at it in a browser.
+
+</Step>
+<Step>
+
+### Continue
+
+Go screen by screen. Small changes are easier to check.
+
+</Step>
+</Steps>
+
+## Keep what users know
+
+Do not move buttons or rename things only to match a preset. Familiar placement matters more than a new look.

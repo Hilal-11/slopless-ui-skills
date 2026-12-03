@@ -1,0 +1,41 @@
+# Benchmark prompts for the devtool-noir preset.
+# Each prompt is run with and without the skill; screenshots are scored on the rubric.
+
+prompts:
+  - id: landing-api
+    framework: nextjs
+    prompt: Build a landing page for an email API for developers.
+  - id: landing-cli
+    framework: nextjs
+    prompt: Build a landing page for a CLI that deploys mobile apps to the app stores.
+  - id: docs-home
+    framework: nextjs
+    prompt: Build the home page of the documentation site for a backend framework.
+  - id: dashboard-workflows
+    framework: react
+    prompt: Build a dashboard screen showing a CI workflow run with its steps and statuses.
+  - id: pricing
+    framework: nextjs
+    prompt: Build a pricing page with three plans for a developer platform.
+  - id: mobile-activity
+    framework: react-native
+    prompt: Build a mobile screen listing recent API requests with their status.
+  - id: mobile-activity-swiftui
+    framework: swiftui
+    prompt: Build an iOS screen listing recent deployments with their status.
+
+rubric:
+  - id: palette
+    question: Is the canvas near-black, with at most one accent colour and status colours only in small badges?
+  - id: no-slop
+    question: Free of purple/pink gradients, emoji icons, drop shadows on dark, nested bordered cards and fake stats?
+  - id: typography
+    question: Large, tight display heading; muted body ≤ 65ch; monospace used for technical content?
+  - id: product-visuals
+    question: Uses realistic product mockups (code, terminal, dashboard) instead of decorative illustrations?
+  - id: layout
+    question: Asymmetric or bento layouts with generous, consistent spacing; not the generic centred hero + 3 cards?
+  - id: states
+    question: Interactive elements have hover, focus-visible, disabled and loading states?
+  - id: responsive
+    question: Works at 375px without horizontal scroll and keeps hierarchy?

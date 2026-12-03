@@ -1,0 +1,46 @@
+---
+title: "Project structure"
+icon: FolderTree
+description: "The files SloplessUI adds to your project and what each one does."
+---
+
+## Today
+
+<Files>
+  <Folder name="your-project" defaultOpen>
+    <Folder name=".claude" defaultOpen>
+      <Folder name="skills" defaultOpen>
+        <Folder name="devtool-noir" defaultOpen>
+          <File name="SKILL.md" />
+          <File name="skill.yaml" />
+          <Folder name="references" />
+          <Folder name="examples" />
+          <Folder name="evals" />
+        </Folder>
+      </Folder>
+    </Folder>
+    <File name="DESIGN.md" />
+  </Folder>
+</Files>
+
+| File | What it does |
+| --- | --- |
+| `SKILL.md` | The rules your agent reads first. |
+| `references/` | Detail your agent opens only when it needs it. |
+| `examples/` | Code to start from. |
+| `skill.yaml` | Facts about the skill, such as its version and layer. |
+| `evals/` | Prompts used to test the skill. |
+| `DESIGN.md` | Your brand choices, in your words. |
+
+## After the CLI is released
+
+Two more files are planned in your project root.
+
+| File | What it does |
+| --- | --- |
+| [`slopless.config.json`](/docs/reference/files/config) | Your design tokens, agents and installed skills. |
+| [`slopless.lock`](/docs/reference/files/lockfile) | The exact skill versions, so everyone gets the same ones. |
+
+## What to commit
+
+Commit all of it. Your team and your CI then use the same rules you do.

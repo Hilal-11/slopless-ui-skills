@@ -1,0 +1,44 @@
+---
+title: "React Native"
+icon: Smartphone
+description: "Use Devtool Noir in a React Native or Expo app."
+---
+
+## Tokens
+
+```ts title="theme.ts"
+export const theme = {
+  colors: {
+    canvas: "#000000",
+    surface2: "#111113",
+    surface3: "#18181b",
+    border: "rgba(255,255,255,0.10)",
+    text: "#ededed",
+    textMuted: "#a1a1a1",
+    accent: "#22c55e",
+  },
+  radius: { sm: 6, md: 10, lg: 14, xl: 20 },
+  space: [0, 4, 8, 12, 16, 24, 32, 48],
+} as const;
+```
+
+## A pressable row
+
+```tsx title="row.tsx"
+<Pressable
+  accessibilityRole="button"
+  style={({ pressed }) => [
+    styles.row,
+    { backgroundColor: pressed ? theme.colors.surface3 : theme.colors.surface2 },
+  ]}
+>
+  <Text style={{ color: theme.colors.text }}>Deployments</Text>
+</Pressable>
+```
+
+## Check
+
+- Touch targets are at least 44pt on iOS and 48dp on Android.
+- Content stays inside safe areas.
+- Pressed states replace hover.
+- Lists have loading, empty and error states.

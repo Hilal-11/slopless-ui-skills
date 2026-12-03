@@ -1,0 +1,40 @@
+---
+title: "Set up the repository"
+icon: GitPullRequest
+description: "Run the project on your computer."
+---
+
+## Requirements
+
+- Node.js 22 or newer
+- pnpm
+- Git
+
+## Run it
+
+```bash title="Terminal"
+git clone https://github.com/Hilal-11/slopless-ui-skills.git
+cd slopless-ui-skills
+pnpm install
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Start the website |
+| `pnpm build` | Make a production build |
+| `pnpm lint` | Check code style |
+| `pnpm typecheck` | Check types |
+
+## Before a pull request
+
+1. Keep the change small.
+2. Run lint, typecheck and build.
+3. For UI changes, add screenshots in both themes, at phone and desktop size.
+4. Say what you changed and why.
+
+Our own UI follows our own rules. See [what counts as slop](/docs/concepts/slop).
