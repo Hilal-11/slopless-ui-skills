@@ -12,22 +12,15 @@ const invoices = [
   { id: "INV-0009", date: "Sep 1", amount: "$192.00", status: "Paid", tone: "success" },
 ] as const;
 
-const findings = [
-  "Gradient used as decoration",
-  "Emoji instead of icons",
-  "Numbers nobody can verify",
-  "Every card looks the same",
-];
-
-function Pin({ n, className }: { n: number; className: string }) {
+function Pin({ children, className }: { children: string; className: string }) {
   return (
     <span
       className={cn(
-        "absolute flex size-6 items-center justify-center rounded-full bg-[#b93a10] font-mono text-xs font-medium text-white",
+        "absolute z-1 flex h-6 items-center rounded-full bg-[#b93a10] px-2.5 font-sans text-xs font-medium tracking-normal whitespace-nowrap text-white max-lg:hidden",
         className,
       )}
     >
-      {n}
+      {children}
     </span>
   );
 }
@@ -35,10 +28,10 @@ function Pin({ n, className }: { n: number; className: string }) {
 /** Deliberately generic: the exhibit the product exists to prevent. */
 function Generic() {
   return (
-    <div className="relative flex h-full flex-col items-center bg-[#f6f5ff] px-4 pt-10 text-center text-slate-900 md:px-12 md:pt-12">
+    <div className="relative flex h-full flex-col items-center bg-[#f6f5ff] px-4 pt-12 text-center text-slate-900 md:px-12 md:pt-20">
       <p className="relative bg-linear-to-r from-indigo-600 to-pink-500 bg-clip-text text-3xl font-extrabold text-transparent md:text-5xl">
         Unlock Seamless Billing
-        <Pin n={1} className="-top-6 right-0 md:top-3 md:-right-10" />
+        <Pin className="-top-8 right-0">Decorative gradient</Pin>
       </p>
       <p className="mt-3 max-w-md text-sm text-slate-500">
         Supercharge your workflow with our revolutionary all-in-one billing solution.
@@ -47,7 +40,7 @@ function Generic() {
         Get Started Now ✨
       </div>
       <div className="relative mt-7 flex gap-6 text-sm md:gap-16">
-        <Pin n={3} className="-top-4 -right-1 md:top-3 md:-right-10" />
+        <Pin className="top-3 -right-4 translate-x-full">Numbers nobody can verify</Pin>
         {[
           ["10k+", "Happy Users"],
           ["99.9%", "Satisfaction"],
@@ -66,8 +59,8 @@ function Generic() {
           ["⚡", "Easy to Use"],
         ].map(([emoji, title], i) => (
           <div key={title} className="relative rounded-2xl bg-white p-3 shadow-lg md:p-6">
-            {i === 2 && <Pin n={2} className="top-4 right-1 md:top-7 md:right-6" />}
-            {i === 2 && <Pin n={4} className="-right-2 -bottom-3 md:-top-3 md:bottom-auto" />}
+            {i === 2 && <Pin className="top-7 right-4">Emoji as icon</Pin>}
+            {i === 2 && <Pin className="-top-3 left-1/2 -translate-x-1/2">Every card the same</Pin>}
             <p className="text-2xl">{emoji}</p>
             <p className="mt-2 text-xs font-bold md:text-base">{title}</p>
             <p className="mt-1 text-xs text-slate-500 max-md:hidden">
@@ -100,7 +93,7 @@ function Designed() {
       <div className="relative min-w-0 flex-1 p-5 md:p-10">
         {/* Redline: the edge every block on the page starts from. */}
         <span className="absolute inset-y-0 left-2 w-px bg-brand/70 md:left-7" />
-        <span className="absolute bottom-4 left-0 hidden w-7 text-center font-mono text-xs text-brand md:block">
+        <span className="absolute top-4 left-0 hidden w-7 text-center font-mono text-xs text-brand md:block">
           28
         </span>
 
@@ -162,62 +155,46 @@ export function Compare() {
   const [split, setSplit] = useState(58);
 
   return (
-    <figure>
-      <div className="overflow-hidden rounded-xl border border-line bg-surface-2">
-        <div className="flex h-12 items-center justify-between gap-4 border-b border-line-subtle px-5 text-[13px]">
-          <span className="font-medium text-fg">With SloplessUI</span>
-          <span className="hidden truncate font-mono text-fg-muted md:block">
-            &quot;Build a billing page for my SaaS&quot;
-          </span>
-          <span className="text-fg-muted">Without skills</span>
+    <div className="flex h-full flex-col">
+      <div className="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-line-subtle px-5 text-[13px]">
+        <span className="font-medium text-fg">With SloplessUI</span>
+        <span className="text-fg-muted">Without skills</span>
+      </div>
+      <div
+        className="relative flex-1 overflow-hidden select-none"
+        style={{ "--split": `${split}%` } as CSSProperties}
+      >
+        <div aria-hidden className="absolute inset-0">
+          <Designed />
         </div>
         <div
-          className="relative h-[520px] overflow-hidden select-none md:h-[560px]"
-          style={{ "--split": `${split}%` } as CSSProperties}
+          aria-hidden
+          className="absolute inset-0"
+          style={{ clipPath: "inset(0 0 0 var(--split))" }}
         >
-          <div aria-hidden className="absolute inset-0">
-            <Designed />
-          </div>
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{ clipPath: "inset(0 0 0 var(--split))" }}
-          >
-            <Generic />
-          </div>
-          <input
-            type="range"
-            min={0}
-            max={100}
-            value={split}
-            onChange={(e) => setSplit(Number(e.target.value))}
-            aria-label="Compare the page with and without SloplessUI"
-            aria-valuetext={`${split}% with SloplessUI`}
-            className="compare-range peer absolute inset-0 z-10 h-full w-full cursor-ew-resize opacity-0"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-(--split) w-0.5 -translate-x-1/2 bg-brand"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 left-(--split) flex size-11 -translate-1/2 items-center justify-center rounded-full border-2 border-brand bg-canvas text-fg outline-offset-2 outline-brand peer-focus-visible:outline-2"
-          >
-            <MoveHorizontal strokeWidth={1.5} className="size-5" />
-          </div>
+          <Generic />
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={split}
+          onChange={(e) => setSplit(Number(e.target.value))}
+          aria-label="Compare the page with and without SloplessUI"
+          aria-valuetext={`${split}% with SloplessUI`}
+          className="compare-range peer absolute inset-0 z-10 h-full w-full cursor-ew-resize opacity-0"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-(--split) w-0.5 -translate-x-1/2 bg-brand"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute top-[46%] left-(--split) flex size-11 -translate-1/2 items-center justify-center rounded-full border-2 border-brand bg-canvas text-fg outline-offset-2 outline-brand peer-focus-visible:outline-2"
+        >
+          <MoveHorizontal strokeWidth={1.5} className="size-5" />
         </div>
       </div>
-      <figcaption className="mt-5 grid gap-x-8 gap-y-3 text-sm text-fg-muted sm:grid-cols-2 lg:grid-cols-4">
-        {findings.map((text, i) => (
-          <span key={text} className="flex items-baseline gap-3">
-            <span className="font-mono text-brand">{i + 1}</span>
-            {text}
-          </span>
-        ))}
-        <span className="text-[13px] sm:col-span-2 lg:col-span-4">
-          Illustrative example, not a benchmark result.
-        </span>
-      </figcaption>
-    </figure>
+    </div>
   );
 }
