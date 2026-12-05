@@ -5,6 +5,8 @@ export const site = {
   description:
     "Agentic UI/UX skills that teach AI coding agents to build interfaces that look designed, on web and mobile.",
   github: "https://github.com/Hilal-11/slopless-ui-skills",
+  /** Buy Me a Coffee page. */
+  coffee: "https://buymeacoffee.com/hilal_11",
 } as const;
 
 /** An item without a link opens the products menu. */

@@ -16,6 +16,7 @@ import { MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
 import { DocsSidebar } from "@/components/docs/sidebar";
 import { Logo } from "@/components/site/logo";
+import { CoffeeButton } from "@/components/site/coffee-button";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { Pattern, type PatternVariant } from "@/components/ui/pattern";
 import { site } from "@/lib/site";
@@ -64,6 +65,7 @@ function DocsHeader() {
         >
           <Search aria-hidden strokeWidth={1.5} className="size-5" />
         </button>
+        <CoffeeButton size="sm" className="mr-2 hidden sm:inline-flex" />
         <ThemeToggle />
         <SidebarTrigger className={cn(iconButton, "md:hidden")}>
           <Menu aria-hidden strokeWidth={1.5} className="size-5" />
