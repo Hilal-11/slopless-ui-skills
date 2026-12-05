@@ -31,6 +31,10 @@
   --fg-disabled: #525252;
 
   --brand: #ff7a4d;
+  /* Shell commands, in the colours the docs code blocks use. */
+  --syntax-command: #bf7af0;
+  --syntax-argument: #58c760;
+  --syntax-flag: #79b8ff;
   --brand-soft: color-mix(in oklab, var(--brand) 14%, transparent);
   --btn-from: #ececec;
   --btn-to: #c8c8c8;
@@ -104,6 +108,9 @@
   --fg-disabled: #a3a3a3;
 
   --brand: #b93a10;
+  --syntax-command: #7820bc;
+  --syntax-argument: #0f6b2b;
+  --syntax-flag: #005cc5;
   --btn-from: #444444;
   --btn-to: #141414;
   --btn-text: #fafafa;
@@ -264,6 +271,27 @@
   line-height: 1.6;
   text-wrap: pretty;
 }
+/* Page and section titles in the same voice as the docs: Geist, tight tracking. */
+@utility type-page {
+  font-family: var(--font-sans);
+  font-size: clamp(2.125rem, 1.2vw + 1.75rem, 2.75rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+@utility type-section {
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+  line-height: 1.333;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+@utility type-body {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
 @utility type-eyebrow {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -386,7 +414,25 @@
   filter: invert(1);
 }
 
-/* Announcement: a ray of light travels around the border. */
+/* Announcement: a soft rose to peach wash, and a ray of light that travels around the border. */
+.announce {
+  --wash-rose: rgb(236 88 130 / 0.22);
+  --wash-peach: rgb(255 122 77 / 0.18);
+  --wash-gold: rgb(255 178 92 / 0.16);
+  --slot: #2b2220;
+  --slot-ring: #1c1513;
+  background-image:
+    radial-gradient(60% 170% at 0% 0%, var(--wash-rose), transparent),
+    radial-gradient(70% 170% at 55% 115%, var(--wash-peach), transparent),
+    radial-gradient(60% 190% at 100% 0%, var(--wash-gold), transparent);
+}
+:root[data-theme="light"] .announce {
+  --wash-rose: rgb(255 150 178 / 0.36);
+  --wash-peach: rgb(255 168 128 / 0.34);
+  --wash-gold: rgb(255 206 142 / 0.42);
+  --slot: #fff8f3;
+  --slot-ring: #fce9dd;
+}
 @property --beam {
   syntax: "<angle>";
   inherits: false;
@@ -499,11 +545,6 @@
     transform: translateY(12px);
   }
 }
-@keyframes word {
-  from {
-    opacity: 0.18;
-  }
-}
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -511,15 +552,6 @@
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0px entry 180px;
-    }
-    /* Statement: each word lights up as the section crosses the viewport. */
-    .statement {
-      view-timeline: --statement block;
-    }
-    .statement-word {
-      animation: word linear both;
-      animation-timeline: --statement;
-      animation-range: cover calc(22% + var(--i) * 1.4%) cover calc(28% + var(--i) * 1.4%);
     }
   }
 }
@@ -584,4 +616,48 @@
   z-index: -1;
   color: #ffffff;
   opacity: var(--btn-texture);
+}
+
+/* Behind the top of the skills and showcase pages: the docs pattern plus faint light rays. */
+.page-pattern {
+  color: var(--fg-strong);
+  mask-image:
+    linear-gradient(to bottom, #000 30%, transparent),
+    radial-gradient(ellipse 62% 95% at 50% 100%, transparent 25%, #000 100%);
+  mask-composite: intersect;
+}
+.page-rays {
+  background:
+    radial-gradient(ellipse 50% 60% at 50% -10%, color-mix(in srgb, var(--fg-strong) 7%, transparent), transparent 70%),
+    repeating-conic-gradient(
+      from 180deg at 50% -30%,
+      transparent 0deg,
+      color-mix(in srgb, var(--fg-strong) 4.5%, transparent) 3deg,
+      transparent 6deg 13deg
+    );
+  mask-image: radial-gradient(ellipse 55% 85% at 50% 0%, #000 15%, transparent 75%);
+}
+
+/* Smooth scrolling is done by Lenis, so the browser must not smooth it again. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+
+/* Home page bento: search results slide in when the query changes. */
+@keyframes bento-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+/* Home page rules: the active tab's bar fills while a pattern is on screen. */
+@keyframes rules-progress {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }

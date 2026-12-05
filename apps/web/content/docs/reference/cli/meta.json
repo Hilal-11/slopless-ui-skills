@@ -1,1 +1,0 @@
-{ "title": "CLI", "icon": "SquareTerminal", "defaultOpen": true, "pages": ["index", "init", "add", "list", "search", "update", "preset", "targets", "audit", "fix", "mcp", "create"] }

@@ -1,0 +1,108 @@
+---
+title: "Quickstart"
+icon: Zap
+description: "Add the Devtool Noir skill to a project and build your first screen with it."
+---
+
+This guide uses Claude Code, because the skill already ships in its format. For other tools, see [Agents](/docs/agents).
+
+## Before you start
+
+You need:
+
+- A project with some UI, or an empty one.
+- [Claude Code](https://code.claude.com) installed.
+- Git.
+
+## Set it up
+
+<Steps>
+<Step>
+
+### Get the skill
+
+Clone the SloplessUI repository next to your project.
+
+```bash title="Terminal"
+git clone https://github.com/Hilal-11/slopless-ui-skills.git
+```
+
+</Step>
+<Step>
+
+### Copy it into your project
+
+Run this from your project folder.
+
+```bash tab="macOS and Linux"
+mkdir -p .claude/skills
+cp -r ../slopless-ui-skills/.claude/skills/devtool-noir .claude/skills/
+```
+
+```powershell tab="Windows"
+New-Item -ItemType Directory -Force .claude/skills
+Copy-Item -Recurse ../slopless-ui-skills/.claude/skills/devtool-noir .claude/skills/
+```
+
+</Step>
+<Step>
+
+### Say what is yours
+
+Create `DESIGN.md` in your project root. These choices win over the skill's defaults.
+
+```md title="DESIGN.md"
+# Design brief
+
+Product: a status page for small teams.
+Feel: calm and precise.
+
+- Accent: #22c55e
+- Display font: Geist
+- Body font: Geist
+- Mono font: Geist Mono
+```
+
+</Step>
+<Step>
+
+### Ask for a screen
+
+Start Claude Code and describe what the screen is for. You do not need to describe how it looks.
+
+```text title="Prompt"
+Build the incident history page. Use the devtool-noir skill and DESIGN.md.
+```
+
+</Step>
+<Step>
+
+### Check the result
+
+Ask your agent to run the skill's own checklist.
+
+```text title="Prompt"
+Run the devtool-noir self-check on this page and fix anything that fails.
+```
+
+</Step>
+</Steps>
+
+## When the CLI is released
+
+The same setup will take one command. It does not work yet.
+
+```package-install
+npx sloplessui init
+```
+
+## Next steps
+
+<Cards>
+  <Card title="Customize the look" href="/docs/design-profile" icon="SlidersHorizontal">
+    Change the accent, fonts and radius.
+  </Card>
+  <Card title="Browse skills" href="/docs/skills" icon="LayoutGrid">
+    Pick the style your product needs.
+  </Card>
+</Cards>

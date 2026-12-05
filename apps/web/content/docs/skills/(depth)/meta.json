@@ -1,0 +1,13 @@
+{
+  "title": "Depth & material",
+  "icon": "Layers",
+  "pages": [
+    "glassmorphism-ui",
+    "liquid-glass-ui",
+    "neumorphism-ui",
+    "claymorphism-ui",
+    "skeuomorphic-ui",
+    "material-depth-ui",
+    "spatial-3d-ui"
+  ]
+}

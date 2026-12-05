@@ -6,8 +6,8 @@ export default function CompareDemo() {
     <div className="h-[60vh] w-full">
       <Compare
         label="Compare before and after"
-        first={<ImageStack group="landing" side="before" />}
-        second={<ImageStack group="landing" side="after" />}
+        first={<ImageStack group="landing" side="after" />}
+        second={<ImageStack group="landing" side="before" />}
         autoplay
         sparkles
       />

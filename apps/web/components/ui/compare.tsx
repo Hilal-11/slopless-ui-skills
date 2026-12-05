@@ -48,7 +48,7 @@ export function Compare({
     root.current?.style.setProperty("--split", `${value}%`);
     if (!range.current) return;
     range.current.value = String(Math.round(value));
-    range.current.setAttribute("aria-valuetext", `${Math.round(value)}% before`);
+    range.current.setAttribute("aria-valuetext", `${Math.round(value)}% after`);
   }
 
   useEffect(() => {
@@ -108,7 +108,7 @@ export function Compare({
         max={100}
         defaultValue={initial}
         aria-label={label}
-        aria-valuetext={`${initial}% before`}
+        aria-valuetext={`${initial}% after`}
         onChange={(event) => move(Number(event.target.value))}
         className="compare-range peer pointer-events-none absolute inset-0 z-10 h-full w-full opacity-0"
       />

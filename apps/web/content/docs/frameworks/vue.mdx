@@ -1,0 +1,67 @@
+---
+title: "Vue"
+icon: Hexagon
+description: "Use SloplessUI skills in a Vue 3 app built with Vite."
+---
+
+`init` finds Vue from `vue` in `package.json`, then writes the skill where your agent reads it. Until the CLI ships, copy the skill by hand as shown on [Agents](/docs/agents).
+
+<Steps>
+<Step>
+
+### Install
+
+```package-install
+npx sloplessui init
+```
+
+</Step>
+<Step>
+
+### Add the tokens
+
+Copy `tokens.css` from the skill into your project, then load it.
+
+```css title="tokens.css"
+:root {
+  --canvas: #0a0a0a;
+  --text: #f5f5f5;
+  --accent: #22c55e;
+}
+```
+
+```css title="src/assets/main.css"
+@import "./tokens.css";
+```
+
+</Step>
+<Step>
+
+### Load fonts
+
+Import fonts and tokens once, before the app mounts.
+
+```ts title="src/main.ts"
+import "@fontsource-variable/geist";
+import "./assets/main.css";
+```
+
+</Step>
+<Step>
+
+### Ask for a screen
+
+Name the skill once; your agent applies it to the code it writes.
+
+```text title="Prompt"
+Build the settings page with the devtool-noir skill and DESIGN.md.
+```
+
+</Step>
+</Steps>
+
+## Ask for these too
+
+- Loading states with `<Suspense>` or a `v-if` skeleton.
+- `<Transition>` that is turned off for reduced motion.
+- Empty and error states for every async list.

@@ -1,1 +1,0 @@
-{ "title": "Agents", "icon": "Bot", "defaultOpen": true, "pages": ["index", "claude-code", "cursor", "copilot", "windsurf", "codex", "gemini-cli", "cline"] }

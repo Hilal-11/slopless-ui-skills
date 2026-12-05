@@ -17,7 +17,7 @@ const guides: Omit<PillAgent, "path">[] = [
 
 const pillAgents: PillAgent[] = guides.map((guide) => ({
   ...guide,
-  href: `/docs/guides/agents/${guide.href}`,
+  href: "/docs/agents",
   path: logos.find((logo) => logo.name === guide.name)?.path ?? "",
 }));
 

@@ -14,7 +14,7 @@ import { useFooterItems } from "fumadocs-ui/utils/use-footer-items";
 import { ArrowLeft, ArrowRight, Menu, Search } from "lucide-react";
 import { MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
-import { DocsSidebar, useSections } from "@/components/docs/sidebar";
+import { DocsSidebar } from "@/components/docs/sidebar";
 import { Logo } from "@/components/site/logo";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { Pattern, type PatternVariant } from "@/components/ui/pattern";
@@ -26,7 +26,7 @@ const iconButton =
 
 const headerLinks = [
   { href: "/skills", label: "Skills" },
-  { href: "/presets", label: "Presets" },
+  { href: "/showcase", label: "Showcase" },
   { href: "/changelog", label: "Changelog" },
   { href: site.github, label: "GitHub" },
 ];
@@ -73,18 +73,15 @@ function DocsHeader() {
   );
 }
 
-/** Each section has its own pattern, so you can tell where you are. */
-const sectionPatterns: Record<string, PatternVariant> = {
-  Home: "pixels",
-  Guides: "boxes",
-  Skills: "blocks",
-  Reference: "dots",
-  Contribute: "crosses",
-};
+/** Each part of the docs has its own pattern, so you can tell where you are. */
+function patternFor(pathname: string): PatternVariant {
+  if (pathname.startsWith("/docs/skills")) return "blocks";
+  if (pathname.startsWith("/docs/frameworks")) return "boxes";
+  return "pixels";
+}
 
 function DocsPattern() {
-  const { active } = useSections();
-  const variant = sectionPatterns[String(active?.name)] ?? "pixels";
+  const variant = patternFor(usePathname());
   return (
     <div aria-hidden className="docs-pattern">
       <Pattern key={variant} variant={variant} glow />
@@ -94,16 +91,14 @@ function DocsPattern() {
 
 /** Grid that hosts the header, sidebar, article and table of contents. */
 function DocsContainer({ className, style, children, ...props }: ComponentProps<"div">) {
-  const { collapsed } = useSidebar();
   return (
     <div
       id="nd-docs-layout"
-      data-sidebar-collapsed={collapsed}
       {...props}
       className={cn(
         "relative isolate grid min-h-dvh overflow-x-clip transition-[--fd-sidebar-col] duration-200 ease-out",
         "[--fd-docs-height:100dvh] [--fd-header-height:0px] [--fd-sidebar-col:0px] [--fd-toc-popover-height:0px] [--fd-toc-width:0px]",
-        "md:[--fd-sidebar-col:261px] md:data-[sidebar-collapsed=true]:[--fd-sidebar-col:61px]",
+        "md:[--fd-sidebar-col:261px]",
         className,
       )}
       style={

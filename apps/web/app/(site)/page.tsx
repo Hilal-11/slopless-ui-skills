@@ -1,19 +1,18 @@
 import { Bento } from "@/components/landing/bento";
 import { Agents, Hero } from "@/components/landing/hero";
-import { Native } from "@/components/landing/native";
 import { Rules } from "@/components/landing/rules";
-import { FinalCta, Statement, Workflow } from "@/components/landing/workflow";
+import { SkillWall } from "@/components/landing/skill-wall";
+import { FinalCta, Workflow } from "@/components/landing/workflow";
 
 export default function Home() {
   return (
     <>
       <Hero />
       <Agents />
+      <SkillWall />
       <Rules />
       <Bento />
-      <Native />
       <Workflow />
-      <Statement />
       <FinalCta />
     </>
   );

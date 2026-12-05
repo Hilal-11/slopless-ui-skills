@@ -90,8 +90,8 @@ export function AgentPill({ agents }: { agents: PillAgent[] }) {
               <span
                 style={{ "--agent": agent.color } as CSSProperties}
                 className={cn(
-                  "pointer-events-none absolute top-0 left-0 flex size-9 items-center justify-center rounded-full ring-2 ring-surface-1 inset-ring transition-[translate,scale,color,background-color] duration-300 ease-out group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-brand group-active:scale-105 sm:size-11",
-                  index !== active && "bg-surface-4 text-fg inset-ring-line",
+                  "pointer-events-none absolute top-0 left-0 flex size-9 items-center justify-center rounded-full ring-2 ring-(--slot-ring) inset-ring transition-[translate,scale,color,background-color] duration-300 ease-out group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-brand group-active:scale-105 sm:size-11",
+                  index !== active && "bg-(--slot) text-fg inset-ring-line",
                   index === active && "-translate-y-0.5 scale-110 inset-ring-transparent",
                   index === active &&
                     (agent.color ? "bg-(--agent) text-white" : "bg-fg-strong text-canvas"),

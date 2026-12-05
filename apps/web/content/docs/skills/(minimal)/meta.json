@@ -1,0 +1,12 @@
+{
+  "title": "Minimal & clean",
+  "icon": "Square",
+  "pages": [
+    "minimal-ui",
+    "swiss-ui",
+    "japanese-minimal-ui",
+    "scandinavian-ui",
+    "monochrome-ui",
+    "flat-ui"
+  ]
+}

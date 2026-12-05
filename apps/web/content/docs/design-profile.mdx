@@ -1,0 +1,70 @@
+---
+title: "Design profile"
+icon: SlidersHorizontal
+description: "Your product's own colors, fonts and tone, kept separate from the rules."
+---
+
+Rules alone would make every product look alike. The design profile holds what is yours.
+
+It has two files:
+
+| File | For | Status |
+| --- | --- | --- |
+| `DESIGN.md` | People and agents. A short brief in plain words. | Works today |
+| `slopless.config.json` | Tools. Exact token values. | Planned |
+
+## Which value wins
+
+1. Your design profile.
+2. The preset you chose.
+3. The defaults in the skill.
+
+## What to decide
+
+| Choice | Example |
+| --- | --- |
+| Accent color | `#22c55e` |
+| Display font | Geist |
+| Body and mono fonts | Geist, Geist Mono |
+| Corner radius | 10px inputs, 20px cards |
+| Density | Comfortable or compact |
+| One signature element | A dotted grid behind the hero |
+
+One signature element is enough. It makes the product easy to recognize without adding noise.
+
+## DESIGN.md
+
+A short brief your agent reads before it writes UI. It works today.
+
+```md title="DESIGN.md"
+# Design brief
+
+Product: a status page for small teams.
+Feel: calm and precise.
+
+- Accent: #22c55e
+- Display font: Geist
+- Body font: Geist
+- Mono font: Geist Mono
+- Radius: 10px inputs, 20px cards
+```
+
+## slopless.config.json
+
+The same choices as exact values, for tools. The format is a draft and may change.
+
+```json title="slopless.config.json"
+{
+  "brand": { "name": "Ledger" },
+  "density": "comfortable",
+  "tokens": {
+    "color": { "accent": "#0f766e" },
+    "font": { "display": "Newsreader", "sans": "Geist" },
+    "radius": { "md": 10, "xl": 20 }
+  },
+  "targets": ["claude-code", "cursor"],
+  "skills": ["devtool-noir-ui"]
+}
+```
+
+Skills point to token names such as `color.accent`. They never write the value themselves.

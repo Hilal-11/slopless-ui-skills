@@ -1,0 +1,12 @@
+{
+  "title": "Business & product",
+  "icon": "Briefcase",
+  "pages": [
+    "modern-saas-ui",
+    "enterprise-ui",
+    "corporate-ui",
+    "fintech-ui",
+    "startup-bold-ui",
+    "ecommerce-ui"
+  ]
+}

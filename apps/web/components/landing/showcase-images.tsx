@@ -23,34 +23,38 @@ import beforeD2 from "@/public/landing-images/before/D2.webp";
 import beforeD3 from "@/public/landing-images/before/D3.webp";
 import { cn } from "@/lib/utils";
 
-type Layout = { tile: string; sizes: string; places: string[] };
+type Layout = { ratio: number; tile: string; sizes: string; places: string[] };
 
-// Each picture starts lower and further right than the one under it, and the last ones
-// run off the frame.
+// Big pictures, each lower and further right than the one under it. In `pair` and `tall` the
+// last ends at the right edge. In `wide`, on large screens, the second
+// and third run off the right edge.
 const wide: Layout = {
-  tile: "aspect-[16/10] w-[84%] md:w-[66%]",
-  sizes: "(min-width: 1520px) 980px, (min-width: 768px) 66vw, 84vw",
+  ratio: 16 / 10,
+  tile: "w-[92%] lg:w-[78%]",
+  sizes: "(min-width: 1520px) 1130px, (min-width: 1024px) 78vw, 92vw",
   places: [
-    "left-[4%] top-[14%] md:top-[9%] md:left-[6%]",
-    "left-[20%] top-[34%] md:left-[30%] md:top-[28%]",
-    "left-[38%] top-[53%] md:left-[54%] md:top-[48%]",
+    "left-[2%] top-[13%] lg:left-[1.5%] lg:top-[8.5%]",
+    "left-[4%] top-[32%] lg:left-[31%] lg:top-[28.5%]",
+    "left-[6%] top-[51%] lg:left-[69%] lg:top-[48.5%]",
   ],
 };
 const pair: Layout = {
-  tile: "aspect-[4/3] w-[86%] md:w-[58%]",
-  sizes: "(min-width: 1520px) 860px, (min-width: 768px) 58vw, 86vw",
+  ratio: 4 / 3,
+  tile: "w-[90%] lg:w-[70%] xl:w-[64%]",
+  sizes: "(min-width: 1520px) 930px, (min-width: 1280px) 64vw, (min-width: 1024px) 70vw, 90vw",
   places: [
-    "left-[4%] top-[14%] md:top-[9%] md:left-[6%]",
-    "left-[28%] top-[44%] md:left-[44%] md:top-[26%]",
+    "left-[2%] top-[13%] lg:left-[1.5%] lg:top-[9%]",
+    "left-[8%] top-[42%] lg:left-[28.5%] lg:top-[29%] xl:left-[34.5%]",
   ],
 };
 const tall: Layout = {
-  tile: "aspect-[9/10] w-[62%] md:w-[42%]",
-  sizes: "(min-width: 1520px) 620px, (min-width: 768px) 42vw, 62vw",
+  ratio: 9 / 10,
+  tile: "w-[70%] lg:w-[46%] xl:w-[43%]",
+  sizes: "(min-width: 1520px) 630px, (min-width: 1280px) 43vw, (min-width: 1024px) 46vw, 70vw",
   places: [
-    "left-[4%] top-[14%] md:top-[9%] md:left-[6%]",
-    "left-[25%] top-[28%] md:left-[31%] md:top-[22%]",
-    "left-[48%] top-[44%] md:left-[56%] md:top-[36%]",
+    "left-[2%] top-[13%] lg:left-[1.5%] lg:top-[9%]",
+    "left-[15%] top-[27%] lg:left-[27%] lg:top-[17%] xl:left-[28.5%]",
+    "left-[28%] top-[41%] lg:left-[52.5%] lg:top-[25%] xl:left-[55.5%]",
   ],
 };
 
@@ -69,12 +73,14 @@ export function ImageStack({
   group: keyof typeof groups;
   side: "before" | "after";
 }) {
-  const { layout } = groups[group];
+  const { layout, after } = groups[group];
   return (
     <div aria-hidden className="relative h-full overflow-hidden bg-surface-1">
       {groups[group][side].map((image, index) => (
         <div
           key={image.src}
+          // Both sides share one shape, wide enough that only the bottom is ever cropped.
+          style={{ aspectRatio: Math.max(layout.ratio, after[index].width / after[index].height) }}
           className={cn(
             "absolute overflow-hidden rounded-md bg-surface-3 shadow-[0_0_0_1px_var(--line-strong),0_24px_64px_-16px_rgb(0_0_0/0.45)] md:rounded-lg",
             layout.tile,
@@ -95,7 +101,7 @@ export function ImageStack({
       <span
         className={cn(
           "absolute top-4 flex h-7 items-center rounded-full border border-line bg-canvas px-3 text-[13px] font-medium text-fg md:top-5",
-          side === "before" ? "left-4 md:left-5" : "right-4 md:right-5",
+          side === "after" ? "left-4 md:left-5" : "right-4 md:right-5",
         )}
       >
         {side === "before" ? "Before" : "After"}

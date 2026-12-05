@@ -1,6 +1,15 @@
 import type { ComponentProps, ReactNode } from "react";
 import Link from "next/link";
 import { CodePre } from "@/components/docs/code";
+import {
+  SkillCatalog,
+  StyleInstall,
+  StyleOverview,
+  StylePreview,
+  StyleRules,
+  StyleTokens,
+  StyleUsage,
+} from "@/components/docs/style-skill";
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { File, Files, Folder } from "fumadocs-ui/components/files";
 import { Step, Steps } from "fumadocs-ui/components/steps";
@@ -97,8 +106,15 @@ export function getMDXComponents(components?: MDXComponents) {
     File,
     Files,
     Folder,
+    SkillCatalog,
     Step,
     Steps,
+    StyleInstall,
+    StyleOverview,
+    StylePreview,
+    StyleRules,
+    StyleTokens,
+    StyleUsage,
     Tab,
     Tabs,
     TypeTable,

@@ -1,17 +1,17 @@
 "use client";
 
-import { useId, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dialog } from "@base-ui/react/dialog";
 import type * as PageTree from "fumadocs-core/page-tree";
 import { useSidebar } from "fumadocs-ui/components/sidebar/base";
 import { useSearchContext } from "fumadocs-ui/contexts/search";
-import { useTreeContext, useTreePath } from "fumadocs-ui/contexts/tree";
-import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { useTreeContext } from "fumadocs-ui/contexts/tree";
+import { ChevronRight, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { AccountMenu } from "@/components/docs/account-menu";
 import { Logo } from "@/components/site/logo";
-import { ThemeSelect } from "@/components/site/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -29,28 +29,11 @@ function rowClass(active: boolean, className?: string) {
 
 type WithStatus = PageTree.Item & { status?: string };
 
-function firstUrl(folder: PageTree.Folder): string {
-  if (folder.index) return folder.index.url;
-  for (const node of folder.children) {
-    if (node.type === "page") return node.url;
-    if (node.type === "folder") return firstUrl(node);
-  }
-  return "/docs";
-}
-
 function contains(folder: PageTree.Folder, url: string): boolean {
   if (folder.index?.url === url) return true;
   return folder.children.some((node) =>
     node.type === "page" ? node.url === url : node.type === "folder" && contains(node, url),
   );
-}
-
-export function useSections() {
-  const { full } = useTreeContext();
-  const path = useTreePath();
-  const sections = full.children.filter((node) => node.type === "folder");
-  const active = sections.find((section) => path.some((node) => node.$id === section.$id));
-  return { sections, active: active ?? sections[0] };
 }
 
 function RowIcon({ children }: { children: ReactNode }) {
@@ -61,7 +44,7 @@ function RowIcon({ children }: { children: ReactNode }) {
   );
 }
 
-function SearchButton({ compact }: { compact?: boolean }) {
+function SearchButton() {
   const { setOpenSearch, hotKey } = useSearchContext();
   return (
     <button
@@ -70,7 +53,7 @@ function SearchButton({ compact }: { compact?: boolean }) {
       onClick={() => setOpenSearch(true)}
       className={cn(
         "flex h-9 items-center rounded-full border border-line bg-surface-1 text-sm text-fg-muted transition-colors duration-100 hover:border-line-strong hover:text-fg",
-        compact ? "w-9 justify-center" : "w-full gap-2.5 pr-2 pl-3",
+        "w-full gap-2.5 pr-2 pl-3",
       )}
     >
       <Search
@@ -78,50 +61,18 @@ function SearchButton({ compact }: { compact?: boolean }) {
         strokeWidth={2}
         className="size-4 shrink-0"
       />
-      {compact ? null : (
-        <>
-          <span className="flex-1 text-left">Search</span>
-          <span aria-hidden className="flex gap-1">
-            {hotKey.map((key, i) => (
-              <kbd
-                key={i}
-                className="flex h-5 min-w-5 items-center justify-center rounded-sm border border-line bg-surface-3 px-1.5 font-mono text-[11px] text-fg-muted"
-              >
-                {key.display}
-              </kbd>
-            ))}
-          </span>
-        </>
-      )}
+      <span className="flex-1 text-left">Search</span>
+      <span aria-hidden className="flex gap-1">
+        {hotKey.map((key, i) => (
+          <kbd
+            key={i}
+            className="flex h-5 min-w-5 items-center justify-center rounded-sm border border-line bg-surface-3 px-1.5 font-mono text-[11px] text-fg-muted"
+          >
+            {key.display}
+          </kbd>
+        ))}
+      </span>
     </button>
-  );
-}
-
-function SectionNav({ compact, onNavigate }: { compact?: boolean; onNavigate?: () => void }) {
-  const { sections, active } = useSections();
-  return (
-    <nav aria-label="Docs sections">
-      <ul className={cn("grid gap-px", compact && "justify-items-center")}>
-        {sections.map((section) => {
-          const selected = section.$id === active?.$id;
-          return (
-            <li key={section.$id}>
-              <Link
-                href={firstUrl(section)}
-                onClick={onNavigate}
-                title={compact ? String(section.name) : undefined}
-                aria-label={compact ? String(section.name) : undefined}
-                aria-current={selected ? "true" : undefined}
-                className={rowClass(selected, compact ? "w-9 justify-center px-0" : undefined)}
-              >
-                <RowIcon>{section.icon}</RowIcon>
-                {compact ? null : section.name}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
   );
 }
 
@@ -142,7 +93,7 @@ function PageRow({ node, depth, onNavigate }: RowProps & { node: WithStatus }) {
       >
         {depth === 0 ? <RowIcon>{node.icon}</RowIcon> : null}
         <span className="min-w-0 flex-1">{node.name}</span>
-        {node.status === "planned" ? (
+        {node.status === "planned" && depth === 0 ? (
           <span className="text-xs font-normal text-fg-muted">Soon</span>
         ) : null}
       </Link>
@@ -218,92 +169,18 @@ function Nodes({ nodes, depth, onNavigate }: RowProps & { nodes: PageTree.Node[]
 }
 
 function Tree({ onNavigate }: { onNavigate?: () => void }) {
-  const { active } = useSections();
-  if (!active) return null;
-
+  const { full } = useTreeContext();
   return (
-    <nav key={active.$id} aria-label={`${String(active.name)} pages`}>
+    <nav aria-label="Documentation">
       <ul className="grid gap-px">
-        <Nodes nodes={active.children} depth={0} onNavigate={onNavigate} />
+        <Nodes nodes={full.children} depth={0} onNavigate={onNavigate} />
       </ul>
     </nav>
   );
 }
 
-const noticeKey = "docs-notice-hidden";
-const noticeListeners = new Set<() => void>();
-
-function subscribeNotice(listener: () => void) {
-  noticeListeners.add(listener);
-  return () => noticeListeners.delete(listener);
-}
-
-function isNoticeHidden() {
-  try {
-    return localStorage.getItem(noticeKey) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function hideNotice() {
-  try {
-    localStorage.setItem(noticeKey, "1");
-  } catch {
-    // Storage is blocked, so the notice stays.
-  }
-  noticeListeners.forEach((listener) => listener());
-}
-
-function PreviewCard({ onNavigate }: { onNavigate?: () => void }) {
-  const hidden = useSyncExternalStore(subscribeNotice, isNoticeHidden, () => true);
-  return (
-    <AnimatePresence initial={false}>
-      {hidden ? null : (
-        <motion.div
-          exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-          transition={{ duration: 0.22, ease }}
-          className="relative mb-3 overflow-hidden rounded-md"
-        >
-          <PreviewLink onNavigate={onNavigate} />
-          <button
-            type="button"
-            aria-label="Hide preview notice"
-            onClick={hideNotice}
-            className="absolute top-1.5 right-1.5 inline-flex size-8 items-center justify-center rounded-sm text-fg-muted transition-colors duration-100 hover:bg-fg-strong/[0.08] hover:text-fg-strong"
-          >
-            <X aria-hidden strokeWidth={1.5} className="size-4" />
-          </button>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
-function PreviewLink({ onNavigate }: { onNavigate?: () => void }) {
-  return (
-    <Link
-      href="/docs/status"
-      onClick={onNavigate}
-      className="block rounded-md border border-line bg-surface-1 p-3 transition-colors duration-100 hover:border-line-strong"
-    >
-      <span className="flex items-center gap-2 text-[13px] font-medium text-fg">
-        <span aria-hidden className="size-1.5 rounded-full bg-brand" />
-        Preview
-      </span>
-      <span className="mt-1 block text-[13px] leading-5 text-fg-muted">
-        The CLI is not on npm yet.{" "}
-        <span className="text-fg underline decoration-brand underline-offset-4">
-          See what works today
-        </span>
-        .
-      </span>
-    </Link>
-  );
-}
-
 export function DocsSidebar() {
-  const { collapsed, setCollapsed, open, setOpen, mode } = useSidebar();
+  const { open, setOpen, mode } = useSidebar();
   const close = () => setOpen(false);
 
   return (
@@ -312,58 +189,17 @@ export function DocsSidebar() {
         id="nd-sidebar"
         className="sticky top-(--fd-docs-row-1) z-20 hidden h-[calc(var(--fd-docs-height)-var(--fd-docs-row-1))] border-r [grid-area:sidebar] md:block"
       >
-        <div className="h-full overflow-hidden">
-          <AnimatePresence mode="wait" initial={false}>
-            {collapsed ? (
-              <motion.div
-                key="rail"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.14 }}
-                className="flex w-[60px] flex-col items-center gap-3 py-3"
-              >
-                <SearchButton compact />
-                <SectionNav compact />
-              </motion.div>
-            ) : (
-              <motion.div
-                key="full"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.14 }}
-                className="flex h-full w-[260px] flex-col"
-              >
-                <div className="grid gap-2 border-b border-line-subtle p-3">
-                  <SearchButton />
-                  <SectionNav />
-                </div>
-                <div className="docs-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain py-3 pr-1.5 pb-10 pl-3">
-                  <Tree />
-                </div>
-                <div className="p-3 pt-0">
-                  <PreviewCard />
-                  <ThemeSelect />
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+        <div className="flex h-full w-[260px] flex-col">
+          <div className="p-3 pb-1">
+            <SearchButton />
+          </div>
+          <div className="docs-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain py-3 pr-1.5 pb-10 pl-3">
+            <Tree />
+          </div>
+          <div className="border-t border-line-subtle p-3">
+            <AccountMenu />
+          </div>
         </div>
-        <button
-          type="button"
-          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          aria-expanded={!collapsed}
-          aria-controls="nd-sidebar"
-          onClick={() => setCollapsed(!collapsed)}
-          className="absolute right-0 bottom-24 flex size-7 translate-x-1/2 items-center justify-center rounded-full border border-line bg-surface-2 text-fg-muted transition-colors duration-100 hover:border-line-strong hover:bg-surface-3 hover:text-fg-strong"
-        >
-          <ChevronLeft
-            aria-hidden
-            strokeWidth={1.5}
-            className={cn("size-4 transition-transform duration-200", collapsed && "rotate-180")}
-          />
-        </button>
       </aside>
 
       <Dialog.Root open={open && mode === "drawer"} onOpenChange={setOpen}>
@@ -384,13 +220,10 @@ export function DocsSidebar() {
               </Dialog.Close>
             </div>
             <div className="docs-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain py-3 pr-1.5 pb-10 pl-3">
-              <SectionNav onNavigate={close} />
-              <hr className="my-3 border-line-subtle" />
               <Tree onNavigate={close} />
             </div>
             <div className="border-t border-line-subtle p-3">
-              <PreviewCard onNavigate={close} />
-              <ThemeSelect />
+              <AccountMenu onNavigate={close} />
             </div>
           </Dialog.Popup>
         </Dialog.Portal>

@@ -1,0 +1,10 @@
+{
+  "title": "Theme & mode",
+  "icon": "SunMoon",
+  "pages": [
+    "light-mode-ui",
+    "dark-mode-ui",
+    "high-contrast-ui",
+    "colorful-gradient-ui"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Layout",
+  "icon": "LayoutGrid",
+  "pages": [
+    "bento-grid-ui",
+    "card-based-ui",
+    "split-screen-ui",
+    "asymmetric-ui",
+    "full-bleed-ui",
+    "single-page-scroll-ui",
+    "dashboard-dense-ui"
+  ]
+}
