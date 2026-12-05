@@ -8,8 +8,8 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Ways to contribute
 
-- **Write a skill:** a framework (L2), pattern (L3) or domain (L4) skill.
-- **Design a preset (L5):** a new aesthetic, with tokens, rules and examples.
+- **Write a style skill:** 75 styles in the catalog are waiting to be written.
+  Pick one with a [`new-skill`](https://github.com/Hilal-11/slopless-ui-skills/labels/new-skill) issue.
 - **Add an agent guide:** how to use skills in Cursor, Copilot, Windsurf,
   Codex, Gemini CLI, Cline or another tool.
 - **Improve the docs** in `apps/web/content/docs`.
@@ -41,23 +41,25 @@ Open http://localhost:3000.
 | `.claude/skills/` | Skill sources (Devtool Noir today) |
 | `apps/web/` | The website and docs (Next.js, Fumadocs, MDX) |
 | `apps/web/content/docs/` | Every docs page, as MDX |
-| `packages/schema/` | Zod schemas for `skill.yaml` and `slopless.config.json` |
-| `packages/cli/` | The `slopless` CLI (in progress) |
+| `apps/web/lib/styles/` | The style catalog: 76 styles, tokens, rules, status |
+| `packages/schema/` | Zod schemas for `skill.yaml` and `slopless.config.json` (to build) |
+| `packages/cli/` | The `slopless` CLI (to build) |
+| `docs/contributing/` | Contributor guides |
 | `DESIGN.md` | Design rules for this repository's own UI |
 
-The full architecture is described in the
-[architecture docs](https://sloplessui.com/docs/contribute/architecture).
+The full architecture is described in
+[docs/contributing/architecture.md](docs/contributing/architecture.md).
 
 ## Writing or changing a skill
 
-Read [write a skill](https://sloplessui.com/docs/contribute/write-a-skill) and
-go through the [skill checklist](https://sloplessui.com/docs/contribute/skill-checklist).
+Read [write a skill](docs/contributing/write-a-skill.md) and
+go through the [skill checklist](docs/contributing/skill-checklist.md).
 The short version:
 
 1. **Keep `SKILL.md` short.** Rules the agent must always follow go there;
    detail goes in `references/`.
-2. **Don't repeat lower layers.** An L2+ skill never restates L0 foundation
-   rules.
+2. **Don't repeat other skills.** A style skill never restates rules every
+   skill already enforces (contrast, states, reduced motion).
 3. **No hard-coded design values.** Refer to design-profile tokens
    (`color.accent`, `font.display`…) so a project's `DESIGN.md` can override
    them.
@@ -79,13 +81,12 @@ a skill PR much easier to review.
 
 The website is the product's proof. UI changes must follow `DESIGN.md`:
 no purple gradients, no emoji icons, one spacing scale, every state designed,
-accessible, and correct in both themes. See
-[what counts as slop](https://sloplessui.com/docs/concepts/slop).
+accessible, and correct in both themes.
 
 ## Docs changes
 
 Docs live in `apps/web/content/docs`. Follow the
-[docs guide](https://sloplessui.com/docs/contribute/docs): short sentences,
+[docs guide](docs/contributing/docs.md): short sentences,
 concrete examples, and mark unbuilt features as **Soon**. Never document a
 planned feature as if it works.
 
