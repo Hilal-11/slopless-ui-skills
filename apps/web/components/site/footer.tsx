@@ -5,6 +5,7 @@ import { logos } from "@/components/landing/logos";
 import { GitHubMark } from "@/components/site/github-mark";
 import { Logo } from "@/components/site/logo";
 import { ThemeSelect } from "@/components/site/theme-toggle";
+import { CoffeeButton } from "@/components/site/coffee-button";
 import { ButtonLink } from "@/components/ui/button";
 import { footerAgents, footerNav, site } from "@/lib/site";
 
@@ -157,6 +158,7 @@ export function Footer() {
             </Link>
           </div>
           <div className="flex items-center gap-2">
+            <CoffeeButton size="sm" className="mr-1" />
             <a
               href={site.github}
               aria-label="SloplessUI on GitHub"

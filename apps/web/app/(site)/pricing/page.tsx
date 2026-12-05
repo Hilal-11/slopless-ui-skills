@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { PageBackdrop } from "@/components/styles/page-hero";
 import { Badge } from "@/components/ui/badge";
+import { CoffeeButton } from "@/components/site/coffee-button";
 import { ButtonLink } from "@/components/ui/button";
 import { styles } from "@/lib/styles/catalog";
 import { cn } from "@/lib/utils";
@@ -28,7 +29,8 @@ interface Plan {
   description: string;
   note: string;
   status: { label: string; tone: "success" | "neutral" };
-  cta: { label: string; href: string; variant: "primary" | "secondary" };
+  /** A link to start; plans without one show the Buy Me a Coffee button. */
+  cta?: { label: string; href: string; variant: "primary" | "secondary" };
   includes: string;
   features: Feature[];
   featured?: boolean;
@@ -59,11 +61,6 @@ const plans: Plan[] = [
     description: "For people who ship UI every week.",
     note: "Free during preview, price set at launch",
     status: { label: "In development", tone: "neutral" },
-    cta: {
-      label: "Start free",
-      href: "/docs/quickstart",
-      variant: "secondary",
-    },
     includes: "Everything in Open source, plus:",
     features: [
       {
@@ -81,7 +78,6 @@ const plans: Plan[] = [
     description: "For companies with their own design system.",
     note: "Free during preview, price set at launch",
     status: { label: "In development", tone: "neutral" },
-    cta: { label: "Follow progress", href: "/changelog", variant: "secondary" },
     includes: "Everything in Pro, plus:",
     features: [
       { text: "Private skill registry", soon: true },
@@ -164,14 +160,13 @@ function PlanCard({ plan }: { plan: Plan }) {
           <span className="text-sm text-fg-muted">per month</span>
         </p>
         <p className="mt-2 text-[13px] text-fg-subtle">{plan.note}</p>
-        <ButtonLink
-          href={plan.cta.href}
-          variant={plan.cta.variant}
-          arrow={plan.featured}
-          className="mt-6 w-full"
-        >
-          {plan.cta.label}
-        </ButtonLink>
+        {plan.cta ? (
+          <ButtonLink href={plan.cta.href} variant={plan.cta.variant} arrow={plan.featured} className="mt-6 w-full">
+            {plan.cta.label}
+          </ButtonLink>
+        ) : (
+          <CoffeeButton className="mt-6 w-full" />
+        )}
       </div>
 
       <div className="mx-5 border-t border-dashed border-line md:mx-6" />
