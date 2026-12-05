@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { BrandMark } from "@/components/landing/brand-mark";
 import { cn } from "@/lib/utils";
 
 export type PillAgent = {
@@ -11,8 +12,11 @@ export type PillAgent = {
   /** Two or three words: how this agent takes a skill. */
   note: string;
   path: string;
-  /** Brand color, shown while the icon is active. Without one the icon inverts. */
-  color?: string;
+  /** The brand's own colours: the circle, and the mark on it. */
+  background: string;
+  foreground: string;
+  /** Marks drawn with a gradient, such as Gemini's. */
+  gradient?: [string, string];
 };
 
 const DEFAULT = -1;
@@ -31,84 +35,78 @@ export function AgentPill({ agents }: { agents: PillAgent[] }) {
     );
 
   return (
-    <div className="announce relative inline-flex h-13 max-w-full items-center gap-3 rounded-full border border-line bg-surface-1/70 pr-2 pl-5 backdrop-blur-md transition-[border-color,background-color] duration-200 hover:border-line-strong hover:bg-surface-2 sm:h-15 sm:gap-6 sm:pl-6">
-      <Link
-        href="/skills"
-        className="group grid min-w-0 flex-1 rounded-sm py-1 active:opacity-80"
-      >
+    <div className="relative inline-flex h-11 max-w-full items-center gap-3 rounded-full border border-line bg-surface-1 pr-1.5 pl-4 transition-[border-color,background-color] duration-200 hover:border-line-strong hover:bg-surface-2 sm:h-12 sm:gap-5 sm:pl-5">
+      <Link href="/skills" className="group grid min-w-0 flex-1 rounded-sm active:opacity-80">
         <span className={line(DEFAULT)}>
-          <span className="block truncate text-sm leading-5 font-medium text-fg-strong">
-            Design skills
-          </span>
-          <span className="flex items-center gap-1.5 text-[13px] leading-[18px] text-fg-muted transition-colors duration-200 group-hover:text-fg">
+          <span className="block truncate text-[13px] leading-[18px] font-medium text-fg-strong">Design skills</span>
+          <span className="flex items-center gap-1.5 text-xs leading-4 text-fg-muted transition-colors duration-200 group-hover:text-fg">
             <span className="truncate">For your AI agent</span>
             <ArrowRight
               aria-hidden
               strokeWidth={1.75}
-              className="hidden size-3.5 shrink-0 transition-[translate] duration-200 ease-out group-hover:translate-x-0.5 sm:block"
+              className="hidden size-3 shrink-0 transition-[translate] duration-200 ease-out group-hover:translate-x-0.5 sm:block"
             />
           </span>
         </span>
         {agents.map((agent, index) => (
           <span key={agent.name} aria-hidden className={line(index)}>
-            <span className="block truncate text-sm leading-5 font-medium text-fg-strong">
-              {agent.name}
-            </span>
-            <span className="block truncate text-[13px] leading-[18px] text-fg-muted">
-              {agent.note}
-            </span>
+            <span className="block truncate text-[13px] leading-[18px] font-medium text-fg-strong">{agent.name}</span>
+            <span className="block truncate text-xs leading-4 text-fg-muted">{agent.note}</span>
           </span>
         ))}
       </Link>
 
-      <ul
-        aria-label="Supported agents"
-        onPointerLeave={() => setActive(DEFAULT)}
-        className="flex shrink-0"
-      >
-        {agents.map((agent, index) => (
-          <li
-            key={agent.name}
-            style={{ "--i": index } as CSSProperties}
-            className={cn(
-              "agent-slot relative w-6 last:w-11",
-              index === active && "z-10",
-              // The last one leaves room for the text on small screens.
-              index === agents.length - 1 && "max-sm:hidden",
-              index === agents.length - 2 && "max-sm:w-9",
-            )}
-          >
-            {/* Only the visible half reacts. It stays still while the icon moves. */}
-            <Link
-              href={agent.href}
-              aria-label={`${agent.name}: ${agent.note}`}
-              onPointerEnter={() => setActive(index)}
-              onFocus={() => setActive(index)}
-              onBlur={() => setActive(DEFAULT)}
-              className="group block h-9 outline-none sm:h-11"
+      <ul aria-label="Supported agents" onPointerLeave={() => setActive(DEFAULT)} className="flex shrink-0">
+        {agents.map((agent, index) => {
+          const gradientId = `agent-gradient-${index}`;
+          return (
+            <li
+              key={agent.name}
+              style={{ "--i": index } as CSSProperties}
+              className={cn(
+                "agent-slot relative w-[22px] last:w-7 sm:w-6 sm:last:w-8",
+                index === active && "z-10",
+                // The last one leaves room for the text on small screens.
+                index === agents.length - 1 && "max-sm:hidden",
+                index === agents.length - 2 && "max-sm:w-7",
+              )}
             >
-              <span
-                style={{ "--agent": agent.color } as CSSProperties}
-                className={cn(
-                  "pointer-events-none absolute top-0 left-0 flex size-9 items-center justify-center rounded-full ring-2 ring-(--slot-ring) inset-ring transition-[translate,scale,color,background-color] duration-300 ease-out group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-brand group-active:scale-105 sm:size-11",
-                  index !== active && "bg-(--slot) text-fg inset-ring-line",
-                  index === active && "-translate-y-0.5 scale-110 inset-ring-transparent",
-                  index === active &&
-                    (agent.color ? "bg-(--agent) text-white" : "bg-fg-strong text-canvas"),
-                )}
+              {/* Only the visible part reacts. It stays still while the icon moves. */}
+              <Link
+                href={agent.href}
+                aria-label={`${agent.name}: ${agent.note}`}
+                onPointerEnter={() => setActive(index)}
+                onFocus={() => setActive(index)}
+                onBlur={() => setActive(DEFAULT)}
+                className="group block h-7 outline-none sm:h-8"
               >
-                <svg
-                  aria-hidden
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="size-[18px] sm:size-[22px]"
+                <span
+                  style={{ background: agent.background, color: agent.foreground }}
+                  className={cn(
+                    "pointer-events-none absolute top-0 left-0 flex size-7 items-center justify-center rounded-full ring-1 ring-line transition-[translate,scale] duration-300 ease-out group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-brand group-active:scale-105 sm:size-8",
+                    index === active && "-translate-y-0.5 scale-110",
+                  )}
                 >
-                  <path d={agent.path} />
-                </svg>
-              </span>
-            </Link>
-          </li>
-        ))}
+                  {!agent.gradient ? (
+                    <BrandMark name={agent.name} className="size-3.5 sm:size-4" />
+                  ) : (
+                    <svg aria-hidden viewBox="0 0 24 24" className="size-3.5 sm:size-4">
+                      {agent.gradient ? (
+                        <defs>
+                          <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stopColor={agent.gradient[0]} />
+                            <stop offset="100%" stopColor={agent.gradient[1]} />
+                          </linearGradient>
+                        </defs>
+                      ) : null}
+                      <path d={agent.path} fill={agent.gradient ? `url(#${gradientId})` : "currentColor"} />
+                    </svg>
+                  )}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

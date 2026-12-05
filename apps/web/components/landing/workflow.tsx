@@ -1,15 +1,123 @@
-import { SetupTerminal } from "@/components/landing/setup-terminal";
+import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Pattern } from "@/components/ui/pattern";
 import { styles } from "@/lib/styles/catalog";
 
+/* Colours shared with the docs code blocks (see --syntax-* in globals.css). */
+const command = { color: "var(--syntax-command)" };
+const string = { color: "var(--syntax-argument)" };
+const key = { color: "var(--syntax-flag)" };
+
+function Step({
+  number,
+  title,
+  text,
+  file,
+  badge,
+  copy,
+  children,
+}: {
+  number: number;
+  title: string;
+  text: string;
+  file: string;
+  badge?: string;
+  copy?: string;
+  children: ReactNode;
+}) {
+  return (
+    <li className="flex flex-col rounded-xl border border-line-subtle bg-surface-1 p-2">
+      <div className="px-4 pt-4 pb-5">
+        <span className="font-mono text-xs text-brand">{String(number).padStart(2, "0")}</span>
+        <h3 className="mt-2 text-[15px] font-semibold tracking-[-0.02em] text-fg-strong">{title}</h3>
+        <p className="mt-1 text-sm leading-[1.6] text-fg-muted">{text}</p>
+      </div>
+      <div className="mt-auto overflow-hidden rounded-lg border border-line-subtle bg-canvas">
+        <div className="flex h-9 items-center gap-2 border-b border-line-subtle pr-1 pl-3.5">
+          <span className="font-mono text-[11px] text-fg-subtle">{file}</span>
+          {badge ? (
+            <span className="rounded-[5px] bg-surface-3 px-1.5 py-px text-[10px] font-medium text-fg-muted">{badge}</span>
+          ) : null}
+          {copy ? <CopyButton value={copy} className="ml-auto size-7" /> : null}
+        </div>
+        <pre className="h-[106px] overflow-x-auto px-3.5 py-3 font-mono text-[12px] leading-[1.7] text-fg-muted">
+          <code>{children}</code>
+        </pre>
+      </div>
+    </li>
+  );
+}
+
 export function Workflow() {
   return (
-    <section aria-label="Setup" className="container-page pb-20 lg:pb-36">
-      <div className="rounded-2xl bg-surface-1 p-6 md:p-12 lg:p-16">
-        <SetupTerminal />
+    <section aria-labelledby="setup-title" className="container-page pb-20 lg:pb-36">
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <h2 id="setup-title" className="type-h2 text-fg-strong">
+          Set up once, then forget about it
+        </h2>
+        <p className="max-w-[42ch] text-[15px] leading-6 text-fg-muted">
+          Three steps. After that you never describe the design again.
+        </p>
       </div>
+
+      <ol className="mt-10 grid gap-4 md:grid-cols-3">
+        <Step
+          number={1}
+          title="Install"
+          text="One command finds your framework and the agents you use."
+          file="terminal"
+          badge="CLI preview"
+          copy="npx sloplessui init"
+        >
+          <span className="block">
+            <span className="text-fg-subtle">$ </span>
+            <span style={command}>npx</span> <span style={string}>sloplessui init</span>
+          </span>
+          <span className="block">
+            <span className="text-success">✓</span> Next.js, Tailwind CSS
+          </span>
+          <span className="block">
+            <span className="text-success">✓</span> Claude Code, Cursor
+          </span>
+        </Step>
+
+        <Step
+          number={2}
+          title="Set the direction"
+          text="Pick a style skill and set your accent and fonts. That is your design profile."
+          file="slopless.config.json"
+        >
+          <span className="block text-fg-subtle">{"{"}</span>
+          <span className="block">
+            {"  "}
+            <span style={key}>&quot;skills&quot;</span>: [<span style={string}>&quot;swiss-ui&quot;</span>],
+          </span>
+          <span className="block">
+            {"  "}
+            <span style={key}>&quot;accent&quot;</span>: <span style={string}>&quot;#e30613&quot;</span>
+          </span>
+          <span className="block text-fg-subtle">{"}"}</span>
+        </Step>
+
+        <Step
+          number={3}
+          title="Build as usual"
+          text="Prompt your agent the way you do today. It loads the skill and checks its work."
+          file="claude code"
+        >
+          <span className="block">
+            <span className="text-fg-subtle">&gt; </span>
+            <span className="text-fg">Build the pricing page.</span>
+          </span>
+          <span className="block">
+            <span className="text-fg-subtle">• </span>Using swiss-ui and your profile
+          </span>
+          <span className="block">
+            <span className="text-success">✓</span> Self-check passed
+          </span>
+        </Step>
+      </ol>
     </section>
   );
 }
@@ -46,8 +154,7 @@ export function FinalCta() {
             $
           </span>
           <code>
-            <span style={{ color: "var(--syntax-command)" }}>npx</span>{" "}
-            <span style={{ color: "var(--syntax-argument)" }}>sloplessui init</span>
+            <span style={command}>npx</span> <span style={string}>sloplessui init</span>
           </code>
           <CopyButton value="npx sloplessui init" />
         </div>

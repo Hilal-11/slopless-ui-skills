@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Atom, Flame, Hexagon, Mountain, Rocket, Shield, type LucideIcon } from "lucide-react";
+import { BrandMark } from "@/components/landing/brand-mark";
 import { logos } from "@/components/landing/logos";
 import { GitHubMark } from "@/components/site/github-mark";
 import { Logo } from "@/components/site/logo";
@@ -26,13 +27,13 @@ function FooterLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-type Mark = { name: string; href: string; path?: string; icon?: LucideIcon };
+type Mark = { name: string; href: string; path?: string; icon?: LucideIcon; brand?: string };
 
 const logoPath = (name: string) => logos.find((logo) => logo.name === name)?.path;
 
 /** Agents first, then frameworks; each opens its docs page. */
 const marks: Mark[] = [
-  ...footerAgents.map((agent) => ({ name: agent.name, href: "/docs/agents", path: logoPath(agent.name) })),
+  ...footerAgents.map((agent) => ({ name: agent.name, href: "/docs/agents", brand: agent.name })),
   { name: "Next.js", href: "/docs/frameworks/nextjs", path: logoPath("Next.js") },
   { name: "React", href: "/docs/frameworks/react", icon: Atom },
   { name: "Tailwind CSS", href: "/docs/frameworks/tailwind", path: logoPath("Tailwind CSS") },
@@ -52,7 +53,9 @@ function MarkLink({ mark, hidden }: { mark: Mark; hidden?: boolean }) {
       tabIndex={hidden ? -1 : undefined}
       className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full border border-line-subtle bg-surface-1 px-3.5 text-[13px] font-medium text-fg-muted transition-colors duration-[120ms] hover:border-line hover:text-fg-strong active:opacity-80"
     >
-      {mark.path ? (
+      {mark.brand ? (
+        <BrandMark name={mark.brand} className="size-4" />
+      ) : mark.path ? (
         <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-4">
           <path d={mark.path} />
         </svg>
@@ -70,7 +73,7 @@ function AgentRow() {
     <div className="container-page">
       <div className="flex flex-col items-center gap-5 border-b border-line-subtle py-8 md:flex-row md:gap-8">
         <span className="type-eyebrow shrink-0 text-fg-subtle">Works with</span>
-        <div className="marquee relative min-w-0 flex-1 overflow-hidden mask-x-from-85% mask-x-to-100%">
+        <div className="marquee relative w-full min-w-0 flex-1 overflow-hidden mask-x-from-85% mask-x-to-100%">
           <div className="marquee-track flex w-max py-1">
             {[0, 1, 2].map((copy) => (
               <ul key={copy} aria-hidden={copy > 0 || undefined} className="flex shrink-0 gap-3 pr-3">
