@@ -1,0 +1,67 @@
+---
+title: "Angular"
+icon: Shield
+description: "Use SloplessUI skills in an Angular app."
+---
+
+`init` finds Angular from `@angular/core` in `package.json`, then writes the skill where your agent reads it. Until the CLI ships, copy the skill by hand as shown on [Agents](/docs/agents).
+
+<Steps>
+<Step>
+
+### Install
+
+```package-install
+npx sloplessui init
+```
+
+</Step>
+<Step>
+
+### Add the tokens
+
+Copy `tokens.css` from the skill into your project, then load it.
+
+```css title="tokens.css"
+:root {
+  --canvas: #0a0a0a;
+  --text: #f5f5f5;
+  --accent: #22c55e;
+}
+```
+
+```json title="angular.json"
+"styles": ["src/tokens.css", "src/styles.css"]
+```
+
+</Step>
+<Step>
+
+### Load fonts
+
+Add the tokens file before your global styles, so your styles can use the variables.
+
+```html title="src/index.html"
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" />
+```
+
+</Step>
+<Step>
+
+### Ask for a screen
+
+Name the skill once; your agent applies it to the code it writes.
+
+```text title="Prompt"
+Build the settings page with the devtool-noir skill and DESIGN.md.
+```
+
+</Step>
+</Steps>
+
+## Ask for these too
+
+- `@defer` blocks with `@loading` and `@error` states.
+- Focus styles on every interactive element.
+- Empty states for every `@for` list.

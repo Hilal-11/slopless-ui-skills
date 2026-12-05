@@ -1,0 +1,11 @@
+{
+  "title": "Editorial & content",
+  "icon": "Newspaper",
+  "pages": [
+    "editorial-ui",
+    "newspaper-ui",
+    "storytelling-ui",
+    "portfolio-gallery-ui",
+    "blog-reading-ui"
+  ]
+}

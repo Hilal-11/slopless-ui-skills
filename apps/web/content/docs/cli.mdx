@@ -1,0 +1,35 @@
+---
+title: "CLI"
+icon: SquareTerminal
+description: "The sloplessui command line tool: what each command will do."
+status: planned
+---
+
+The npm package will be `sloplessui`. Its command will be `slopless`.
+
+```package-install
+npx sloplessui init
+```
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `init` | Find your framework and agents, write your design profile and install the skills that fit. |
+| `add <skill>` | Install one or more skills, such as `slopless add minimal-ui`. |
+| `list` | Show the skills in this project and their versions. |
+| `update` | Update installed skills. Shows a diff before replacing a file you edited. |
+| `audit` | Check your UI against the installed skills. Comes later. |
+
+## Options for every command
+
+| Option | Meaning |
+| --- | --- |
+| `--yes` | Accept the suggested answers. Safe for CI. |
+
+## Rules for every command
+
+1. **Works without questions.** `--yes` and options make it safe for CI.
+2. **Safe to repeat.** Running it twice gives the same result.
+3. **Never hides changes.** If you edited a file, it shows the difference before replacing it.
+4. **Same result for everyone.** Versions are saved in `slopless.lock`.

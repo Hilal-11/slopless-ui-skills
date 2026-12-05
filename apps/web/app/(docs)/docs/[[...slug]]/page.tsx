@@ -13,7 +13,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { source } from "@/lib/source";
 
-const sectionHomes = ["/docs/guides", "/docs/skills", "/docs/reference", "/docs/contribute"];
+const sectionHomes = ["/docs/skills"];
 
 // Every page is prerendered, so navigation waits for the real page instead of a placeholder.
 export const instant = false;

@@ -1,0 +1,76 @@
+---
+title: "SvelteKit"
+icon: Flame
+description: "Use SloplessUI skills in a Svelte or SvelteKit app."
+---
+
+`init` finds SvelteKit from `@sveltejs/kit` or `svelte` in `package.json`, then writes the skill where your agent reads it. Until the CLI ships, copy the skill by hand as shown on [Agents](/docs/agents).
+
+<Steps>
+<Step>
+
+### Install
+
+```package-install
+npx sloplessui init
+```
+
+</Step>
+<Step>
+
+### Add the tokens
+
+Copy `tokens.css` from the skill into your project, then load it.
+
+```css title="tokens.css"
+:root {
+  --canvas: #0a0a0a;
+  --text: #f5f5f5;
+  --accent: #22c55e;
+}
+```
+
+```svelte title="src/routes/+layout.svelte"
+<script>
+  import "@fontsource-variable/geist";
+  import "../app.css";
+  let { children } = $props();
+</script>
+
+{@render children()}
+```
+
+</Step>
+<Step>
+
+### Load fonts
+
+The root layout loads the tokens and fonts for every page.
+
+```css title="src/app.css"
+@import "./tokens.css";
+
+body {
+  font-family: "Geist Variable", system-ui, sans-serif;
+}
+```
+
+</Step>
+<Step>
+
+### Ask for a screen
+
+Name the skill once; your agent applies it to the code it writes.
+
+```text title="Prompt"
+Build the settings page with the devtool-noir skill and DESIGN.md.
+```
+
+</Step>
+</Steps>
+
+## Ask for these too
+
+- `+error.svelte` with a retry link.
+- `{#await}` blocks with loading and error branches.
+- Transitions that respect reduced motion.

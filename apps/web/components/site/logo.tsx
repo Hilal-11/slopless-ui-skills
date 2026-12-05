@@ -1,21 +1,20 @@
+import Image from "next/image";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import iconDark from "@/public/icon-dark.png";
+import iconLight from "@/public/icon-light.png";
 
-/** Bars aligned to a redline: the mark is an alignment guide. */
-export function LogoMark({ className }: { className?: string }) {
+/**
+ * The brand icon on its own. The light tile shows in the dark theme and the dark
+ * tile in the light theme, so it always stands out; the name stays available to
+ * screen readers.
+ */
+export function Logo({ size = 38, className }: { size?: number; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden className={cn("size-6", className)}>
-      <rect x="3" y="2" width="2" height="20" rx="1" fill="var(--brand)" />
-      <rect x="8" y="5" width="13" height="6" rx="1.5" fill="currentColor" />
-      <rect x="8" y="13" width="8" height="6" rx="1.5" fill="currentColor" />
-    </svg>
-  );
-}
-
-export function Logo() {
-  return (
-    <span className="inline-flex items-center gap-2 text-fg-strong">
-      <LogoMark />
-      <span className="font-display text-lg font-semibold tracking-[-0.03em]">SloplessUI</span>
+    <span className={cn("relative inline-flex shrink-0", className)} style={{ width: size, height: size }}>
+      <Image src={iconLight} alt="" width={size} height={size} priority className="theme-dark-only size-full object-contain" />
+      <Image src={iconDark} alt="" width={size} height={size} priority className="theme-light-only size-full object-contain" />
+      <span className="sr-only">{site.name}</span>
     </span>
   );
 }

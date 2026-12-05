@@ -1,0 +1,73 @@
+---
+title: "Tailwind CSS"
+icon: Wind
+description: "Turn a skill's tokens into Tailwind CSS v4 utilities."
+---
+
+`init` finds Tailwind CSS from `tailwindcss` in `package.json`, then writes the skill where your agent reads it. Until the CLI ships, copy the skill by hand as shown on [Agents](/docs/agents).
+
+<Steps>
+<Step>
+
+### Install
+
+```package-install
+npx sloplessui init
+```
+
+</Step>
+<Step>
+
+### Add the tokens
+
+Copy `tokens.css` from the skill into your project, then load it.
+
+```css title="tokens.css"
+:root {
+  --canvas: #0a0a0a;
+  --text: #f5f5f5;
+  --accent: #22c55e;
+}
+```
+
+```css title="app.css"
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-text: var(--text);
+  --color-accent: var(--accent);
+}
+```
+
+</Step>
+<Step>
+
+### Load fonts
+
+`@theme inline` keeps the utilities pointing at your variables, so a theme change updates every utility.
+
+```html title="Markup"
+<button class="bg-accent text-canvas">Save</button>
+```
+
+</Step>
+<Step>
+
+### Ask for a screen
+
+Name the skill once; your agent applies it to the code it writes.
+
+```text title="Prompt"
+Build the settings page with the devtool-noir skill and DESIGN.md.
+```
+
+</Step>
+</Steps>
+
+## Ask for these too
+
+- One spacing scale, with no arbitrary values like `p-[13px]`.
+- `hover:`, `focus-visible:` and `disabled:` on every control.
+- `motion-safe:` on animations.

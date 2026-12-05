@@ -153,8 +153,8 @@ export function Showcase() {
                   {group ? (
                     <Compare
                       label={`${label}: compare before and after`}
-                      first={<ImageStack group={group} side="before" />}
-                      second={<ImageStack group={group} side="after" />}
+                      first={<ImageStack group={group} side="after" />}
+                      second={<ImageStack group={group} side="before" />}
                       autoplay={active === id && playing && !held && visible}
                       sparkles={active === id && visible}
                     />
