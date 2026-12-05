@@ -1,24 +1,28 @@
 <div align="center">
 
-<img src="apps/web/app/icon.svg" alt="SloplessUI logo" width="56" height="56" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="apps/web/public/icon-light.png" />
+  <img src="apps/web/public/icon-dark.png" alt="SloplessUI logo" width="56" height="54" />
+</picture>
 
 # SloplessUI
 
 **Your AI writes code. SloplessUI makes it look designed.**
 
-Design skills for AI coding agents. Your agent reads them while it writes UI code, so screens stop looking generic: no purple gradients, no random padding, no cards that don't belong together.
+Open-source design skills for AI coding agents. Your agent reads them while it writes UI, so screens stop looking generic: no purple gradients, no cards inside cards, no emoji standing in for icons.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
-[![Status: preview](https://img.shields.io/badge/status-preview-black.svg)](https://sloplessui.com/docs/status)
+[![Status: preview](https://img.shields.io/badge/status-preview-black.svg)](https://slopless-ui-skills.vercel.app/docs/status)
 [![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-black.svg)](https://nodejs.org)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-black.svg)](CONTRIBUTING.md)
+[![Good first issues](https://img.shields.io/github/issues/Hilal-11/slopless-ui-skills/good%20first%20issue?label=good%20first%20issues&color=black)](https://github.com/Hilal-11/slopless-ui-skills/labels/good%20first%20issue)
 [![GitHub stars](https://img.shields.io/github/stars/Hilal-11/slopless-ui-skills?style=social)](https://github.com/Hilal-11/slopless-ui-skills/stargazers)
 
-[Website](https://sloplessui.com) · [Docs](https://sloplessui.com/docs) · [Quickstart](#quickstart) · [Agents](#works-with-your-agent) · [Status](#project-status) · [Contributing](#contributing)
+[Website](https://slopless-ui-skills.vercel.app) · [Docs](https://slopless-ui-skills.vercel.app/docs) · [Skills](https://slopless-ui-skills.vercel.app/skills) · [Showcase](https://slopless-ui-skills.vercel.app/showcase) · [Contributing](#contributing) · [Issues](https://github.com/Hilal-11/slopless-ui-skills/issues)
 
 <br />
 
-<img src="docs/screenshots/landing-light.png" alt="SloplessUI home page with a slider that compares generic and designed screens" width="100%" />
+<img src="docs/screenshots/landing-light.png" alt="SloplessUI home page" width="100%" />
 
 </div>
 
@@ -26,42 +30,39 @@ Design skills for AI coding agents. Your agent reads them while it writes UI cod
 
 ## The problem
 
-AI coding agents write interfaces that work. They also tend to look the same: purple gradients, rounded cards with shadows, everything centered, a different spacing scale on every screen. Explaining good design in every prompt doesn't scale.
+Ask an AI agent for a landing page and you can usually guess the result before it renders: a purple-to-pink gradient, rounded cards with shadows, everything centred, a different spacing scale on every screen. Describing good design in every prompt doesn't scale.
 
 ## The idea
 
-A **skill** is a small folder of design rules, examples and checks. Your agent loads it while it writes UI, so the rules apply to every screen without you repeating them.
+A **skill** is a small folder of design rules, tokens, examples and a self-check. Your agent loads it while it writes UI, so the rules apply to every screen without you repeating them.
 
 ```text
 .claude/skills/devtool-noir/
   SKILL.md          rules the agent reads first
-  skill.yaml        metadata: layer, platforms, tokens, triggers
-  references/       tokens, components, sections, motion, mobile
+  skill.yaml        metadata: name, platforms, tokens
+  references/       tokens, components, layouts, motion, mobile
   examples/         tokens.css (Tailwind v4) and components.tsx
   evals/            prompts used to test the skill
 ```
 
 Your project keeps control: a `DESIGN.md` (and later `slopless.config.json`) sets your accent, fonts and radius, and those values override the skill's defaults. The rules stay; the values become yours.
 
-### What a session looks like
+## What works today
 
-The agent reads the skill, finds what breaks the rules, fixes it and checks the result. This example is illustrative. The file names and rule numbers come from the real skill.
+| Works today | Planned |
+| --- | --- |
+| **Devtool Noir**, the first complete skill | The other 75 styles in the [catalog](https://slopless-ui-skills.vercel.app/skills) |
+| Guides for seven agents and nine web frameworks | `slopless` CLI: `init`, `add`, `list`, `update` |
+| Website, docs, skill catalog and showcase | Schema validation, compiler, `slopless audit`, MCP server |
+| Skill format (`skill.yaml`, `SKILL.md`) | iOS and Android skills |
 
-<img src="docs/screenshots/agent-session-light.png" alt="Example session: the agent reads the Devtool Noir skill, lists six problems in a plan card, shows the code change and the finished card" width="100%" />
-
-| Before | Rule | After |
-|---|---|---|
-| Purple to pink gradient | Rule 5 | Neutral button |
-| Drop shadow on a dark card | Rule 12 | Thin border |
-| Emoji used as an icon | Rule 20 | No emoji |
-| No loading state | Rule 21 | Loading state added |
-| "Upgrade!" | Rule 22 | "Change plan" |
+SloplessUI is in preview, and everything is free and MIT-licensed. The [status page](https://slopless-ui-skills.vercel.app/docs/status) has the full plan.
 
 ---
 
 ## Quickstart
 
-SloplessUI is in preview. One preset is ready today, **Devtool Noir**, in Claude Code's skill format. The CLI is not on npm yet, so you copy the skill by hand.
+The CLI is not on npm yet, so today you copy the skill by hand.
 
 **1. Get the skill**
 
@@ -71,13 +72,11 @@ git clone https://github.com/Hilal-11/slopless-ui-skills.git
 
 **2. Copy it into your project** (run from your project folder)
 
-macOS and Linux:
-
 ```bash
 mkdir -p .claude/skills && cp -r ../slopless-ui-skills/.claude/skills/devtool-noir .claude/skills/
 ```
 
-Windows (PowerShell):
+On Windows (PowerShell):
 
 ```powershell
 New-Item -ItemType Directory -Force .claude/skills
@@ -109,91 +108,73 @@ Build the incident history page. Use the devtool-noir skill and DESIGN.md.
 Run the devtool-noir self-check on this page and fix anything that fails.
 ```
 
----
-
 ## Works with your agent
 
-Claude Code reads the skill folder as it is. For the other agents, copy the same folder to `design/devtool-noir/` and add one short file that points to it.
+| Agent | Where the skill goes |
+| --- | --- |
+| **Claude Code** | `.claude/skills/devtool-noir/` |
+| **Cursor** | `.cursor/rules/devtool-noir.mdc` |
+| **GitHub Copilot** | `.github/instructions/devtool-noir.instructions.md` |
+| **Windsurf** | `.windsurf/rules/devtool-noir.md` |
+| **Codex** | A section in `AGENTS.md` |
+| **Gemini CLI** | A section in `GEMINI.md` |
+| **Cline** | `.clinerules/devtool-noir.md` |
 
-| Agent | What you add | Guide |
-|---|---|---|
-| **Claude Code** | `.claude/skills/devtool-noir/` | [Claude Code](https://sloplessui.com/docs/guides/agents/claude-code) |
-| **Cursor** | `.cursor/rules/devtool-noir.mdc` | [Cursor](https://sloplessui.com/docs/guides/agents/cursor) |
-| **GitHub Copilot** | `.github/instructions/devtool-noir.instructions.md` | [Copilot](https://sloplessui.com/docs/guides/agents/copilot) |
-| **Windsurf** | `.windsurf/rules/devtool-noir.md` | [Windsurf](https://sloplessui.com/docs/guides/agents/windsurf) |
-| **Codex** | A section in `AGENTS.md` | [Codex](https://sloplessui.com/docs/guides/agents/codex) |
-| **Gemini CLI** | A section in `GEMINI.md` | [Gemini CLI](https://sloplessui.com/docs/guides/agents/gemini-cli) |
-| **Cline** | `.clinerules/devtool-noir.md` | [Cline](https://sloplessui.com/docs/guides/agents/cline) |
+The exact file for each agent is on the [Agents](https://slopless-ui-skills.vercel.app/docs/agents) page. Framework guides (React, Next.js, Vue, Nuxt, SvelteKit, Astro, Angular, Tailwind CSS, shadcn/ui, HTML) are in the [docs](https://slopless-ui-skills.vercel.app/docs/frameworks/react).
 
----
+## The skill catalog
 
-## Screenshots
+The [catalog](https://slopless-ui-skills.vercel.app/skills) lists **76 UI styles in 13 categories**, from Minimal and Swiss to Glassmorphism, Neo-brutalism, Editorial and Dense dashboards. Each style has live previews, design tokens, rules and a docs page. The [showcase](https://slopless-ui-skills.vercel.app/showcase) shows each one as a landing page, dashboard, store, article and app.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/docs-light.png" alt="Introduction page of the docs, light theme" />
-      <p align="center"><b>Docs</b>, light theme</p>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/project-structure-dark.png" alt="Project structure page of the docs, dark theme" />
-      <p align="center"><b>Project structure</b>, dark theme</p>
-    </td>
-  </tr>
-</table>
-
-The website is built with the Devtool Noir skill itself. It's the product's proof.
+Only Devtool Noir is written so far. **Each of the other 75 styles is an open contribution**; see below.
 
 ---
 
-## Skill layers
+## Contributing
 
-Skills are organized in layers, so a project loads only what applies:
+There's a lot to build, and designers and writers are as welcome as engineers. Start here:
 
-| Layer | Answers | Example |
-|---|---|---|
-| **L0 Foundations** | What is good design anywhere? | Spacing on one scale |
-| **L1 Platforms** | What do users of this platform expect? | Safe areas on iOS |
-| **L2 Frameworks** | How is that written in this stack? | `ThemeData` in Flutter |
-| **L3 Patterns** | How does this kind of screen work? | Form validation |
-| **L4 Domains** | What does this industry need? | Money amounts in fintech |
-| **L5 Presets** | What should it look like? | **Devtool Noir** (available now) |
-| **L6 Audit** | What is wrong with what we have? | Low-contrast text |
+1. Browse the issues labelled [`good first issue`](https://github.com/Hilal-11/slopless-ui-skills/labels/good%20first%20issue) or [`help wanted`](https://github.com/Hilal-11/slopless-ui-skills/labels/help%20wanted).
+2. Comment on the issue to say you're taking it, so two people don't do the same work.
+3. Read **[CONTRIBUTING.md](CONTRIBUTING.md)** and the guide for your area below.
+4. Open a pull request that links the issue (`Closes #123`).
 
-Read more in [what is a skill](https://sloplessui.com/docs/concepts/what-is-a-skill) and [skill layers](https://sloplessui.com/docs/concepts/layers).
+| Area | Where it lives | Issues | Guide |
+| --- | --- | --- | --- |
+| **Write a style skill** | `.claude/skills/`, `apps/web/lib/styles/data/` | [`new-skill`](https://github.com/Hilal-11/slopless-ui-skills/labels/new-skill) | [Write a skill](docs/contributing/write-a-skill.md) |
+| **Improve a skill** | `.claude/skills/` | [`skill-quality`](https://github.com/Hilal-11/slopless-ui-skills/labels/skill-quality) | [Skill checklist](docs/contributing/skill-checklist.md) |
+| **CLI and schema** | `packages/cli`, `packages/schema` | [`area: cli`](https://github.com/Hilal-11/slopless-ui-skills/labels/area%3A%20cli), [`area: schema`](https://github.com/Hilal-11/slopless-ui-skills/labels/area%3A%20schema) | [Architecture](docs/contributing/architecture.md) |
+| **Website** | `apps/web` | [`area: web`](https://github.com/Hilal-11/slopless-ui-skills/labels/area%3A%20web) | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| **Docs** | `apps/web/content/docs` | [`area: docs`](https://github.com/Hilal-11/slopless-ui-skills/labels/area%3A%20docs) | [Docs guide](docs/contributing/docs.md) |
+| **Tooling and CI** | `.github/`, root config | [`dx`](https://github.com/Hilal-11/slopless-ui-skills/labels/dx) | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| **Accessibility** | anywhere | [`accessibility`](https://github.com/Hilal-11/slopless-ui-skills/labels/accessibility) | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
----
+Bigger pieces of work are labelled [`roadmap`](https://github.com/Hilal-11/slopless-ui-skills/labels/roadmap). Comment with your plan before you start one.
 
-## Project status
-
-| Works today | Planned |
-|---|---|
-| Devtool Noir preset | Skill validator and compiler for Claude Code, Cursor and `AGENTS.md` |
-| Skill format (`skill.yaml`, `SKILL.md`) | `slopless` CLI: `init`, `add`, `list`, `update` |
-| Guides for seven agents | `slopless audit`, MCP server, more presets and agents |
-| Website and docs at [sloplessui.com](https://sloplessui.com) | Visual audits, GitHub Action, community skills |
-
-The full plan is on the [status page](https://sloplessui.com/docs/status). Finished work goes in the [changelog](https://sloplessui.com/changelog).
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues through [SECURITY.md](SECURITY.md), not in public issues.
 
 ---
 
 ## Repository layout
 
 ```text
-.claude/skills/       skill sources (Devtool Noir today)
-apps/
-  web/                sloplessui.com: landing, docs (Fumadocs + MDX), skill pages
-    content/docs/     all documentation as MDX
+.claude/skills/            skill sources (Devtool Noir today)
+apps/web/                  the website: landing, docs, skill catalog, showcase, pricing
+  app/(site)/              site pages (/skills, /showcase, /pricing, …)
+  app/(docs)/              the docs app
+  content/docs/            every docs page, as MDX
+  lib/styles/              the 76-style catalog: tokens, rules, status
+  components/styles/       live style previews and the catalog browsers
 packages/
-  schema/             planned: Zod schemas for skill.yaml and slopless.config.json
-  cli/                planned: the `slopless` CLI
-docs/screenshots/     images used in this README
-DESIGN.md             design rules for this repository's own UI
+  schema/                  Zod schemas for skill.yaml and slopless.config.json (to build)
+  cli/                     the `slopless` CLI (to build)
+docs/
+  contributing/            contributor guides
+  screenshots/             images used in this README
+DESIGN.md                  design rules for this repository's own UI
 ```
 
 Built with Node.js 22, pnpm workspaces, Turborepo, Next.js 16, React 19, Tailwind CSS 4, Fumadocs and Zod.
-
----
 
 ## Develop locally
 
@@ -201,40 +182,25 @@ Requires **Node.js 22+** and **pnpm 10**.
 
 ```bash
 pnpm install
-```
-
-```bash
 pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
 | Command | What it does |
-|---|---|
+| --- | --- |
 | `pnpm dev` | Start the website |
 | `pnpm build` | Production build |
 | `pnpm lint` | Lint all packages |
 | `pnpm typecheck` | Type-check all packages |
 
----
-
-## Contributing
-
-There's a lot to build, and design-minded contributors are as welcome as engineers:
-
-- **Write a skill:** a framework, pattern or domain skill. Start with [write a skill](https://sloplessui.com/docs/contribute/write-a-skill) and the [skill checklist](https://sloplessui.com/docs/contribute/skill-checklist).
-- **Design a preset:** a new aesthetic with its own tokens and rules.
-- **Add an agent guide:** show how to use skills in your tool of choice.
-- **Improve the docs:** every page lives in `apps/web/content/docs`.
-- **Build the tooling:** schema, compiler and CLI in `packages/`.
-
-Read **[CONTRIBUTING.md](CONTRIBUTING.md)** before opening a pull request, and follow the **[Code of Conduct](CODE_OF_CONDUCT.md)**. Security issues go through **[SECURITY.md](SECURITY.md)**.
+> This repository uses Next.js 16, which has breaking changes from earlier versions. Check the guides in `apps/web/node_modules/next/dist/docs/` before changing routing, caching or config.
 
 ---
 
 ## Support
 
-If SloplessUI helps your agent ship better screens, **star the repo**. It helps other developers find it.
+If SloplessUI helps your agent ship better screens, **star the repo** so other developers can find it, or [buy me a coffee](https://buymeacoffee.com/hilal_11).
 
 ## License
 
