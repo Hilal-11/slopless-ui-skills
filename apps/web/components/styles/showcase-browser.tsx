@@ -172,7 +172,7 @@ export function ShowcaseBrowser() {
       ) : (
         <ul className="grid gap-x-8 gap-y-14 pt-10 lg:grid-cols-2">
           {visible.slice(0, shown).map((entry) => (
-            <li key={entry.id} className="reveal [content-visibility:auto] [contain-intrinsic-size:auto_480px]">
+            <li key={entry.id} className="reveal [content-visibility:auto] [contain-intrinsic-block-size:auto_480px]">
               <Link href={`/skills/${entry.style.slug}`} className="group block rounded-[20px] outline-offset-4">
                 <div className="overflow-hidden rounded-[16px] border border-line-subtle bg-surface-1 transition-[border-color] duration-200 group-hover:border-line-strong">
                   <div aria-hidden className="flex h-9 items-center gap-3 border-b border-line-subtle px-3.5">

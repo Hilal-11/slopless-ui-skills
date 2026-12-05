@@ -5,3 +5,9 @@ packages:
 # esbuild's install script is optional; its binary ships as a normal package.
 ignoredBuiltDependencies:
   - esbuild
+
+# eslint-config-next's plugins (import, jsx-a11y, react) work with ESLint 10
+# but still declare ^9 as their newest peer. Accept 10 so installs stay quiet.
+peerDependencyRules:
+  allowedVersions:
+    eslint: "10"

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Tabs } from "@base-ui/react/tabs";
-import { ChevronDown, FileText, Gauge, LoaderCircle, Lock, Send, ShieldCheck } from "lucide-react";
+import { ChevronDown, FileText, Gauge, LoaderCircle, Lock, ShieldCheck } from "lucide-react";
 import { Diff } from "@/components/ui/code";
 import { cn } from "@/lib/utils";
 
@@ -280,30 +280,6 @@ function EmojiAfter() {
   );
 }
 
-function CopyBefore() {
-  return (
-    <div className="flex h-full flex-col items-center justify-center text-center">
-      <p className="text-[18px] leading-tight font-bold text-neutral-900">Unlock the power of seamless, next-generation email</p>
-      <p className="mt-2 text-[11px] text-neutral-500">Revolutionize the way you communicate. Elevate your workflow today.</p>
-      <span className="mt-3 rounded-full bg-indigo-600 px-3.5 py-1.5 text-[11px] font-bold text-white">Get Started Now 🚀</span>
-      <p className="mt-2 text-[10px] text-neutral-400">Trusted by 10,000+ happy teams</p>
-    </div>
-  );
-}
-
-function CopyAfter() {
-  return (
-    <div className="flex h-full flex-col justify-center">
-      <p className="text-[18px] leading-tight font-semibold tracking-[-0.02em] text-neutral-950">Send email with one API call.</p>
-      <p className="mt-2 max-w-[32ch] text-[11px] leading-4 text-neutral-500">Templates, retries and bounce handling are built in.</p>
-      <code className="mt-3 flex items-center gap-2 self-start rounded-md bg-neutral-950 px-2.5 py-1.5 font-mono text-[10px] text-neutral-200">
-        <Send className="size-3 text-neutral-400" />
-        mail.send({"{"} to, subject, html {"}"})
-      </code>
-    </div>
-  );
-}
-
 /* --------------------------------- Data ---------------------------------- */
 
 interface Pattern {
@@ -396,17 +372,6 @@ const patterns: Pattern[] = [
     before: EmojiBefore,
     after: EmojiAfter,
   },
-  {
-    id: "copy",
-    title: "Filler copy",
-    note: "“Unlock the power of”, and numbers nobody checked.",
-    rule: "Write short, concrete copy. Use real numbers or none at all.",
-    file: "page.tsx",
-    removed: `<p>Unlock the power of seamless,\n  next-generation email.</p>`,
-    added: `<p>Send email with one API call.</p>`,
-    before: CopyBefore,
-    after: CopyAfter,
-  },
 ];
 
 /* -------------------------------- Section -------------------------------- */
@@ -424,7 +389,7 @@ function Screen({ label, good, children }: { label: string; good: boolean; child
   return (
     <figure className="min-w-0">
       <figcaption className="mb-2.5 flex items-center gap-2 text-[13px] font-medium text-fg-muted">
-        <span className={cn("size-1.5 rounded-full", good ? "bg-success" : "bg-danger")} />
+        <span className={cn("size-1.5 rounded-full", good ? "bg-brand" : "bg-fg-subtle")} />
         {label}
       </figcaption>
       <div aria-hidden className="h-[260px] overflow-hidden rounded-[10px] bg-[#fafaf9] p-5 font-sans select-none">
@@ -463,8 +428,8 @@ export function Rules() {
           <span className="text-fg-subtle">It also looks like every other AI app.</span>
         </h2>
         <p className="type-lead max-w-[46ch] text-fg-muted lg:col-span-4">
-          Ask any agent for a page and you get the same purple gradient, the same stack of cards, the same “Unlock
-          the power of”. These are patterns, not taste. So each one gets a rule your agent checks before it hands the
+          Ask any agent for a page and you get the same purple gradient, the same stack of cards, the same
+          “Unlock the power of”. These are patterns, not taste. So each one gets a rule your agent checks before it hands the
           screen back.
         </p>
       </div>

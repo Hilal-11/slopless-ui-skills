@@ -1,18 +1,20 @@
 import { ButtonLink } from "@/components/ui/button";
 import { AgentPill, type PillAgent } from "@/components/landing/agent-pill";
 import { HeroPattern } from "@/components/landing/hero-pattern";
+import { BrandMark } from "@/components/landing/brand-mark";
 import { logos } from "@/components/landing/logos";
 import { Showcase } from "@/components/landing/showcase";
 import { SparkleField } from "@/components/landing/sparkle-field";
 
-const guides: Omit<PillAgent, "path">[] = [
-  { name: "Claude Code", note: "Reads skills directly", href: "claude-code", color: "#d97757" },
-  { name: "Codex", note: "Uses AGENTS.md", href: "codex" },
-  { name: "Cursor", note: "One project rule", href: "cursor" },
-  { name: "GitHub Copilot", note: "One instructions file", href: "copilot" },
-  { name: "Gemini CLI", note: "Uses GEMINI.md", href: "gemini-cli", color: "#4285f4" },
-  { name: "Windsurf", note: "One workspace rule", href: "windsurf" },
-  { name: "Cline", note: "One rule file", href: "cline" },
+// Light and dark circles alternate, so the overlapping stack stays readable.
+const guides: Omit<PillAgent, "path" | "href">[] = [
+  { name: "Claude Code", note: "Reads skills directly", background: "#262624", foreground: "#d97757" },
+  { name: "Codex", note: "Uses AGENTS.md", background: "#ffffff", foreground: "#000000" },
+  { name: "Cursor", note: "One project rule", background: "#14120b", foreground: "#ffffff" },
+  { name: "GitHub Copilot", note: "One instructions file", background: "#ffffff", foreground: "#000000" },
+  { name: "Windsurf", note: "One workspace rule", background: "#0b100f", foreground: "#ffffff" },
+  { name: "Gemini CLI", note: "Uses GEMINI.md", background: "#ffffff", foreground: "#4285f4" },
+  { name: "Cline", note: "One rule file", background: "#18181b", foreground: "#ffffff" },
 ];
 
 const pillAgents: PillAgent[] = guides.map((guide) => ({
@@ -71,18 +73,11 @@ export function Agents() {
             <div className="marquee-track flex w-max py-2">
               {[0, 1, 2].map((copy) => (
                 <ul key={copy} aria-hidden={copy > 0 || undefined} className="flex shrink-0">
-                  {logos.map(({ name, path }) => (
-                    <li key={name} title={name} className="px-3 md:px-5">
+                  {logos.map((logo) => (
+                    <li key={logo.name} title={logo.name} className="px-3 md:px-5">
                       <span className="flex size-14 items-center justify-center rounded-[16px] border border-line bg-linear-to-b from-surface-4 to-surface-2 text-fg shadow-highlight transition-[color,border-color,translate] duration-200 ease-out hover:-translate-y-0.5 hover:border-line-strong hover:text-fg-strong md:size-[72px] md:rounded-[20px]">
-                        <svg
-                          role="img"
-                          aria-label={name}
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                          className="size-7 md:size-9"
-                        >
-                          <path d={path} />
-                        </svg>
+                        <BrandMark name={logo.name} className="size-7 md:size-9" />
+                        <span className="sr-only">{logo.name}</span>
                       </span>
                     </li>
                   ))}

@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, Search } from "lucide-react";
+import { BrandMark } from "@/components/landing/brand-mark";
 import { logos } from "@/components/landing/logos";
 import { getStyle, styles } from "@/lib/styles/catalog";
 import { cn } from "@/lib/utils";
@@ -159,9 +160,7 @@ function AgentsMock() {
               i === index ? "bg-surface-3 text-fg-strong inset-ring inset-ring-line" : "text-fg-subtle",
             )}
           >
-            <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5">
-              <path d={logo.path} />
-            </svg>
+            <BrandMark name={logo.name} className="size-3.5" />
           </span>
         ))}
       </div>

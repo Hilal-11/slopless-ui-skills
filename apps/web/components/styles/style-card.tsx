@@ -18,7 +18,7 @@ export function StyleCard({ style, className }: { style: StyleSkill; className?:
     <Link
       href={`/skills/${style.slug}`}
       className={cn(
-        "reveal group flex flex-col gap-4 rounded-[18px] outline-offset-4 [content-visibility:auto] [contain-intrinsic-size:auto_340px]",
+        "reveal group flex flex-col gap-4 rounded-[18px] outline-offset-4 [content-visibility:auto] [contain-intrinsic-block-size:auto_340px]",
         className,
       )}
     >
