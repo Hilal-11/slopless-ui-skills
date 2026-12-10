@@ -7,7 +7,7 @@ Pages are MDX files in `apps/web/content/docs`, rendered with [Fumadocs](https:/
 | Folder | Section in the sidebar |
 | --- | --- |
 | `content/docs/*.mdx` | Get started and Help pages |
-| `content/docs/skills/(category)/` | One folder per category, one page per skill |
+| `content/docs/skills/` | One page per skill (Devtool Noir has a folder) |
 | `content/docs/frameworks/` | One page per web framework |
 | `content/drafts/mobile/` | Mobile guides, kept out of the site until mobile skills ship |
 

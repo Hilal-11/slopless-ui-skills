@@ -596,14 +596,6 @@ html.lenis {
 }
 
 
-/* Home page bento: search results slide in when the query changes. */
-@keyframes bento-in {
-  from {
-    opacity: 0;
-    translate: 0 4px;
-  }
-}
-
 /* Home page rules: the active tab's bar fills while a pattern is on screen. */
 @keyframes rules-progress {
   from {
@@ -611,5 +603,59 @@ html.lenis {
   }
   to {
     transform: scaleY(1);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Star button: an arc of light circles its border, so the eye is pulled to it.
+   Used on /docs and /pricing.
+   --------------------------------------------------------------------------- */
+@property --star-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.star-hole {
+  --star-glow: 255 221 0;
+  isolation: isolate;
+  box-shadow: 0 0 18px -6px rgb(var(--star-glow) / 0.55);
+}
+
+:root[data-theme="light"] .star-hole {
+  --star-glow: 214 168 0;
+}
+
+/* The accretion ring: a bright arc travelling round the border. */
+.star-hole::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--star-angle),
+    transparent 0 55%,
+    rgb(var(--star-glow) / 0.15) 65%,
+    rgb(var(--star-glow)) 88%,
+    #fff 92%,
+    transparent 96%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .star-hole::before {
+    animation: star-orbit 2.6s linear infinite;
+  }
+}
+
+@keyframes star-orbit {
+  to {
+    --star-angle: 360deg;
   }
 }

@@ -8,7 +8,7 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Ways to contribute
 
-- **Write a style skill:** 75 styles in the catalog are waiting to be written.
+- **Write a skill:** the coming-soon skills are listed in `apps/web/lib/skills.ts`.
   Pick one with a [`new-skill`](https://github.com/Hilal-11/slopless-ui-skills/labels/new-skill) issue.
 - **Add an agent guide:** how to use skills in Cursor, Copilot, Windsurf,
   Codex, Gemini CLI, Cline or another tool.
@@ -41,7 +41,7 @@ Open http://localhost:3000.
 | `.claude/skills/` | Skill sources (Devtool Noir today) |
 | `apps/web/` | The website and docs (Next.js, Fumadocs, MDX) |
 | `apps/web/content/docs/` | Every docs page, as MDX |
-| `apps/web/lib/styles/` | The style catalog: 76 styles, tokens, rules, status |
+| `apps/web/lib/skills.ts` | The list of skills, their status and ecosystems |
 | `packages/schema/` | Zod schemas for `skill.yaml` and `slopless.config.json` (to build) |
 | `packages/cli/` | The `slopless` CLI (to build) |
 | `docs/contributing/` | Contributor guides |

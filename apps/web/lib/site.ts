@@ -29,7 +29,7 @@ export const footerNav = [
       { href: "/skills", label: "Skills" },
       { href: "/showcase", label: "Showcase" },
       { href: "/presets", label: "Presets" },
-      { href: "/docs/skills/devtool-noir-ui", label: "Devtool Noir" },
+      { href: "/docs/skills/devtool-noir-agent-skill", label: "Devtool Noir" },
       { href: "/pricing", label: "Pricing" },
       { href: "/changelog", label: "Changelog" },
     ],
@@ -38,7 +38,7 @@ export const footerNav = [
     title: "Resources",
     links: [
       { href: "/docs", label: "Documentation" },
-      { href: "/docs/quickstart", label: "Quickstart" },
+      { href: "/docs/installation", label: "Installation" },
       { href: "/docs/agents", label: "Agents" },
       { href: "/docs/design-profile", label: "Design profile" },
       { href: "/docs/cli", label: "CLI" },

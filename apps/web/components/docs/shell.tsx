@@ -16,14 +16,14 @@ import { MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
 import { DocsSidebar } from "@/components/docs/sidebar";
 import { Logo } from "@/components/site/logo";
-import { CoffeeButton } from "@/components/site/coffee-button";
+import { SupportButtons } from "@/components/site/coffee-button";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { Pattern, type PatternVariant } from "@/components/ui/pattern";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const iconButton =
-  "inline-flex size-10 items-center justify-center rounded-md text-fg-muted transition-colors duration-200 hover:bg-surface-3 hover:text-fg active:scale-[0.98]";
+  "inline-flex size-9 items-center justify-center rounded-md text-fg-muted transition-colors duration-200 hover:bg-surface-3 hover:text-fg active:scale-[0.98]";
 
 const headerLinks = [
   { href: "/skills", label: "Skills" },
@@ -35,15 +35,9 @@ const headerLinks = [
 function DocsHeader() {
   const { setOpenSearch } = useSearchContext();
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line-subtle bg-canvas/80 pr-2 pl-4 backdrop-blur-md [grid-area:header] md:pr-4 md:pl-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line-subtle bg-canvas/80 pr-2 pl-3 backdrop-blur-md [grid-area:header] sm:gap-3 sm:pl-4 md:pr-4 md:pl-6">
       <Link href="/" aria-label={`${site.name} home`} className="flex rounded-sm">
         <Logo />
-      </Link>
-      <Link
-        href="/docs"
-        className="rounded-sm bg-surface-3 px-2 py-0.5 text-[13px] font-medium text-fg-muted transition-colors duration-200 hover:bg-surface-4 hover:text-fg"
-      >
-        Docs
       </Link>
       <nav aria-label="Site" className="ml-auto hidden items-center lg:flex">
         {headerLinks.map((link) => (
@@ -65,7 +59,8 @@ function DocsHeader() {
         >
           <Search aria-hidden strokeWidth={1.5} className="size-5" />
         </button>
-        <CoffeeButton size="sm" className="mr-2 hidden sm:inline-flex" />
+        <SupportButtons size="xs" tooltip="bottom" attract className="mr-1 gap-1.5 sm:hidden" />
+        <SupportButtons size="sm" tooltip="bottom" attract className="mr-2 hidden sm:flex" />
         <ThemeToggle />
         <SidebarTrigger className={cn(iconButton, "md:hidden")}>
           <Menu aria-hidden strokeWidth={1.5} className="size-5" />
@@ -100,7 +95,7 @@ function DocsContainer({ className, style, children, ...props }: ComponentProps<
       className={cn(
         "relative isolate grid min-h-dvh overflow-x-clip transition-[--fd-sidebar-col] duration-200 ease-out",
         "[--fd-docs-height:100dvh] [--fd-header-height:0px] [--fd-sidebar-col:0px] [--fd-toc-popover-height:0px] [--fd-toc-width:0px]",
-        "md:[--fd-sidebar-col:261px]",
+        "md:[--fd-sidebar-col:285px]",
         className,
       )}
       style={

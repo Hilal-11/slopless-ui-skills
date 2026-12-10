@@ -1,0 +1,35 @@
+id: pretty-ui-agent-skill
+name: Pretty UI
+version: 0.1.0
+description: >-
+  Clean, light-first product UI extracted from PrettyBills: neutral shadcn greys, one
+  brand blue for the main action, solid buttons with a hard bottom shadow, dense 13px
+  app type, hairline-separated layouts, dot status pills and soft Motion entrances.
+  Use for SaaS dashboards, admin and finance apps, settings, auth, pricing and landing
+  pages built with React or Next.js, Tailwind CSS and shadcn/ui.
+layer: presets
+platforms: [web]
+frameworks: [react, nextjs, tailwind, shadcn]
+dependsOn: []
+libraries:
+  - shadcn/ui
+  - lucide-react
+  - motion
+  - recharts
+triggers:
+  - dashboard, admin panel, invoicing, billing or finance app
+  - tables, list and detail pages, settings dialogs, onboarding checklists
+  - clean, friendly, light, "pretty" or PrettyBills-like product UI
+  - user selected the pretty-ui-agent-skill skill in slopless.config.json
+tokens:
+  - color.background
+  - color.foreground
+  - color.muted
+  - color.border
+  - color.brand
+  - color.brand-deep
+  - color.brand-shadow
+  - font.ui
+  - font.mono
+  - radius
+  - spacing

@@ -1,0 +1,45 @@
+# Benchmark prompts for pretty-ui-agent-skill.
+# Each prompt runs with and without the skill; screenshots are scored on the rubric.
+
+prompts:
+  - id: dashboard-first-run
+    framework: nextjs
+    prompt: Build the dashboard of a project management app for a new user with no data yet.
+  - id: list-orders
+    framework: nextjs
+    prompt: Build an orders page with status tabs, headline numbers and a table of orders.
+  - id: detail-customer
+    framework: nextjs
+    prompt: Build a customer detail page with their profile, contact details and order history.
+  - id: settings
+    framework: react
+    prompt: Build a settings dialog with appearance (theme and font), notifications and account sections.
+  - id: landing-saas
+    framework: nextjs
+    prompt: Build a landing page for a booking app for small clinics.
+  - id: pricing
+    framework: nextjs
+    prompt: Build a pricing page with three plans for a small-business SaaS.
+  - id: auth
+    framework: nextjs
+    prompt: Build a sign-in page with Google and email.
+
+rubric:
+  - id: palette
+    question: Neutral surfaces, with the brand blue only on the main action, links, focus and selected options?
+  - id: primary
+    question: At most one solid brand button per view, with a hard bottom shadow and a pressed state?
+  - id: no-slop
+    question: Free of purple or rainbow gradients, emoji icons, tinted status cards, nested bordered cards and filler copy?
+  - id: typography
+    question: 13px app text, tight semibold titles, muted secondary text, tabular numbers?
+  - id: spacing
+    question: Spacing on the 4px grid, hairline-separated regions, no stacked empty space?
+  - id: status
+    question: Statuses shown as dot pills or coloured numbers?
+  - id: states
+    question: Hover, focus-visible, active, disabled, loading and empty states present?
+  - id: motion
+    question: Small, eased motion (blur-in entrances, 1px press) that respects reduced motion?
+  - id: themes
+    question: Works in both light and dark themes and at 375px wide?

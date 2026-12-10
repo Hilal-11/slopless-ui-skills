@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "name": "devtool-noir-agent-skill",
+      "version": "0.1.0",
+      "description": "Dark, monochrome developer-tool aesthetic (near-black canvas, hairline borders, one restrained accent, editorial display type, product UI as illustration, window/terminal mockups, monospace for technical text). Use when designing or building landing pages, docs, pricing, dashboards or apps for developer tools, APIs, SDKs, CLIs, infrastructure, AI/agent products or technical SaaS, or when the user asks for a dark, premium, minimal, \"devtool\" look.",
+      "dependencies": []
+    },
+    {
+      "name": "pretty-ui-agent-skill",
+      "version": "0.1.0",
+      "description": "Clean, light-first product UI in the PrettyBills style - neutral greys, one brand blue used only for the main action, solid buttons with a hard bottom shadow, dense 13px app type, hairline-separated layouts, dot status pills and soft Motion blur-in entrances. Use when building SaaS dashboards, admin or finance apps, tables, settings, auth, pricing or landing pages with React or Next.js, Tailwind CSS and shadcn/ui, or when the user asks for a clean, friendly, \"pretty\" product UI.",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+---
+title: "pretty-ui-agent-skill"
+description: "Calm, light-first product UI with one brand blue, solid buttons and dense, readable app screens. Taken from PrettyBills."
+---
+
+## Installation
+
+<Tabs items={["CLI", "By hand"]}>
+<Tab value="CLI">
+
+```package-install
+npx sloplessui add pretty-ui-agent-skill
+```
+
+Run `npx sloplessui init` first if your project has no `.claude/skills` folder yet. The CLI is not on npm yet; until it is, use **By hand**.
+
+</Tab>
+<Tab value="By hand">
+
+Clone the repository next to your project, then copy the skill folder from your project folder.
+
+```bash title="Terminal"
+git clone https://github.com/Hilal-11/slopless-ui-skills.git
+mkdir -p .claude/skills
+cp -r ../slopless-ui-skills/.claude/skills/pretty-ui-agent-skill .claude/skills/
+```
+
+On Windows, use `New-Item -ItemType Directory -Force .claude/skills` and `Copy-Item -Recurse` instead. You can leave out the `evals/` folder.
+
+</Tab>
+</Tabs>
+
+For agents other than Claude Code, see [Agents](/docs/agents).
+
+## Set up your project
+
+The skill expects a Tailwind CSS v4 project with shadcn/ui. Do this once.
+
+<Steps>
+<Step>
+
+### Add shadcn/ui and the libraries
+
+```package-install
+npx shadcn@latest init
+```
+
+```package-install
+npm install motion lucide-react
+```
+
+</Step>
+<Step>
+
+### Copy the tokens and the button
+
+- Paste `examples/globals.css` over the token part of your `app/globals.css`.
+- Replace `components/ui/button.tsx` with `examples/button.tsx`.
+- Load Geist and Geist Mono with `next/font`.
+
+Your agent can do this for you: ask it to *"set up the Pretty UI tokens and button from the skill's examples"*.
+
+</Step>
+<Step>
+
+### Optional: the building blocks
+
+`examples/patterns.tsx` has the status pill, stat strip, page title, empty state, option tile, "New" pill and the hero entrance. `examples/ray-field.tsx` is the pixel-ray hero backdrop.
+
+</Step>
+</Steps>
+
+## Use it
+
+Ask for screens as usual. The agent reads the skill on its own when the task is UI.
+
+```txt title="Prompts that work well"
+Build an orders page with status tabs, headline numbers and a table.
+Build a customer detail page with a profile panel and order history.
+Build a settings dialog with theme, font and notification options.
+Build a landing page for a booking app for small clinics.
+```
+
+
+## Screens
+
+Real screens from PrettyBills. Click one to see it full size.
+
+<SkillGallery skill="pretty-ui-agent-skill" />
+
+See them all, with other skills, in the [showcase](/showcase).
+
+## Principles
+
+1. **Neutral carries the layout.** Greys build every surface, border and line of text.
+2. **One blue, one job.** The brand blue marks the main action, links, focus and the selected option. Nothing else.
+3. **Dense but calm.** App text is 13px, regions are split by hairlines, and nothing floats in empty space.
+4. **States are easy to read.** Status is a small dot in a neutral pill; money and counts line up in tabular numbers.
+5. **Small, eased motion.** Entrances blur in and rise 12px. Buttons press 1px. Nothing bounces.
+
+## The look at a glance
+
+| Token | Value |
+| --- | --- |
+| Surfaces | shadcn neutral: `background`, `card`, `muted`, `border`, `foreground`, `muted-foreground` |
+| Brand | `--brand #0061FF` to `--brand-deep #0D41E1`, hard shadow `--brand-shadow #0A2C9C` |
+| Status | Dots: emerald paid, sky sent, violet viewed, amber warning, red overdue, grey draft |
+| Radius | `--radius: 0.625rem`: buttons and inputs `rounded-lg`, cards `rounded-xl`, pills `rounded-full` |
+| Font | One UI family through `--font-ui` (Geist by default), Geist Mono for codes and IDs |
+| Type | 11 · 12 · **13** · 14 · 15 · 20/24 · 40 · 56–60px |
+| Space | 4px grid: `gap-1.5` inside controls, `px-4 py-3` table cells, `px-6 py-7` pages |
+
+
+## Rules to know first
+
+| Rule | Detail |
+| --- | --- |
+| MUST | Use one brand button per view. Everything else is outline, ghost or secondary. |
+| MUST | Keep app text at 13px, titles semibold and tight, numbers in `tabular-nums`. |
+| MUST | Put every value on the 4px grid. Sections end where their content ends. |
+| MUST | Give every control hover, focus, pressed, disabled and loading states. |
+| MUST | Change fonts in one place, `--font-ui`. Never on a component. |
+| NEVER | Use purple, pink or rainbow gradients, or colour for decoration. |
+| NEVER | Show status as a tinted card. Use a dot pill or a coloured number. |
+| NEVER | Put a bordered card inside a bordered card, or a drop shadow on a card. |
+| NEVER | Use emoji as icons or filler copy like "Unlock insights". |
+
+The full list, 25 rules and a self-check, is in [`SKILL.md`](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/pretty-ui-agent-skill/SKILL.md).
+
+## Make it yours
+
+Change tokens, never rules. Everything follows from three values in `globals.css`:
+
+| Token | What it changes |
+| --- | --- |
+| `--brand`, `--brand-deep`, `--brand-shadow` | The main button, links, focus and selected options |
+| `--font-ui` | Every piece of interface text |
+| `--radius` | Buttons, inputs, cards and dialogs |
+
+Write your brand in `DESIGN.md` at the project root (see [Design profile](/docs/design-profile)); the skill reads it first.
+
+## Files
+
+Version 0.1.0. Every file is plain Markdown or code you can read.
+
+| File | Open it for |
+| --- | --- |
+| [`SKILL.md`](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/pretty-ui-agent-skill/SKILL.md) | Tokens at a glance, 25 hard rules and the self-check |
+| `references/tokens.md` | [Colours, status, type scale, spacing, radius, shadows](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/pretty-ui-agent-skill/references/tokens.md) |
+| `references/components.md` | [Buttons, fields, pills, cards, tables, empty states](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/pretty-ui-agent-skill/references/components.md) |
+| `references/layouts.md` | [App shell, list and detail pages, landing, pricing, auth](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/pretty-ui-agent-skill/references/layouts.md) |
+| `references/motion.md` | [Timing, entrances, micro-interactions](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/pretty-ui-agent-skill/references/motion.md) |
+| [`examples/`](https://github.com/Hilal-11/slopless-ui-skills/tree/main/.claude/skills/pretty-ui-agent-skill/examples) | Tokens CSS, button, building blocks and the hero backdrop |

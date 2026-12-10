@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { Check, FileCode2, FileText, Folder, FolderOpen, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// File names, rule numbers and the self-check come from .claude/skills/devtool-noir.
+// File names, rule numbers and the self-check come from .claude/skills/devtool-noir-agent-skill.
 
 /** Depth, name, and what happened to it in this session. */
 const tree = [
   [0, ".claude/skills", "open"],
-  [1, "devtool-noir", "open"],
+  [1, "devtool-noir-agent-skill", "open"],
   [2, "SKILL.md", "read"],
   [2, "references", "open"],
   [3, "tokens.md", "read"],

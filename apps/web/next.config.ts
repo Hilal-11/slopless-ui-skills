@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Skills were renamed to `<subject>-agent-skill`; keep the old docs links working.
+  async redirects() {
+    return [
+      ["devtool-noir", "devtool-noir-agent-skill"],
+      ["slopless-pretty-ui", "pretty-ui-agent-skill"],
+      ["slopless-shadcn-ui", "shadcn-ui-agent-skill"],
+      ["slopless-localhostui", "localhostui-agent-skill"],
+    ].map(([from, to]) => ({ source: `/docs/skills/${from}`, destination: `/docs/skills/${to}`, permanent: true }));
+  },
   async rewrites() {
     return [
       {

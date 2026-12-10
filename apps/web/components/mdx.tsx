@@ -1,15 +1,9 @@
 import type { ComponentProps, ReactNode } from "react";
 import Link from "next/link";
 import { CodePre } from "@/components/docs/code";
-import {
-  SkillCatalog,
-  StyleInstall,
-  StyleOverview,
-  StylePreview,
-  StyleRules,
-  StyleTokens,
-  StyleUsage,
-} from "@/components/docs/style-skill";
+import { FrameworkGrid } from "@/components/docs/framework-grid";
+import { SkillList } from "@/components/docs/skill-list";
+import { SkillGallery } from "@/components/docs/skill-gallery";
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { File, Files, Folder } from "fumadocs-ui/components/files";
 import { Step, Steps } from "fumadocs-ui/components/steps";
@@ -94,27 +88,36 @@ export function Callout({
   );
 }
 
+/** Shown wherever the docs use the CLI, until the package is on npm. */
+function CliNotice() {
+  return (
+    <Callout type="warn" title="The CLI is not on npm yet">
+      <p>
+        It will be published once the first skills are ready. Until then,{" "}
+        <Link href="/docs/installation#install-by-hand">install the skill by hand</Link>. It takes one copy command.
+      </p>
+    </Callout>
+  );
+}
+
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
     Accordion,
     Accordions,
     Callout,
+    CliNotice,
     pre: CodePre,
     Card,
     Cards,
     File,
     Files,
     Folder,
-    SkillCatalog,
+    FrameworkGrid,
+    SkillList,
+    SkillGallery,
     Step,
     Steps,
-    StyleInstall,
-    StyleOverview,
-    StylePreview,
-    StyleRules,
-    StyleTokens,
-    StyleUsage,
     Tab,
     Tabs,
     TypeTable,

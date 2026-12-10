@@ -1,0 +1,32 @@
+id: devtool-noir-agent-skill
+name: Devtool Noir
+version: 0.1.0
+description: >-
+  Dark, monochrome, developer-tool aesthetic: near-black canvas, hairline borders,
+  one restrained accent, editorial display type, real product UI used as illustration,
+  window/terminal mockups and monospace for technical text. Use when building landing
+  pages, docs, dashboards or apps for developer tools, APIs, infrastructure, AI/agent
+  products or any technical SaaS that should feel precise and premium.
+layer: presets
+platforms: [web, ios, android, desktop]
+frameworks: []
+dependsOn: []
+triggers:
+  - landing page for a developer tool, API, SDK, CLI or infrastructure product
+  - dark, premium, minimal, technical or "devtool" look
+  - docs site, changelog, pricing page or dashboard for a technical product
+  - user selected the devtool-noir-agent-skill preset in slopless.config.json
+tokens:
+  - color.canvas
+  - color.surface-1
+  - color.surface-2
+  - color.surface-3
+  - color.border
+  - color.text
+  - color.text-muted
+  - color.accent
+  - font.display
+  - font.sans
+  - font.mono
+  - radius
+  - spacing

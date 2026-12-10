@@ -92,9 +92,14 @@ function PageRow({ node, depth, onNavigate }: RowProps & { node: WithStatus }) {
         className={rowClass(active)}
       >
         {depth === 0 ? <RowIcon>{node.icon}</RowIcon> : null}
-        <span className="min-w-0 flex-1">{node.name}</span>
+        <span
+          className={cn("min-w-0 flex-1 truncate", node.url.startsWith("/docs/skills/") && "text-[13px] tracking-[-0.01em]")}
+          title={typeof node.name === "string" ? node.name : undefined}
+        >
+          {node.name}
+        </span>
         {node.status === "planned" && depth === 0 ? (
-          <span className="text-xs font-normal text-fg-muted">Soon</span>
+          <span className="shrink-0 rounded-[5px] bg-surface-3 px-1.5 py-px text-[11px] font-medium text-fg-muted">Soon</span>
         ) : null}
       </Link>
     </li>
@@ -141,7 +146,7 @@ function FolderRow({ node, depth, onNavigate }: RowProps & { node: PageTree.Fold
             transition={{ duration: 0.16, ease }}
             className="overflow-hidden"
           >
-            <ul className="ml-[17px] grid gap-px border-l border-line pt-px pl-2">
+            <ul className="ml-[17px] grid grid-cols-1 gap-px border-l border-line pt-px pl-2">
               <Nodes nodes={node.children} depth={depth + 1} onNavigate={onNavigate} />
             </ul>
           </motion.div>
@@ -172,7 +177,7 @@ function Tree({ onNavigate }: { onNavigate?: () => void }) {
   const { full } = useTreeContext();
   return (
     <nav aria-label="Documentation">
-      <ul className="grid gap-px">
+      <ul className="grid grid-cols-1 gap-px">
         <Nodes nodes={full.children} depth={0} onNavigate={onNavigate} />
       </ul>
     </nav>
@@ -189,7 +194,7 @@ export function DocsSidebar() {
         id="nd-sidebar"
         className="sticky top-(--fd-docs-row-1) z-20 hidden h-[calc(var(--fd-docs-height)-var(--fd-docs-row-1))] border-r [grid-area:sidebar] md:block"
       >
-        <div className="flex h-full w-[260px] flex-col">
+        <div className="flex h-full w-[284px] flex-col">
           <div className="p-3 pb-1">
             <SearchButton />
           </div>
