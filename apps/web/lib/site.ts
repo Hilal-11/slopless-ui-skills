@@ -1,6 +1,12 @@
+/**
+ * The site's public address. Set NEXT_PUBLIC_SITE_URL (no trailing slash) in
+ * Vercel or apps/web/.env.local to move to a custom domain; nothing else changes.
+ */
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://slopless-ui-skills.vercel.app").replace(/\/+$/, "");
+
 export const site = {
   name: "SloplessUI",
-  url: "https://slopless-ui-skills.vercel.app",
+  url: siteUrl,
   tagline: "Your AI writes code. We make it look designed.",
   description:
     "Agentic UI/UX skills that teach AI coding agents to build interfaces that look designed, on web and mobile.",
