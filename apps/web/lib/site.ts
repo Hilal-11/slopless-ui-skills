@@ -1,6 +1,6 @@
 export const site = {
   name: "SloplessUI",
-  url: "https://sloplessui.com",
+  url: "https://slopless-ui-skills.vercel.app",
   tagline: "Your AI writes code. We make it look designed.",
   description:
     "Agentic UI/UX skills that teach AI coding agents to build interfaces that look designed, on web and mobile.",

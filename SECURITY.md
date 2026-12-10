@@ -6,7 +6,7 @@ of a skill security-sensitive, not just the code.
 
 ## Supported versions
 
-Only the latest `main` branch, the website at https://sloplessui.com and the
+Only the latest `main` branch, the website at https://slopless-ui-skills.vercel.app and the
 latest published release of each package receive security fixes.
 
 ## Reporting a vulnerability
