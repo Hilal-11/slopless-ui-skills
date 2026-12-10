@@ -157,7 +157,7 @@ export function FinalCta() {
           <CopyButton value="npx sloplessui init" />
         </div>
         <p className="mt-4 text-[13px] text-fg-subtle">
-          Free and open source. The CLI goes on npm soon; until then you copy one folder.
+          Free and open source. One command adds a skill to your project.
         </p>
       </div>
     </section>
