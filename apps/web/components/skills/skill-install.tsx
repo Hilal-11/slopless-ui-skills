@@ -26,9 +26,8 @@ export function SkillInstall({ id }: { id: string }) {
       <TabsPanel value="cli" className="border-t border-line-subtle p-4 -outline-offset-2">
         <InstallTabs args={`sloplessui add ${id}`} />
         <p className="mt-3 text-[13px] leading-5 text-fg-muted">
-          Run <code className="rounded-sm bg-surface-3 px-1 py-px font-mono text-xs text-fg">npx sloplessui init</code> first if
-          your project has no <code className="rounded-sm bg-surface-3 px-1 py-px font-mono text-xs text-fg">.claude/skills</code>{" "}
-          folder. The CLI is not on npm yet; until it is, use <span className="font-medium text-fg">By hand</span>.
+          It creates <code className="rounded-sm bg-surface-3 px-1 py-px font-mono text-xs text-fg">.claude/skills</code> if your
+          project has none. Needs Node.js 22.12 or newer; without it, use <span className="font-medium text-fg">By hand</span>.
         </p>
       </TabsPanel>
       <TabsPanel value="hand" className="border-t border-line-subtle p-4 -outline-offset-2">

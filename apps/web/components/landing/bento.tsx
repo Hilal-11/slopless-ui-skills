@@ -355,7 +355,7 @@ export function Bento() {
 
       <LiveContext.Provider value={inView && !reduced}>
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-          <Card href="/docs/installation" title="One command" description="Run init once, then add any skill. It lands in .claude/skills and never replaces your copy without asking. On npm soon; until then you copy one folder.">
+          <Card href="/docs/installation" title="One command" description="Run init once, then add any skill. It lands in .claude/skills and never replaces your copy without asking.">
             <InstallMock />
           </Card>
           <Card href="/docs/agents" title="Works with your agent" description="Claude Code, Cursor, Copilot, Codex, Windsurf, Gemini CLI and Cline. One skill, in each agent's own format.">

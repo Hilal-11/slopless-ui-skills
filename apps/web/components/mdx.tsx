@@ -88,25 +88,12 @@ export function Callout({
   );
 }
 
-/** Shown wherever the docs use the CLI, until the package is on npm. */
-function CliNotice() {
-  return (
-    <Callout type="warn" title="The CLI is not on npm yet">
-      <p>
-        It will be published once the first skills are ready. Until then,{" "}
-        <Link href="/docs/installation#install-by-hand">install the skill by hand</Link>. It takes one copy command.
-      </p>
-    </Callout>
-  );
-}
-
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
     Accordion,
     Accordions,
     Callout,
-    CliNotice,
     pre: CodePre,
     Card,
     Cards,

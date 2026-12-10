@@ -52,7 +52,7 @@ Your project keeps control: a `DESIGN.md` (and later `slopless.config.json`) set
 | Works today | Planned |
 | --- | --- |
 | `devtool-noir-agent-skill` and `pretty-ui-agent-skill`, two complete skills | Eight more, listed under [Skills](#skills) |
-| `sloplessui` CLI: `init`, `add`, `list` (built, not on npm yet) | CLI: `update`, design profile setup, more agents |
+| [`sloplessui`](https://www.npmjs.com/package/sloplessui) CLI on npm: `init`, `add`, `list` | CLI: `update`, design profile setup, more agents |
 | Guides for seven agents and nine web frameworks | |
 | Website and docs | Schema validation, compiler, `slopless audit`, MCP server |
 | Skill format (`skill.yaml`, `SKILL.md`) | iOS and Android skills |
@@ -62,8 +62,6 @@ SloplessUI is in preview, and everything is free and MIT-licensed. The [status p
 ---
 
 ## Quickstart
-
-> The `sloplessui` CLI is built but not on npm yet. It will be published once the first skills are ready. Until then, use the steps under **Install by hand**.
 
 **1. Set up your project** (run from your project folder; needs Node.js 22.12+)
 

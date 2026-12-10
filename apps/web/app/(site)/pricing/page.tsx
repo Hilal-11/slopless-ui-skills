@@ -51,7 +51,7 @@ const plans: Plan[] = [
       },
       { text: "Design profile for your accent, fonts and radius" },
       { text: "Guides for React, Next.js, Vue, SvelteKit, Astro and more" },
-      { text: "The sloplessui CLI: init, add and list", soon: true },
+      { text: "The sloplessui CLI: init, add and list" },
       { text: "Basic audit of existing UI", soon: true },
     ],
   },
