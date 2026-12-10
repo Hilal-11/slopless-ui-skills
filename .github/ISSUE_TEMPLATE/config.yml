@@ -7,5 +7,5 @@ contact_links:
     url: https://github.com/Hilal-11/slopless-ui-skills/discussions
     about: Ask questions and discuss ideas in GitHub Discussions.
   - name: Read the docs
-    url: https://sloplessui.com/docs
-    about: Quickstart, concepts, agent guides and reference.
+    url: https://slopless-ui-skills.vercel.app/docs
+    about: Installation, the CLI, every skill and the agent guides.

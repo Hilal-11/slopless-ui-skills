@@ -15,10 +15,10 @@ Every skill must produce accessible UI by default. Foundation rules cover:
 - Respecting `prefers-reduced-motion`
 - Labels for form fields and icon-only buttons
 
-See the [accessibility guide](https://sloplessui.com/docs/guides/quality/accessibility).
+See the [skill checklist](https://github.com/Hilal-11/slopless-ui-skills/blob/main/docs/contributing/skill-checklist.md).
 A skill that makes agents produce inaccessible UI is a bug.
 
-## On sloplessui.com
+## On the website
 
 We aim for **WCAG 2.2 AA** in both light and dark themes, at phone and
 desktop widths, and test with keyboard navigation and screen readers

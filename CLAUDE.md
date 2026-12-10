@@ -20,7 +20,7 @@ skills/** (canonical content)
 
 ```
 apps/
-  web/          Next.js (App Router) — sloplessui.com: landing, registry, docs, gallery, benchmarks
+  web/          Next.js (App Router) — slopless-ui-skills.vercel.app: landing, registry, docs, gallery, benchmarks
 packages/
   schema/       Zod schemas: skill.yaml, slopless.config.json
   compiler/     canonical → agent adapters

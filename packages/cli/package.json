@@ -5,8 +5,8 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "sloplessui": "./dist/index.js",
-    "slopless": "./dist/index.js"
+    "sloplessui": "dist/index.js",
+    "slopless": "dist/index.js"
   },
   "files": [
     "dist",
