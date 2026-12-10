@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 /**
  * The real SloplessUI skills. Every skill id follows one convention:
  * `<subject>-agent-skill`, lowercase kebab-case. The id is the folder name in
@@ -50,7 +52,7 @@ export const skills: Skill[] = [
       version: "0.1.0",
       stack: "Any web stack; tokens for Tailwind CSS and plain CSS",
       useFor: "Landing pages, docs, pricing, dashboards and apps for technical products",
-      source: { label: "SloplessUI", href: "https://slopless-ui-skills.vercel.app" },
+      source: { label: "SloplessUI", href: site.url },
       highlights: [
         "About 95% of the screen is neutral; one accent carries meaning",
         "Depth from surface steps and hairline borders, not shadows",
@@ -182,7 +184,7 @@ const noir = (file: string, width: number, height: number, title: string, alt: s
   alt,
   project: "SloplessUI",
   icon: "/icon-dark.png",
-  href: `https://slopless-ui-skills.vercel.app${path}`,
+  href: `${site.url}${path}`,
   ecosystem: "web",
 });
 
