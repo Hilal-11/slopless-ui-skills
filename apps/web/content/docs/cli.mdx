@@ -1,11 +1,12 @@
 ---
 title: "CLI"
 icon: SquareTerminal
-description: "The sloplessui command line tool: what each command will do."
-status: planned
+description: "Install SloplessUI skills with one command."
 ---
 
-The npm package will be `sloplessui`. Its command will be `slopless`.
+The `sloplessui` package installs skills into your project. It needs Node.js 22.12 or newer.
+
+<CliNotice />
 
 ```package-install
 npx sloplessui init
@@ -15,21 +16,67 @@ npx sloplessui init
 
 | Command | What it does |
 | --- | --- |
-| `init` | Find your framework and agents, write your design profile and install the skills that fit. |
-| `add <skill>` | Install one or more skills, such as `slopless add minimal-ui`. |
-| `list` | Show the skills in this project and their versions. |
-| `update` | Update installed skills. Shows a diff before replacing a file you edited. |
-| `audit` | Check your UI against the installed skills. Comes later. |
+| `init` | Creates `.claude/skills` in your project and tells you which agents it found. Safe to run again. |
+| `add <skill...>` | Downloads one or more skills into `.claude/skills/<skill>/`. Creates the folder if it is missing. |
+| `list` | Shows every skill you can install, with its version, and marks the ones you already have. |
+| `--help` | Shows the commands, options and examples. |
+| `--version` | Shows the CLI version. |
 
-## Options for every command
+## Install skills
 
-| Option | Meaning |
+```package-install
+npx sloplessui add devtool-noir-agent-skill
+```
+
+Install several at once by listing them:
+
+```package-install
+npx sloplessui add devtool-noir-agent-skill shadcn-ui-agent-skill
+```
+
+Each skill lands in its own folder with every file it needs, `SKILL.md` and its `references/` and `examples/` included. Claude Code picks it up in its next session.
+
+If a skill needs another skill, `add` installs that one first.
+
+## When a skill is already installed
+
+`add` never replaces your copy without asking.
+
+- In a terminal, it asks before replacing it. The answer defaults to **No**.
+- In CI or any run without a terminal, it keeps your copy and tells you.
+- `--overwrite` replaces it without asking.
+
+A replacement is all or nothing: the new files are written to a temporary folder first, and your old copy comes back if anything fails.
+
+## Options
+
+| Option | Commands | Meaning |
+| --- | --- | --- |
+| `-o, --overwrite` | `add` | Replace skills that are already installed, without asking. |
+| `--cwd <dir>` | all | Run in another project folder. |
+| `--registry <url>` | all | Install from another registry. You can also set `SLOPLESSUI_REGISTRY_URL`. |
+
+## Where skills come from
+
+The CLI reads a registry of plain JSON files served by this website:
+
+| File | Contains |
 | --- | --- |
-| `--yes` | Accept the suggested answers. Safe for CI. |
+| `/registry/index.json` | The name, version, description and dependencies of every skill |
+| `/registry/skills/<name>.json` | The same, plus every file of that skill |
 
-## Rules for every command
+The registry is built from the skill folders in the [repository](https://github.com/Hilal-11/slopless-ui-skills), so a new skill can be installed as soon as the site is deployed. You never need a new CLI version for it.
 
-1. **Works without questions.** `--yes` and options make it safe for CI.
-2. **Safe to repeat.** Running it twice gives the same result.
-3. **Never hides changes.** If you edited a file, it shows the difference before replacing it.
-4. **Same result for everyone.** Versions are saved in `slopless.lock`.
+## Safety
+
+- Skill names may only use lowercase letters, digits and dashes.
+- Every file path from the registry is checked before anything is written. A path that points outside the skill's folder stops the install, and nothing is written.
+- Files and skills have size limits, and requests time out after 15 seconds.
+- `init` and `add` only create folders and skill files. They never touch your source code or your other files.
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Done, including when nothing needed to change |
+| `1` | Something went wrong: an unknown skill, no network, an invalid registry response or a file error. The message says what to do next. |

@@ -10,24 +10,24 @@ Every agent follows the same idea:
 2. Put a short rule file where your agent looks.
 3. In that file, point to the full skill.
 
-Claude Code reads the skill folder as it is. For the others, keep the skill in `design/devtool-noir/`. Any folder works.
+Claude Code reads the skill folder as it is. For the others, keep the skill in `design/devtool-noir-agent-skill/`. Any folder works.
 
 ```bash title="Terminal"
 mkdir -p design
-cp -r ../slopless-ui-skills/.claude/skills/devtool-noir design/
+cp -r ../slopless-ui-skills/.claude/skills/devtool-noir-agent-skill design/
 ```
 
 ## Where each agent looks
 
 | Agent | File |
 | --- | --- |
-| Claude Code | `.claude/skills/devtool-noir/` |
-| Cursor | `.cursor/rules/devtool-noir.mdc` |
-| GitHub Copilot | `.github/instructions/devtool-noir.instructions.md` |
-| Windsurf | `.windsurf/rules/devtool-noir.md` |
+| Claude Code | `.claude/skills/devtool-noir-agent-skill/` |
+| Cursor | `.cursor/rules/devtool-noir-agent-skill.mdc` |
+| GitHub Copilot | `.github/instructions/devtool-noir-agent-skill.instructions.md` |
+| Windsurf | `.windsurf/rules/devtool-noir-agent-skill.md` |
 | Codex | `AGENTS.md` |
 | Gemini CLI | `GEMINI.md` |
-| Cline | `.clinerules/devtool-noir.md` |
+| Cline | `.clinerules/devtool-noir-agent-skill.md` |
 
 ## Set up your agent
 
@@ -38,26 +38,26 @@ Copy the folder to `.claude/skills/` in your project. To use it in every project
 
 ```bash title="Terminal"
 mkdir -p .claude/skills
-cp -r ../slopless-ui-skills/.claude/skills/devtool-noir .claude/skills/
+cp -r ../slopless-ui-skills/.claude/skills/devtool-noir-agent-skill .claude/skills/
 ```
 
 Claude Code picks the skill when your request matches its description. You can also name it.
 
 ```text title="Prompt"
-/devtool-noir build the pricing page
+/devtool-noir-agent-skill build the pricing page
 ```
 
 </Tab>
 <Tab value="Cursor">
 
-```md title=".cursor/rules/devtool-noir.mdc"
+```md title=".cursor/rules/devtool-noir-agent-skill.mdc"
 ---
 description: Devtool Noir design rules for UI work
 globs: **/*.tsx,**/*.css
 alwaysApply: false
 ---
 
-Before writing UI, read design/devtool-noir/SKILL.md and DESIGN.md.
+Before writing UI, read design/devtool-noir-agent-skill/SKILL.md and DESIGN.md.
 Follow every MUST and NEVER rule.
 Values in DESIGN.md replace the skill's defaults.
 Run the self-check list before you finish.
@@ -68,12 +68,12 @@ Change `globs` to match your UI files.
 </Tab>
 <Tab value="Copilot">
 
-```md title=".github/instructions/devtool-noir.instructions.md"
+```md title=".github/instructions/devtool-noir-agent-skill.instructions.md"
 ---
 applyTo: "**/*.tsx,**/*.css"
 ---
 
-Before writing UI, read design/devtool-noir/SKILL.md and DESIGN.md.
+Before writing UI, read design/devtool-noir-agent-skill/SKILL.md and DESIGN.md.
 Follow every MUST and NEVER rule.
 Values in DESIGN.md replace the skill's defaults.
 ```
@@ -83,8 +83,8 @@ Some Copilot features only see the instructions file. If the rules are ignored, 
 </Tab>
 <Tab value="Windsurf">
 
-```md title=".windsurf/rules/devtool-noir.md"
-Before writing UI, read design/devtool-noir/SKILL.md and DESIGN.md.
+```md title=".windsurf/rules/devtool-noir-agent-skill.md"
+Before writing UI, read design/devtool-noir-agent-skill/SKILL.md and DESIGN.md.
 Follow every MUST and NEVER rule.
 Values in DESIGN.md replace the skill's defaults.
 Run the self-check list before you finish.
@@ -98,7 +98,7 @@ In Windsurf's rule settings, turn it on for a file pattern that matches your UI 
 ```md title="AGENTS.md"
 ## UI design
 
-For any UI work, read design/devtool-noir/SKILL.md and DESIGN.md first.
+For any UI work, read design/devtool-noir-agent-skill/SKILL.md and DESIGN.md first.
 - Follow every MUST and NEVER rule.
 - Values in DESIGN.md replace the skill's defaults.
 - Open files in references/ only when the task needs them.
@@ -113,7 +113,7 @@ For any UI work, read design/devtool-noir/SKILL.md and DESIGN.md first.
 ```md title="GEMINI.md"
 ## UI design
 
-Before writing UI, read design/devtool-noir/SKILL.md and DESIGN.md.
+Before writing UI, read design/devtool-noir-agent-skill/SKILL.md and DESIGN.md.
 Follow every MUST and NEVER rule.
 Values in DESIGN.md replace the skill's defaults.
 ```
@@ -123,10 +123,10 @@ Values in DESIGN.md replace the skill's defaults.
 </Tab>
 <Tab value="Cline">
 
-```md title=".clinerules/devtool-noir.md"
+```md title=".clinerules/devtool-noir-agent-skill.md"
 # UI design
 
-Before writing UI, read design/devtool-noir/SKILL.md and DESIGN.md.
+Before writing UI, read design/devtool-noir-agent-skill/SKILL.md and DESIGN.md.
 Follow every MUST and NEVER rule.
 Values in DESIGN.md replace the skill's defaults.
 Run the self-check list before you finish.

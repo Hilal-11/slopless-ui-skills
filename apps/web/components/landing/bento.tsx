@@ -2,10 +2,10 @@
 
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, Search } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { BrandMark } from "@/components/landing/brand-mark";
 import { logos } from "@/components/landing/logos";
-import { getStyle, styles } from "@/lib/styles/catalog";
+import { skills } from "@/lib/skills";
 import { cn } from "@/lib/utils";
 
 /* ----------------------------- Shared timing ----------------------------- */
@@ -81,10 +81,10 @@ function Panel({ className, children }: { className?: string; children: ReactNod
 /* -------------------------------- Mockups -------------------------------- */
 
 const installLines = [
-  "Found Next.js and Tailwind CSS",
-  "Found Claude Code and Cursor",
-  "Wrote .claude/skills/swiss-ui",
-  "Wrote .cursor/rules/swiss-ui.mdc",
+  "Fetched devtool-noir-agent-skill 0.1.0",
+  "Wrote SKILL.md and references/",
+  "Wrote examples/tokens.css",
+  "Installed in .claude/skills/devtool-noir-agent-skill",
 ];
 
 function InstallMock() {
@@ -96,13 +96,12 @@ function InstallMock() {
         {[0, 1, 2].map((dot) => (
           <span key={dot} className="size-2 rounded-full bg-line-strong" />
         ))}
-        <span className="ml-auto rounded-[5px] bg-surface-3 px-1.5 py-px text-[10px] font-medium text-fg-muted">CLI preview</span>
       </div>
       <div className="grid gap-1.5 p-3.5 font-mono text-[11.5px] leading-4">
         <p className="text-fg">
           <span className="text-fg-subtle">$ </span>
           <span style={{ color: "var(--syntax-command)" }}>npx</span>{" "}
-          <span style={{ color: "var(--syntax-argument)" }}>sloplessui add swiss-ui</span>
+          <span style={{ color: "var(--syntax-argument)" }}>sloplessui add devtool-noir-agent-skill</span>
           <span className={cn("ml-0.5 inline-block h-3 w-1.5 translate-y-0.5 bg-fg", step === 0 ? "animate-pulse" : "opacity-0")} />
         </p>
         {installLines.map((line, i) => (
@@ -123,13 +122,13 @@ function InstallMock() {
 }
 
 const agentFiles: Record<string, string> = {
-  "Claude Code": ".claude/skills/swiss-ui/SKILL.md",
-  Cursor: ".cursor/rules/swiss-ui.mdc",
-  "GitHub Copilot": ".github/instructions/swiss-ui.instructions.md",
+  "Claude Code": ".claude/skills/devtool-noir-agent-skill/SKILL.md",
+  Cursor: ".cursor/rules/devtool-noir-agent-skill.mdc",
+  "GitHub Copilot": ".github/instructions/devtool-noir-agent-skill.instructions.md",
   Codex: "AGENTS.md",
-  Windsurf: ".windsurf/rules/swiss-ui.md",
+  Windsurf: ".windsurf/rules/devtool-noir-agent-skill.md",
   "Gemini CLI": "GEMINI.md",
-  Cline: ".clinerules/swiss-ui.md",
+  Cline: ".clinerules/devtool-noir-agent-skill.md",
 };
 const agents = logos.filter((logo) => logo.name in agentFiles);
 
@@ -308,41 +307,28 @@ function FrameworksMock() {
   );
 }
 
-const searches = [
-  { query: "dark", slugs: ["devtool-noir-ui", "dark-premium-ui", "midnight-gradient-ui"] },
-  { query: "serif", slugs: ["editorial-ui", "luxury-ui", "newspaper-ui"] },
-  { query: "glass", slugs: ["glassmorphism-ui", "liquid-glass-ui", "spatial-3d-ui"] },
-];
-
-function SearchMock() {
-  const search = searches[useCycle(searches.length, 2800)];
+function SkillsMock() {
   return (
     <Panel className="p-2">
-      <div className="flex items-center gap-2 rounded-md border border-line bg-surface-1 px-2.5 py-1.5">
-        <Search strokeWidth={1.5} className="size-3.5 text-fg-muted" />
-        <span className="flex-1 text-[12px] text-fg">{search.query}</span>
-        <kbd className="rounded-[4px] border border-line px-1 font-mono text-[10px] text-fg-subtle">/</kbd>
+      <div className="flex items-center justify-between px-2 pt-1.5 pb-2">
+        <p className="text-[12px] font-semibold text-fg-strong">Skills</p>
+        <p className="text-[11px] text-fg-muted">Web</p>
       </div>
-      <ul key={search.query} className="mt-1.5 grid gap-0.5">
-        {search.slugs.map((slug, i) => {
-          const style = getStyle(slug);
-          if (!style) return null;
-          return (
-            <li
-              key={slug}
-              className="flex animate-[bento-in_400ms_both] items-center gap-2.5 rounded-md px-2 py-1.5 even:bg-surface-1"
-              style={{ animationDelay: `${i * 70}ms` }}
+      <ul className="grid gap-0.5">
+        {skills.map((skill) => (
+          <li key={skill.id} className="flex items-center gap-2.5 rounded-md px-2 py-1.5 even:bg-surface-1">
+            <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-fg">{skill.id}</span>
+            <span
+              className={cn(
+                "shrink-0 rounded-[4px] px-1.5 py-px text-[10px] font-medium",
+                skill.status === "available" ? "bg-success-soft text-success" : "bg-surface-3 text-fg-muted",
+              )}
             >
-              <span className="size-2.5 shrink-0 rounded-[3px] inset-ring inset-ring-line" style={{ background: style.tokens.accent }} />
-              <span className="text-[12px] font-medium text-fg">{style.name}</span>
-              <span className="ml-auto truncate text-[11px] text-fg-subtle">{style.style}</span>
-            </li>
-          );
-        })}
+              {skill.status === "available" ? "Available" : "Soon"}
+            </span>
+          </li>
+        ))}
       </ul>
-      <p className="px-2 pt-1.5 pb-1 text-[10.5px] text-fg-subtle">
-        3 of {styles.length} styles
-      </p>
     </Panel>
   );
 }
@@ -369,7 +355,7 @@ export function Bento() {
 
       <LiveContext.Provider value={inView && !reduced}>
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-          <Card href="/docs/installation" title="One command" description="Finds your framework and agents, then writes the skill where each one reads it. Until the CLI ships, you copy one folder.">
+          <Card href="/docs/installation" title="One command" description="Run init once, then add any skill. It lands in .claude/skills and never replaces your copy without asking. On npm soon; until then you copy one folder.">
             <InstallMock />
           </Card>
           <Card href="/docs/agents" title="Works with your agent" description="Claude Code, Cursor, Copilot, Codex, Windsurf, Gemini CLI and Cline. One skill, in each agent's own format.">
@@ -384,8 +370,8 @@ export function Bento() {
           <Card href="/docs/frameworks/react" title="Fits your framework" description="React, Next.js, Vue, SvelteKit, Astro, Angular and plain HTML. Tokens go where your framework expects them.">
             <FrameworksMock />
           </Card>
-          <Card href="/skills" title={`${styles.length} styles to start from`} description="Search by mood, type or layout. Pick a look, install it, and your agent builds every screen in it.">
-            <SearchMock />
+          <Card href="/skills" title="Skills that keep growing" description="Devtool Noir and Pretty UI are ready today. shadcn/ui and LocalhostUI skills are coming next.">
+            <SkillsMock />
           </Card>
         </div>
       </LiveContext.Provider>

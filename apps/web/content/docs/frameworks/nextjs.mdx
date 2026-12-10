@@ -7,9 +7,24 @@ description: "Use the Devtool Noir tokens in a Next.js app with Tailwind CSS v4.
 <Steps>
 <Step>
 
+### Install the skill
+
+```package-install
+npx sloplessui init
+```
+
+```package-install
+npx sloplessui add devtool-noir-agent-skill
+```
+
+The CLI is not on npm yet. Until it is, [install the skill by hand](/docs/installation#install-by-hand).
+
+</Step>
+<Step>
+
 ### Add the tokens
 
-Copy `examples/tokens.css` from the skill to `app/tokens.css`, then import it.
+Copy `.claude/skills/devtool-noir-agent-skill/examples/tokens.css` to `app/tokens.css`, then import it.
 
 ```css title="app/globals.css"
 @import "tailwindcss";

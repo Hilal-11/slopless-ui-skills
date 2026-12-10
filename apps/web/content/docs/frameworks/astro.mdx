@@ -4,16 +4,22 @@ icon: Rocket
 description: "Use SloplessUI skills in an Astro site."
 ---
 
-`init` finds Astro from `astro` in `package.json`, then writes the skill where your agent reads it. Until the CLI ships, copy the skill by hand as shown on [Agents](/docs/agents).
-
 <Steps>
 <Step>
 
-### Install
+### Install the skill
 
 ```package-install
 npx sloplessui init
 ```
+
+Then add a skill:
+
+```package-install
+npx sloplessui add devtool-noir-agent-skill
+```
+
+The CLI is not on npm yet. Until it is, [install the skill by hand](/docs/installation#install-by-hand).
 
 </Step>
 <Step>
@@ -65,7 +71,7 @@ body {
 Name the skill once; your agent applies it to the code it writes.
 
 ```text title="Prompt"
-Build the settings page with the devtool-noir skill and DESIGN.md.
+Build the settings page with the devtool-noir-agent-skill skill and DESIGN.md.
 ```
 
 </Step>

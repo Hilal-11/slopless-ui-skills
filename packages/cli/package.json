@@ -1,16 +1,50 @@
 {
   "name": "sloplessui",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "Install SloplessUI design skills for AI coding agents.",
+  "license": "MIT",
   "type": "module",
+  "bin": {
+    "sloplessui": "./dist/index.js",
+    "slopless": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hilal-11/slopless-ui-skills.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://slopless-ui-skills.vercel.app/docs/cli",
+  "keywords": [
+    "ai",
+    "agent",
+    "claude-code",
+    "skills",
+    "design",
+    "ui",
+    "cli"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "watch": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
   "dependencies": {
     "@clack/prompts": "^1.9.0",
-    "commander": "^15.1.0",
-    "diff": "^9.0.0"
+    "commander": "^15.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
     "tsup": "^8.5.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.4"
   }
 }

@@ -5,7 +5,7 @@ import { logos } from "@/components/landing/logos";
 import { GitHubMark } from "@/components/site/github-mark";
 import { Logo } from "@/components/site/logo";
 import { ThemeSelect } from "@/components/site/theme-toggle";
-import { CoffeeButton } from "@/components/site/coffee-button";
+import { SupportButtons } from "@/components/site/coffee-button";
 import { ButtonLink } from "@/components/ui/button";
 import { footerAgents, footerNav, site } from "@/lib/site";
 
@@ -158,14 +158,7 @@ export function Footer() {
             </Link>
           </div>
           <div className="flex items-center gap-2">
-            <CoffeeButton size="sm" className="mr-1" />
-            <a
-              href={site.github}
-              aria-label="SloplessUI on GitHub"
-              className="inline-flex size-9 items-center justify-center rounded-md text-fg-subtle transition-colors duration-[120ms] hover:bg-surface-3 hover:text-fg active:scale-[0.98]"
-            >
-              <GitHubMark className="size-4" />
-            </a>
+            <SupportButtons size="sm" className="mr-1" />
             <ThemeSelect />
           </div>
         </div>

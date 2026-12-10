@@ -210,8 +210,8 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <p>
               <span className="font-medium text-fg">Accounts are not open yet.</span> Everything in SloplessUI works
               without one today.{" "}
-              <Link href="/docs/quickstart" className="inline-flex items-center gap-0.5 font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
-                Open the quickstart
+              <Link href="/docs/installation" className="inline-flex items-center gap-0.5 font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
+                Read the installation guide
                 <ArrowRight aria-hidden strokeWidth={1.5} className="size-3.5" />
               </Link>
             </p>

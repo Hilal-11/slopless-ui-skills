@@ -17,22 +17,18 @@
 | `.claude/skills/` | Skill sources. Devtool Noir lives here today. | Works |
 | `apps/web` | Website and docs (Next.js 16, Fumadocs, MDX) | Works |
 | `apps/web/content/docs` | Every docs page, as MDX | Works |
-| `apps/web/lib/styles` | The style catalog: 76 styles, their tokens, rules and status | Works |
-| `apps/web/components/styles` | Live previews, `/skills` and `/showcase` browsers | Works |
+| `apps/web/lib/skills.ts` | The list of skills, their status and ecosystems | Works |
 | `packages/schema` | Zod schemas for `skill.yaml` and `slopless.config.json` | Empty, ready to start |
 | `packages/cli` | The `sloplessui` npm package (`slopless` command) | Empty, ready to start |
 | `packages/compiler` | Agent formats | Planned |
 | `packages/audit` | Static checks for slop in existing code | Planned |
 
-## How the catalog fits together
+## How a skill appears on the site
 
-The website and the docs read the same data, so they never disagree:
+- `apps/web/lib/skills.ts`: one entry per skill (id, name, description, status, ecosystems). The `/skills` page and the docs list read it.
+- `apps/web/content/docs/skills/<id>.mdx`: the skill's docs page (Devtool Noir has a folder with sub-pages).
 
-- `apps/web/lib/styles/data/set-*.ts`: one entry per style (name, category, tokens, rules, `status`).
-- `apps/web/app/(site)/skills/`: the catalog and one page per style.
-- `apps/web/content/docs/skills/(category)/<slug>.mdx`: one docs page per style, built from components that read the same entry.
-
-When a skill is written, its source goes in `.claude/skills/<id>/` and its entry switches to `status: "available"`.
+When a skill is written, its source goes in `.claude/skills/<id>/`, its entry switches to `status: "available"`, and `status: planned` is removed from its docs page.
 
 ## Rules
 

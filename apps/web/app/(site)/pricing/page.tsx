@@ -9,11 +9,10 @@ import {
   Sparkles,
   Unlock,
 } from "lucide-react";
-import { PageBackdrop } from "@/components/styles/page-hero";
+import { PageBackdrop } from "@/components/site/page-hero";
 import { Badge } from "@/components/ui/badge";
-import { CoffeeButton } from "@/components/site/coffee-button";
+import { SupportButtons } from "@/components/site/coffee-button";
 import { ButtonLink } from "@/components/ui/button";
-import { styles } from "@/lib/styles/catalog";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -42,17 +41,17 @@ const plans: Plan[] = [
     description: "For anyone building UI with an AI agent.",
     note: "Free forever",
     status: { label: "Available now", tone: "success" },
-    cta: { label: "Get started", href: "/docs/quickstart", variant: "primary" },
+    cta: { label: "Get started", href: "/docs/installation", variant: "primary" },
     includes: "Everything you need to start:",
     featured: true,
     features: [
-      { text: `Every style skill in the catalog (${styles.length} planned)` },
+      { text: "Every SloplessUI skill, starting with Devtool Noir" },
       {
         text: "Claude Code, Cursor, Copilot, Codex, Windsurf, Gemini CLI and Cline",
       },
       { text: "Design profile for your accent, fonts and radius" },
       { text: "Guides for React, Next.js, Vue, SvelteKit, Astro and more" },
-      { text: "The sloplessui CLI", soon: true },
+      { text: "The sloplessui CLI: init, add and list", soon: true },
       { text: "Basic audit of existing UI", soon: true },
     ],
   },
@@ -165,7 +164,7 @@ function PlanCard({ plan }: { plan: Plan }) {
             {plan.cta.label}
           </ButtonLink>
         ) : (
-          <CoffeeButton className="mt-6 w-full" />
+          <SupportButtons fill attract className="mt-6" />
         )}
       </div>
 

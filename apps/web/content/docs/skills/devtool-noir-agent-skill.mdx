@@ -1,0 +1,79 @@
+---
+title: "devtool-noir-agent-skill"
+description: "Devtool Noir is a dark, quiet look for technical products. This site uses it."
+---
+
+## Installation
+
+<Tabs items={["CLI", "By hand"]}>
+<Tab value="CLI">
+
+```package-install
+npx sloplessui add devtool-noir-agent-skill
+```
+
+Run `npx sloplessui init` first if your project has no `.claude/skills` folder yet. The CLI is not on npm yet; until it is, use **By hand**.
+
+</Tab>
+<Tab value="By hand">
+
+Clone the repository next to your project, then copy the skill folder from your project folder.
+
+```bash title="Terminal"
+git clone https://github.com/Hilal-11/slopless-ui-skills.git
+mkdir -p .claude/skills
+cp -r ../slopless-ui-skills/.claude/skills/devtool-noir-agent-skill .claude/skills/
+```
+
+On Windows, use `New-Item -ItemType Directory -Force .claude/skills` and `Copy-Item -Recurse` instead. You can leave out the `evals/` folder.
+
+</Tab>
+</Tabs>
+
+For agents other than Claude Code, see [Agents](/docs/agents). It works on the web, iOS, Android and desktop, for landing pages, docs, pricing, dashboards and apps.
+
+## Screens
+
+This website is built with Devtool Noir. Click a screen to see it full size.
+
+<SkillGallery skill="devtool-noir-agent-skill" />
+
+## Principles
+
+1. **Mostly one color.** About 95% of the screen is neutral. Color carries meaning.
+2. **Show the product.** Use code, terminals and real screens instead of decoration.
+3. **Depth from layers.** Use surface steps and thin borders, not shadows.
+4. **Contrast in type.** Large tight headings, calm body text, mono for technical text.
+5. **Steady space.** Everything sits on a 4px grid.
+6. **Honest copy.** Short, concrete and true.
+
+## Rules to know first
+
+| Rule | Detail |
+| --- | --- |
+| MUST | Use exactly one brand accent, on at most about 5% of the view. |
+| MUST | Keep body text at 4.5:1 contrast or more. |
+| MUST | Give every control hover, pressed, focus, disabled and loading states. |
+| MUST | Respect reduced motion. |
+| NEVER | Use purple to pink gradients or neon glows. |
+| NEVER | Put a bordered card inside a bordered card. |
+| NEVER | Use emoji as icons. |
+| NEVER | Invent numbers. |
+
+## Make it yours
+
+Change the accent, the display font and the signature element. Without that, your site will look like every other dark site.
+
+## Files
+
+Version 0.1.0. Every file is plain Markdown or code you can read.
+
+| File | Open it for |
+| --- | --- |
+| [`SKILL.md`](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/devtool-noir-agent-skill/SKILL.md) | Principles, hard rules and the self-check |
+| `references/tokens.md` | [Tokens](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/devtool-noir-agent-skill/references/tokens.md) |
+| `references/components.md` | [Components](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/devtool-noir-agent-skill/references/components.md) |
+| `references/sections.md` | [Layouts](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/devtool-noir-agent-skill/references/sections.md) |
+| `references/motion.md` | [Motion](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/devtool-noir-agent-skill/references/motion.md) |
+| `references/mobile.md` | [Mobile](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/devtool-noir-agent-skill/references/mobile.md) |
+| [`examples/`](https://github.com/Hilal-11/slopless-ui-skills/blob/main/.claude/skills/devtool-noir-agent-skill/examples) | Tailwind CSS tokens and React components |

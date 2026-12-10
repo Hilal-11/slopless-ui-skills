@@ -1,11 +1,11 @@
 ---
 title: "All skills"
 icon: LayoutGrid
-description: "Every style skill, grouped by category. Each one teaches your agent one visual direction."
+description: "Every SloplessUI skill. Two are available today; the others are coming soon."
 ---
 
-A style skill holds the tokens, type, layout and rules for one look. Install the one that fits your product, then set your own accent and fonts in your [design profile](/docs/design-profile).
+A skill is a small folder of design rules, tokens and a self-check that your agent reads while it writes UI. Install the one that fits your project, then set your own accent and fonts in your [design profile](/docs/design-profile).
 
-One skill is available now. The rest are planned and listed so you can see where the catalog is going. To compare them side by side with live previews, open the [skills catalog](/skills).
+<SkillList />
 
-<SkillCatalog />
+Every skill is named `<subject>-agent-skill`, in lowercase kebab-case. The name is the folder in `.claude/skills` and the name you pass to `npx sloplessui add`.

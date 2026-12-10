@@ -83,7 +83,7 @@ export const layers: SkillLayer[] = [
     summary: "A visual direction as tokens and rules",
     skills: [
       {
-        id: "devtool-noir",
+        id: "devtool-noir-agent-skill",
         name: "Devtool Noir",
         description: "Monochrome, hairline borders, one accent. This site uses it.",
         status: "available",

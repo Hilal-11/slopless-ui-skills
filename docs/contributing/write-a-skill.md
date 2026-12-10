@@ -1,14 +1,13 @@
 # Write a skill
 
-The catalog lists 76 styles. One, Devtool Noir, is written. Every other style is
-waiting for someone to write it; that is the most useful contribution you can make.
+Devtool Noir is written. The next skills are listed in `apps/web/lib/skills.ts` with
+`status: "coming-soon"`.
 
-## 1. Pick a style
+## 1. Pick a skill
 
-Choose a style with an open [`new-skill`](https://github.com/Hilal-11/slopless-ui-skills/labels/new-skill)
-issue, or open one with the **Skill or preset proposal** template. Its catalog entry in
-`apps/web/lib/styles/data/` already has a description, tokens and starter rules; treat
-them as a draft, not as the finished skill.
+Choose a skill with an open [`new-skill`](https://github.com/Hilal-11/slopless-ui-skills/labels/new-skill)
+issue, or propose one with the **Skill or preset proposal** template. New skill ids follow
+one convention: `<subject>-agent-skill`, in lowercase kebab-case.
 
 ## 2. See what goes wrong
 
@@ -48,6 +47,21 @@ Remove any rule that changed nothing. Shorter skills are followed better.
 
 ## 7. Mark it available
 
-In the style's entry in `apps/web/lib/styles/data/set-*.ts`, set `status: "available"`
-and `source: ".claude/skills/<id>"`. In its docs page, remove `status: planned` from the
-front matter. Then go through the [skill checklist](skill-checklist.md).
+In its entry in `apps/web/lib/skills.ts`, set `status: "available"`. In its docs page,
+`apps/web/content/docs/skills/<id>.mdx`, remove `status: planned` from the front matter. Then go through the [skill checklist](skill-checklist.md).
+
+## 8. Make it installable
+
+The CLI installs skills from the registry in `apps/web/public/registry`, which is built from `.claude/skills`. Rebuild it and commit the result:
+
+```bash
+pnpm registry:build
+```
+
+The folder name, the `name` in `SKILL.md` and the `id` in `skill.yaml` must match. The `version` in `skill.yaml` is the version users see, so raise it when you change the skill. The `evals/` folder stays in the repository and is not installed.
+
+Try the install against your local site (`pnpm dev`, then in an empty folder):
+
+```bash
+node <repo>/packages/cli/dist/index.js add <id> --registry http://localhost:3000/registry
+```

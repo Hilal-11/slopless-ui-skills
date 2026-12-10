@@ -1,49 +1,142 @@
 ---
 title: "Installation"
 icon: Download
-description: "The ways to add SloplessUI to a project, now and after the CLI is released."
+description: "Pick your framework, add a skill, and connect its tokens to your styles."
 ---
 
-## Today: copy the folder
+A skill is a folder of plain files. Installing one is the same in every framework: it goes into `.claude/skills/`, where Claude Code reads it. Your framework only decides where the skill's tokens and fonts go.
 
-A skill is only files. Copy it to the place your agent reads.
+## Pick your framework
 
-| Agent | Where the skill goes |
-| --- | --- |
-| Claude Code | `.claude/skills/devtool-noir/` |
-| Cursor | `.cursor/rules/devtool-noir.mdc` |
-| GitHub Copilot | `.github/instructions/devtool-noir.instructions.md` |
-| Windsurf | `.windsurf/rules/devtool-noir.md` |
-| Codex | `AGENTS.md` |
-| Gemini CLI | `GEMINI.md` |
-| Cline | `.clinerules/devtool-noir.md` |
+<FrameworkGrid />
 
-Claude Code can use the folder as it is. The others need a small change, shown on the [agents](/docs/agents) page.
+Each guide installs the skill, then connects its colors, fonts and radius to your app. Using Tailwind CSS or shadcn/ui as well? Follow your framework's guide first, then [Tailwind CSS](/docs/frameworks/tailwind) or [shadcn/ui](/docs/frameworks/shadcn).
 
-## Planned: the CLI
+iOS and Android guides are coming soon.
 
-<Callout type="warn" title="Not on npm yet">
-These commands show the plan. Running them today will not install SloplessUI.
-</Callout>
+## Install with the CLI
+
+<CliNotice />
+
+Run this once in your project folder. It creates `.claude/skills`.
 
 ```package-install
 npx sloplessui init
 ```
 
-You will also be able to install it once and use the short name `slopless`.
+Then add the skills you want:
 
 ```package-install
-npm i -g sloplessui
+npx sloplessui add devtool-noir-agent-skill
 ```
 
-`init` will look at your project, find your agent, create your [design profile](/docs/design-profile) and install the skills that fit.
+Every command and option is on the [CLI](/docs/cli) page.
+
+## Install by hand
+
+Works today, with no Node.js needed.
+
+<Steps>
+<Step>
+
+### Get the skills
+
+Clone the SloplessUI repository next to your project.
+
+```bash title="Terminal"
+git clone https://github.com/Hilal-11/slopless-ui-skills.git
+```
+
+</Step>
+<Step>
+
+### Copy the skill into your project
+
+Run this from your project folder.
+
+```bash tab="macOS and Linux"
+mkdir -p .claude/skills
+cp -r ../slopless-ui-skills/.claude/skills/devtool-noir-agent-skill .claude/skills/
+```
+
+```powershell tab="Windows"
+New-Item -ItemType Directory -Force .claude/skills
+Copy-Item -Recurse ../slopless-ui-skills/.claude/skills/devtool-noir-agent-skill .claude/skills/
+```
+
+You can leave out the skill's `evals/` folder. It is only used to test the skill.
+
+</Step>
+</Steps>
+
+## Use the skill
+
+<Steps>
+<Step>
+
+### Say what is yours
+
+Create `DESIGN.md` in your project root. These choices win over the skill's defaults. See [Design profile](/docs/design-profile) for everything you can set.
+
+```md title="DESIGN.md"
+# Design brief
+
+Product: a status page for small teams.
+Feel: calm and precise.
+
+- Accent: #22c55e
+- Display font: Geist
+- Body font: Geist
+- Mono font: Geist Mono
+```
+
+</Step>
+<Step>
+
+### Ask for a screen
+
+Start Claude Code and describe what the screen is for. You do not need to describe how it looks.
+
+```text title="Prompt"
+Build the incident history page. Use the devtool-noir-agent-skill skill and DESIGN.md.
+```
+
+</Step>
+<Step>
+
+### Check the result
+
+Ask your agent to run the skill's own checklist.
+
+```text title="Prompt"
+Run the devtool-noir-agent-skill self-check on this page and fix anything that fails.
+```
+
+</Step>
+</Steps>
+
+## Other agents
+
+The CLI writes skills for Claude Code. For other agents, copy the skill to the place each one reads:
+
+| Agent | Where the skill goes |
+| --- | --- |
+| Claude Code | `.claude/skills/devtool-noir-agent-skill/` |
+| Cursor | `.cursor/rules/devtool-noir-agent-skill.mdc` |
+| GitHub Copilot | `.github/instructions/devtool-noir-agent-skill.instructions.md` |
+| Windsurf | `.windsurf/rules/devtool-noir-agent-skill.md` |
+| Codex | `AGENTS.md` |
+| Gemini CLI | `GEMINI.md` |
+| Cline | `.clinerules/devtool-noir-agent-skill.md` |
+
+These agents need a small change to the file, shown on the [Agents](/docs/agents) page.
 
 ## Requirements
 
 | Use | You need |
 | --- | --- |
-| Skills | Any supported agent |
-| The CLI (planned) | Node.js 22 or newer |
+| Skills | Claude Code, or another [supported agent](/docs/agents) |
+| The CLI | Node.js 22.12 or newer |
 | Working on this repository | Node.js 22 or newer, and pnpm |
 
 ## Remove a skill

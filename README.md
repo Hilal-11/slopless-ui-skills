@@ -18,7 +18,7 @@ Open-source design skills for AI coding agents. Your agent reads them while it w
 [![Good first issues](https://img.shields.io/github/issues/Hilal-11/slopless-ui-skills/good%20first%20issue?label=good%20first%20issues&color=black)](https://github.com/Hilal-11/slopless-ui-skills/labels/good%20first%20issue)
 [![GitHub stars](https://img.shields.io/github/stars/Hilal-11/slopless-ui-skills?style=social)](https://github.com/Hilal-11/slopless-ui-skills/stargazers)
 
-[Website](https://slopless-ui-skills.vercel.app) · [Docs](https://slopless-ui-skills.vercel.app/docs) · [Skills](https://slopless-ui-skills.vercel.app/skills) · [Showcase](https://slopless-ui-skills.vercel.app/showcase) · [Contributing](#contributing) · [Issues](https://github.com/Hilal-11/slopless-ui-skills/issues)
+[Website](https://slopless-ui-skills.vercel.app) · [Docs](https://slopless-ui-skills.vercel.app/docs) · [Skills](https://slopless-ui-skills.vercel.app/skills) · [Contributing](#contributing) · [Issues](https://github.com/Hilal-11/slopless-ui-skills/issues)
 
 <br />
 
@@ -37,7 +37,7 @@ Ask an AI agent for a landing page and you can usually guess the result before i
 A **skill** is a small folder of design rules, tokens, examples and a self-check. Your agent loads it while it writes UI, so the rules apply to every screen without you repeating them.
 
 ```text
-.claude/skills/devtool-noir/
+.claude/skills/devtool-noir-agent-skill/
   SKILL.md          rules the agent reads first
   skill.yaml        metadata: name, platforms, tokens
   references/       tokens, components, layouts, motion, mobile
@@ -51,9 +51,10 @@ Your project keeps control: a `DESIGN.md` (and later `slopless.config.json`) set
 
 | Works today | Planned |
 | --- | --- |
-| **Devtool Noir**, the first complete skill | The other 75 styles in the [catalog](https://slopless-ui-skills.vercel.app/skills) |
-| Guides for seven agents and nine web frameworks | `slopless` CLI: `init`, `add`, `list`, `update` |
-| Website, docs, skill catalog and showcase | Schema validation, compiler, `slopless audit`, MCP server |
+| `devtool-noir-agent-skill` and `pretty-ui-agent-skill`, two complete skills | Eight more, listed under [Skills](#skills) |
+| `sloplessui` CLI: `init`, `add`, `list` (built, not on npm yet) | CLI: `update`, design profile setup, more agents |
+| Guides for seven agents and nine web frameworks | |
+| Website and docs | Schema validation, compiler, `slopless audit`, MCP server |
 | Skill format (`skill.yaml`, `SKILL.md`) | iOS and Android skills |
 
 SloplessUI is in preview, and everything is free and MIT-licensed. The [status page](https://slopless-ui-skills.vercel.app/docs/status) has the full plan.
@@ -62,25 +63,34 @@ SloplessUI is in preview, and everything is free and MIT-licensed. The [status p
 
 ## Quickstart
 
-The CLI is not on npm yet, so today you copy the skill by hand.
+> The `sloplessui` CLI is built but not on npm yet. It will be published once the first skills are ready. Until then, use the steps under **Install by hand**.
 
-**1. Get the skill**
+**1. Set up your project** (run from your project folder; needs Node.js 22.12+)
+
+```bash
+npx sloplessui init
+```
+
+**2. Add a skill**
+
+```bash
+npx sloplessui add devtool-noir-agent-skill
+```
+
+It lands in `.claude/skills/devtool-noir-agent-skill/`, where Claude Code reads it. `npx sloplessui list` shows every skill. For other agents, see the [agents guide](https://slopless-ui-skills.vercel.app/docs/agents).
+
+**Install by hand** (works today): clone the repository next to your project, then copy the skill from your project folder.
 
 ```bash
 git clone https://github.com/Hilal-11/slopless-ui-skills.git
-```
-
-**2. Copy it into your project** (run from your project folder)
-
-```bash
-mkdir -p .claude/skills && cp -r ../slopless-ui-skills/.claude/skills/devtool-noir .claude/skills/
+mkdir -p .claude/skills && cp -r ../slopless-ui-skills/.claude/skills/devtool-noir-agent-skill .claude/skills/
 ```
 
 On Windows (PowerShell):
 
 ```powershell
 New-Item -ItemType Directory -Force .claude/skills
-Copy-Item -Recurse ../slopless-ui-skills/.claude/skills/devtool-noir .claude/skills/
+Copy-Item -Recurse ../slopless-ui-skills/.claude/skills/devtool-noir-agent-skill .claude/skills/
 ```
 
 **3. Say what is yours.** Create `DESIGN.md` in your project root:
@@ -99,34 +109,45 @@ Feel: calm and precise.
 **4. Ask for a screen** by describing what it's for, not how it looks:
 
 ```text
-Build the incident history page. Use the devtool-noir skill and DESIGN.md.
+Build the incident history page. Use the devtool-noir-agent-skill skill and DESIGN.md.
 ```
 
 **5. Check it** with the skill's own checklist:
 
 ```text
-Run the devtool-noir self-check on this page and fix anything that fails.
+Run the devtool-noir-agent-skill self-check on this page and fix anything that fails.
 ```
 
 ## Works with your agent
 
 | Agent | Where the skill goes |
 | --- | --- |
-| **Claude Code** | `.claude/skills/devtool-noir/` |
-| **Cursor** | `.cursor/rules/devtool-noir.mdc` |
-| **GitHub Copilot** | `.github/instructions/devtool-noir.instructions.md` |
-| **Windsurf** | `.windsurf/rules/devtool-noir.md` |
+| **Claude Code** | `.claude/skills/devtool-noir-agent-skill/` |
+| **Cursor** | `.cursor/rules/devtool-noir-agent-skill.mdc` |
+| **GitHub Copilot** | `.github/instructions/devtool-noir-agent-skill.instructions.md` |
+| **Windsurf** | `.windsurf/rules/devtool-noir-agent-skill.md` |
 | **Codex** | A section in `AGENTS.md` |
 | **Gemini CLI** | A section in `GEMINI.md` |
-| **Cline** | `.clinerules/devtool-noir.md` |
+| **Cline** | `.clinerules/devtool-noir-agent-skill.md` |
 
 The exact file for each agent is on the [Agents](https://slopless-ui-skills.vercel.app/docs/agents) page. Framework guides (React, Next.js, Vue, Nuxt, SvelteKit, Astro, Angular, Tailwind CSS, shadcn/ui, HTML) are in the [docs](https://slopless-ui-skills.vercel.app/docs/frameworks/react).
 
-## The skill catalog
+## Skills
 
-The [catalog](https://slopless-ui-skills.vercel.app/skills) lists **76 UI styles in 13 categories**, from Minimal and Swiss to Glassmorphism, Neo-brutalism, Editorial and Dense dashboards. Each style has live previews, design tokens, rules and a docs page. The [showcase](https://slopless-ui-skills.vercel.app/showcase) shows each one as a landing page, dashboard, store, article and app.
+| Skill | Status | Look |
+| --- | --- | --- |
+| `devtool-noir-agent-skill` | Available | Dark developer-tool UI: near-black, hairlines, one accent |
+| `pretty-ui-agent-skill` | Available | Light-first product UI from PrettyBills: neutral greys, one brand blue, solid buttons |
+| `shadcn-ui-agent-skill` | Coming soon | |
+| `localhostui-agent-skill` | Coming soon | |
+| `swiss-minimal-agent-skill` | Coming soon | |
+| `editorial-agent-skill` | Coming soon | |
+| `data-dashboard-agent-skill` | Coming soon | |
+| `ecommerce-agent-skill` | Coming soon | |
+| `neo-brutalism-agent-skill` | Coming soon | |
+| `glassmorphism-agent-skill` | Coming soon | |
 
-Only Devtool Noir is written so far. **Each of the other 75 styles is an open contribution**; see below.
+Every skill is named `<subject>-agent-skill`, in lowercase kebab-case: the folder name, the docs title and the name you pass to `npx sloplessui add`. The list lives in [`apps/web/lib/skills.ts`](apps/web/lib/skills.ts) and on the [skills page](https://slopless-ui-skills.vercel.app/skills).
 
 ---
 
@@ -141,7 +162,7 @@ There's a lot to build, and designers and writers are as welcome as engineers. S
 
 | Area | Where it lives | Issues | Guide |
 | --- | --- | --- | --- |
-| **Write a style skill** | `.claude/skills/`, `apps/web/lib/styles/data/` | [`new-skill`](https://github.com/Hilal-11/slopless-ui-skills/labels/new-skill) | [Write a skill](docs/contributing/write-a-skill.md) |
+| **Write a skill** | `.claude/skills/`, `apps/web/lib/skills.ts` | [`new-skill`](https://github.com/Hilal-11/slopless-ui-skills/labels/new-skill) | [Write a skill](docs/contributing/write-a-skill.md) |
 | **Improve a skill** | `.claude/skills/` | [`skill-quality`](https://github.com/Hilal-11/slopless-ui-skills/labels/skill-quality) | [Skill checklist](docs/contributing/skill-checklist.md) |
 | **CLI and schema** | `packages/cli`, `packages/schema` | [`area: cli`](https://github.com/Hilal-11/slopless-ui-skills/labels/area%3A%20cli), [`area: schema`](https://github.com/Hilal-11/slopless-ui-skills/labels/area%3A%20schema) | [Architecture](docs/contributing/architecture.md) |
 | **Website** | `apps/web` | [`area: web`](https://github.com/Hilal-11/slopless-ui-skills/labels/area%3A%20web) | [CONTRIBUTING.md](CONTRIBUTING.md) |
@@ -159,15 +180,16 @@ Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues 
 
 ```text
 .claude/skills/            skill sources (Devtool Noir today)
-apps/web/                  the website: landing, docs, skill catalog, showcase, pricing
+scripts/build-registry.mjs builds the registry from .claude/skills
+apps/web/                  the website: landing, docs, skills, showcase, pricing
+  public/registry/         the skill registry the CLI installs from (generated)
   app/(site)/              site pages (/skills, /showcase, /pricing, …)
   app/(docs)/              the docs app
   content/docs/            every docs page, as MDX
-  lib/styles/              the 76-style catalog: tokens, rules, status
-  components/styles/       live style previews and the catalog browsers
+  lib/skills.ts            the list of skills and their status
 packages/
   schema/                  Zod schemas for skill.yaml and slopless.config.json (to build)
-  cli/                     the `slopless` CLI (to build)
+  cli/                     the `sloplessui` CLI (init, add, list)
 docs/
   contributing/            contributor guides
   screenshots/             images used in this README
@@ -193,6 +215,9 @@ Open [http://localhost:3000](http://localhost:3000).
 | `pnpm build` | Production build |
 | `pnpm lint` | Lint all packages |
 | `pnpm typecheck` | Type-check all packages |
+| `pnpm test` | Run the CLI tests |
+| `pnpm registry:build` | Rebuild the skill registry in `apps/web/public/registry` from `.claude/skills` |
+| `pnpm registry:check` | Fail if the registry is out of date (for CI) |
 
 > This repository uses Next.js 16, which has breaking changes from earlier versions. Check the guides in `apps/web/node_modules/next/dist/docs/` before changing routing, caching or config.
 

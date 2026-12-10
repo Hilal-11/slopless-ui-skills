@@ -7,6 +7,7 @@ import {
   ViewOptionsPopover,
 } from "fumadocs-ui/layouts/docs/page";
 import { createRelativeLink } from "fumadocs-ui/mdx";
+import { PromoStack } from "@/components/docs/promo-stack";
 import { DocsBreadcrumb, DocsPager } from "@/components/docs/shell";
 import { Callout, getMDXComponents } from "@/components/mdx";
 import { ButtonLink } from "@/components/ui/button";
@@ -31,7 +32,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
     <DocsPage
       toc={page.data.toc}
       full={page.data.full}
-      tableOfContent={{ style: "normal", single: true, list: { thumbBox: false } }}
+      tableOfContent={{ style: "normal", single: true, list: { thumbBox: false }, footer: <PromoStack /> }}
       tableOfContentPopover={{ style: "normal" }}
       breadcrumb={{ includeSeparator: true, includePage: true }}
       slots={{ breadcrumb: DocsBreadcrumb, footer: DocsPager }}
@@ -51,7 +52,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
         </div>
         {page.data.description ? <p>{page.data.description}</p> : null}
         {page.slugs.length === 0 ? (
-          <ButtonLink href="/docs/quickstart" arrow className="docs-cta">
+          <ButtonLink href="/docs/installation" arrow className="docs-cta">
             Get started
           </ButtonLink>
         ) : null}

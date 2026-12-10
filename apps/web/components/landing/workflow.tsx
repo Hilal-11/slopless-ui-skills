@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Pattern } from "@/components/ui/pattern";
-import { styles } from "@/lib/styles/catalog";
 
 /* Colours shared with the docs code blocks (see --syntax-* in globals.css). */
 const command = { color: "var(--syntax-command)" };
@@ -65,9 +64,8 @@ export function Workflow() {
         <Step
           number={1}
           title="Install"
-          text="One command finds your framework and the agents you use."
+          text="Run init once in your project, then add the skills you want."
           file="terminal"
-          badge="CLI preview"
           copy="npx sloplessui init"
         >
           <span className="block">
@@ -75,10 +73,11 @@ export function Workflow() {
             <span style={command}>npx</span> <span style={string}>sloplessui init</span>
           </span>
           <span className="block">
-            <span className="text-success">✓</span> Next.js, Tailwind CSS
+            <span className="text-fg-subtle">$ </span>
+            <span style={command}>npx</span> <span style={string}>sloplessui add devtool-noir-agent-skill</span>
           </span>
           <span className="block">
-            <span className="text-success">✓</span> Claude Code, Cursor
+            <span className="text-success">✓</span> .claude/skills/devtool-noir-agent-skill
           </span>
         </Step>
 
@@ -91,7 +90,7 @@ export function Workflow() {
           <span className="block text-fg-subtle">{"{"}</span>
           <span className="block">
             {"  "}
-            <span style={key}>&quot;skills&quot;</span>: [<span style={string}>&quot;swiss-ui&quot;</span>],
+            <span style={key}>&quot;skills&quot;</span>: [<span style={string}>&quot;devtool-noir-agent-skill&quot;</span>],
           </span>
           <span className="block">
             {"  "}
@@ -111,7 +110,7 @@ export function Workflow() {
             <span className="text-fg">Build the pricing page.</span>
           </span>
           <span className="block">
-            <span className="text-fg-subtle">• </span>Using swiss-ui and your profile
+            <span className="text-fg-subtle">• </span>Using devtool-noir-agent-skill and your profile
           </span>
           <span className="block">
             <span className="text-success">✓</span> Self-check passed
@@ -136,12 +135,11 @@ export function FinalCta() {
           Stop describing the design. Install it.
         </h2>
         <p className="type-lead mx-auto mt-6 max-w-[52ch] text-fg-muted">
-          Pick one of {styles.length} style skills, set your brand once, and every screen your agent writes follows the
-          same rules.
+          Pick a skill, set your brand once, and every screen your agent writes follows the same rules.
         </p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="/docs/quickstart" size="lg" arrow>
+          <ButtonLink href="/docs/installation" size="lg" arrow>
             Get started
           </ButtonLink>
           <ButtonLink href="/skills" size="lg" variant="secondary">
@@ -159,7 +157,7 @@ export function FinalCta() {
           <CopyButton value="npx sloplessui init" />
         </div>
         <p className="mt-4 text-[13px] text-fg-subtle">
-          Free and open source. The CLI is on the way; today you copy one folder.
+          Free and open source. The CLI goes on npm soon; until then you copy one folder.
         </p>
       </div>
     </section>

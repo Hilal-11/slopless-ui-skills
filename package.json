@@ -11,7 +11,10 @@
     "build": "turbo run build",
     "start": "pnpm --filter web start",
     "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "registry:build": "node scripts/build-registry.mjs",
+    "registry:check": "node scripts/build-registry.mjs --check"
   },
   "devDependencies": {
     "turbo": "^2.11.13"
