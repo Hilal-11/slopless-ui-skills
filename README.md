@@ -45,6 +45,12 @@ A **skill** is a small folder of design rules, tokens, examples and a self-check
   evals/            prompts used to test the skill
 ```
 
+## See it in action
+
+<img src="docs/screenshots/agent-session-light.png" alt="Claude Code fixing a billing card with the Devtool Noir skill: six rule breaks found and fixed, then a self-check" width="100%" />
+
+An illustrative session from the website: the agent reads the skill and `DESIGN.md`, finds six problems in one file (a purple gradient, a shadow on a dark card, an emoji used as an icon, a button with no loading state, vague button text, spacing off the 4px scale), fixes them, then runs the skill's self-check.
+
 Your project keeps control: a `DESIGN.md` (and later `slopless.config.json`) sets your accent, fonts and radius, and those values override the skill's defaults. The rules stay; the values become yours.
 
 ## What works today
@@ -75,7 +81,7 @@ npx sloplessui init
 npx sloplessui add devtool-noir-agent-skill
 ```
 
-It lands in `.claude/skills/devtool-noir-agent-skill/`, where Claude Code reads it. `npx sloplessui list` shows every skill. For other agents, see the [agents guide](https://slopless-ui-skills.vercel.app/docs/agents).
+It lands in `.claude/skills/devtool-noir-agent-skill/`, where Claude Code reads it. `npx sloplessui list` shows every skill. Installed globally (`npm i -g sloplessui`), the CLI also answers to the shorter name `slopless`. For other agents, see the [agents guide](https://slopless-ui-skills.vercel.app/docs/agents).
 
 **Install by hand** (works today): clone the repository next to your project, then copy the skill from your project folder.
 
@@ -161,7 +167,7 @@ There's a lot to build, and designers and writers are as welcome as engineers. S
 | Area | Where it lives | Issues | Guide |
 | --- | --- | --- | --- |
 | **Write a skill** | `.claude/skills/`, `apps/web/lib/skills.ts` | [`new-skill`](https://github.com/Hilal-11/slopless-ui-skills/labels/new-skill) | [Write a skill](docs/contributing/write-a-skill.md) |
-| **Improve a skill** | `.claude/skills/` | [`skill-quality`](https://github.com/Hilal-11/slopless-ui-skills/labels/skill-quality) | [Skill checklist](docs/contributing/skill-checklist.md) |
+| **Improve a skill** | `.claude/skills/` | [`skill-quality`](https://github.com/Hilal-11/slopless-ui-skills/labels/skill-quality) | [Skill checklist](docs/contributing/skill-checklist.md), [Evals](docs/contributing/evals.md) |
 | **CLI and schema** | `packages/cli`, `packages/schema` | [`area: cli`](https://github.com/Hilal-11/slopless-ui-skills/labels/area%3A%20cli), [`area: schema`](https://github.com/Hilal-11/slopless-ui-skills/labels/area%3A%20schema) | [Architecture](docs/contributing/architecture.md) |
 | **Website** | `apps/web` | [`area: web`](https://github.com/Hilal-11/slopless-ui-skills/labels/area%3A%20web) | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | **Docs** | `apps/web/content/docs` | [`area: docs`](https://github.com/Hilal-11/slopless-ui-skills/labels/area%3A%20docs) | [Docs guide](docs/contributing/docs.md) |
@@ -177,7 +183,7 @@ Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues 
 ## Repository layout
 
 ```text
-.claude/skills/            skill sources (Devtool Noir today)
+.claude/skills/            skill sources (Devtool Noir and Pretty UI today)
 scripts/build-registry.mjs builds the registry from .claude/skills
 apps/web/                  the website: landing, docs, skills, showcase, pricing
   public/registry/         the skill registry the CLI installs from (generated)
