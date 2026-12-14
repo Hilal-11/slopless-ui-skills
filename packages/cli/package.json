@@ -42,7 +42,7 @@
     "commander": "^15.1.0"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "tsup": "^8.5.1",
     "typescript": "^5",
     "vitest": "^3.2.4"

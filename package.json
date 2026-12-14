@@ -17,6 +17,6 @@
     "registry:check": "node scripts/build-registry.mjs --check"
   },
   "devDependencies": {
-    "turbo": "^2.11.13"
+    "turbo": "^2.11.14"
   }
 }
